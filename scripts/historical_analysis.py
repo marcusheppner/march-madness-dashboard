@@ -119,6 +119,20 @@ for m, (_, hib) in METRICS.items():
     g[m + "_pctl"] = g.groupby("season")[m].rank(pct=True, ascending=hib).mul(100).round(1)
 g.round(4).to_csv(OUT / "team_metrics.csv", index=False)
 
+# ---------- 4b. seeds and wins vs. seed expectation ----------
+# Expected bracket wins per appearance by seed, 1985 onward (NCAA.com, Mar 2022). First Four wins excluded.
+EXPECTED_WINS = {1: 3.36, 2: 2.37, 3: 1.83, 4: 1.51, 5: 1.12, 6: 1.07, 7: 0.90, 8: 0.71,
+                 9: 0.59, 10: 0.62, 11: 0.64, 12: 0.52, 13: 0.26, 14: 0.17, 15: 0.08, 16: 0.007}
+seeds_file = D.parent / "manual" / "seeds.csv"
+if seeds_file.exists():
+    sd = pd.read_csv(seeds_file)[["season", "team_id", "seed", "region"]].dropna(subset=["seed"])
+    g = g.merge(sd, on=["season", "team_id"], how="left")
+    g["expected_wins"] = g.seed.map(EXPECTED_WINS)
+    g["wins_vs_seed"] = (g.bracket_wins - g.expected_wins).round(3)
+else:
+    g["seed"] = g["region"] = g["expected_wins"] = g["wins_vs_seed"] = np.nan
+g.round(4).to_csv(OUT / "team_metrics.csv", index=False)
+
 # ---------- 5. which metrics tracked success? (completed seasons, tournament teams) ----------
 t = g[g.made_ncaa == True].copy()
 t["sweet16"] = t.bracket_wins >= 2
@@ -142,7 +156,9 @@ for m, (label, _) in METRICS.items():
                  "auc_elite8": round(auc(s, t.elite8), 3),
                  "auc_final4": round(auc(s, t.final4), 3),
                  "median_pctl_final4": t.loc[t.final4, m + "_pctl"].median(),
-                 "median_pctl_r64_exit": t.loc[t.bracket_wins == 0, m + "_pctl"].median()})
+                 "median_pctl_r64_exit": t.loc[t.bracket_wins == 0, m + "_pctl"].median(),
+                 # signal beyond seeding: does the metric explain who beat their seed's expectation?
+                 "corr_with_wins_vs_seed": round(s.rank().corr(t.wins_vs_seed.rank()), 3) if t.wins_vs_seed.notna().any() else None})
 signal = pd.DataFrame(rows).sort_values("auc_elite8", ascending=False)
 signal.to_csv(OUT / "metric_signal.csv", index=False)
 
