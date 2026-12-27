@@ -1,0 +1,54 @@
+name: Update college basketball data
+
+on:
+  schedule:
+    - cron: "23 16 * * *"     # every day at 16:23 UTC (8:23 AM Pacific), after the source refreshes
+  workflow_dispatch:           # adds a "Run workflow" button on the Actions tab for manual runs
+
+permissions:
+  contents: write              # lets the job commit the updated data back to this repo
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Download source data (2021-22 season onward)
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --filter=blob:none --no-checkout \
+            https://github.com/sportsdataverse/hoopr-mbb-data source
+          cd source
+          files=$(git ls-tree -r --name-only HEAD | grep -E \
+            '^mbb/(schedules/parquet/mbb_schedule|team_box/parquet/team_box|player_box/parquet/player_box)_20(2[2-9]|[3-9][0-9])\.parquet$')
+          git checkout HEAD -- $files
+
+      - name: Build dataset
+        run: python scripts/build_dataset.py source data/processed
+
+      - name: Update adjusted ratings and percentiles
+        run: python scripts/historical_analysis.py data/processed
+
+      - name: Commit if the data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/processed
+          # skip the commit when nothing but the build timestamp changed (off days, offseason)
+          if git diff --cached --quiet -- . ':!data/processed/last_updated.json'; then
+            echo "No new games - nothing to commit."
+          else
+            git commit -m "Data update: games through $(python -c "import json;print(json.load(open('data/processed/last_updated.json'))['latest_game_date'])")"
+            git push
+          fi
