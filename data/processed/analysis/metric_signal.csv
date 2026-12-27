@@ -14,7 +14,7 @@ ast_rate,Assist rate,0.252,0.607,0.604,0.536,68.5,59.95,0.062
 tov_pct,Turnover rate,0.156,0.602,0.601,0.623,83.6,68.45,-0.026
 fg3_pct,3-point %,0.058,0.559,0.595,0.704,84.15,67.45,0.032
 dreb_pct,Defensive rebound %,0.079,0.56,0.554,0.54,71.25,62.6,0.059
-best_player_ts,Best player's true shooting %,0.105,0.574,0.545,0.588,77.55,66.19999999999999,0.07
+best_player_ts,Best player's true shooting %,0.105,0.574,0.545,0.588,77.85,66.19999999999999,0.07
 fg3_rate,3-point attempt rate,-0.009,0.488,0.537,0.563,58.3,52.8,-0.019
 top5_min_share,Top-5 players' share of minutes,0.098,0.549,0.536,0.52,63.6,55.4,0.012
 opp_ft_rate,Opponent FT rate,0.056,0.546,0.531,0.595,75.7,58.05,-0.015
