@@ -137,7 +137,7 @@ rows = []
 for m, (label, _) in METRICS.items():
     s = t[m + "_pctl"]
     rows.append({"metric": m, "label": label,
-                 "corr_with_wins": round(s.corr(t.bracket_wins, method="spearman"), 3),
+                 "corr_with_wins": round(s.rank().corr(t.bracket_wins.rank()), 3),   # Spearman, without scipy
                  "auc_sweet16": round(auc(s, t.sweet16), 3),
                  "auc_elite8": round(auc(s, t.elite8), 3),
                  "auc_final4": round(auc(s, t.final4), 3),
