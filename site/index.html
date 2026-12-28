@@ -867,8 +867,8 @@
     if (lean && allows) return {who: offT, label: `Advantage ${offT.team}`, why: `${offT.team} gets a lot of its shots here, and ${defT.team} gives this shot up more than most defenses.`};
     if (lean && limits) return {who: defT, label: `Advantage ${defT.team}`, why: `${offT.team} relies on this shot, but ${defT.team} is good at taking it away.`};
     if (lean) return {who: null, label: 'Even', why: `A big part of ${offT.team}'s offense; ${defT.team} defends it about like an average team.`};
-    if (allows) return {who: null, label: 'Even', why: `${defT.team} gives these up, but ${offT.team} doesn't take many of them.`};
-    return {who: null, label: 'Even', why: `Not a big part of ${offT.team}'s offense.`};
+    if (allows) return {who: null, label: 'Even', why: `${defT.team} gives these up, but ${offT.team} takes fewer of them than most teams (${ord(o.share_off_p)} pct).`};
+    return {who: null, label: 'Even', why: `${offT.team} takes fewer of these than most teams (${ord(o.share_off_p)} pct), so this zone matters less here.`};
   }
 
   function shotMap() {
