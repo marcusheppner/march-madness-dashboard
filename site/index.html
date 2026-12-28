@@ -326,6 +326,19 @@
   .p-table .pc:hover, .p-table .pc:focus-visible { outline: 2px solid #0f172a; outline-offset: 1px; }
   .ptip2 { position: fixed; z-index: 10; display: none; max-width: 300px; background: #0f172a; color: #fff; border-radius: 8px; padding: 8px 11px; font-size: .8rem; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.35); pointer-events: none; }
   .ptip2 b { font-weight: 700; }
+  .sw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 28px; }
+  .sw-col h4 { font-size: .9rem; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .sw-col h4::before { content: ""; width: 10px; height: 10px; border-radius: 3px; }
+  .sw-col h4.good { color: #9f1d36; } .sw-col h4.good::before { background: var(--pct-hi); }
+  .sw-col h4.bad { color: #234a8f; } .sw-col h4.bad::before { background: var(--pct-lo); }
+  .sw-list { list-style: none; display: grid; gap: 10px; }
+  .sw-item { border: 1px solid #e2e8f0; border-left: 4px solid; border-radius: 0 10px 10px 0; padding: 10px 14px; background: #fff; }
+  .sw-item.good { border-left-color: var(--pct-hi); } .sw-item.bad { border-left-color: var(--pct-lo); }
+  .sw-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .sw-top b { color: #0f172a; font-size: .95rem; }
+  .sw-num { font-size: .82rem; font-weight: 700; color: #334155; white-space: nowrap; }
+  .sw-why { font-size: .82rem; color: #475569; margin-top: 4px; line-height: 1.45; }
+  .sw-empty { font-size: .84rem; color: #64748b; padding: 10px 0; }
   .p-note { font-size: .78rem; color: #64748b; margin-top: 8px; }
   .p-loading { padding: 60px; text-align: center; color: #64748b; background: #fff; border-radius: 14px; }
   .ptip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px; padding: 6px 9px; font-size: .78rem; line-height: 1.4; display: none; white-space: nowrap; z-index: 3; }
@@ -445,6 +458,47 @@
     el.querySelector('svg').addEventListener('pointerleave', () => (tip.style.display = 'none'));
   }
 
+  // March relevance: weights follow how strongly each stat tracked tournament success in 2022-2026.
+  // [weight, strength title, weakness title, why it matters in March]
+  const MARCH = {
+    adj_off: [3, 'Elite offense', 'Limited offense', 'Every champion from 2022 to 2026 ranked in the top 20% of D1 on offense.'],
+    adj_def: [3, 'Elite defense', 'Leaky defense', 'Every champion from 2022 to 2026 ranked in the top 20% on defense; a weak defense is hard to hide over six games.'],
+    adj_sos: [2.5, 'Battle-tested schedule', 'Untested schedule', 'Teams that lost in the first round had faced middling schedules; a strong schedule means the record is real.'],
+    last10_form: [2, 'Playing its best lately', 'Recent form has slipped', 'Recent form tracked tournament success nearly as well as the full season did.'],
+    efg_pct: [1.5, 'Efficient shooting', 'Inefficient shooting', 'Tournament opponents defend better than most regular-season ones, so scoring efficiently matters more.'],
+    opp_efg_pct: [1.5, 'Forces tough shots', 'Allows easy shots', 'Making opponents take hard shots holds up even against good offenses.'],
+    tov_pct: [1.5, 'Protects the ball', 'Turnover-prone', 'Wasted possessions are costly in one-and-done games against good teams.'],
+    opp_tov_pct: [1, 'Forces turnovers', 'Rarely forces turnovers', 'Extra possessions are a cushion on an off shooting night.'],
+    oreb_pct: [1, 'Strong offensive rebounding', 'Few second chances', 'Second-chance points help when shots stop falling in a new arena.'],
+    dreb_pct: [1, 'Ends possessions on the glass', 'Gives up second chances', "Giving up offensive rebounds lets underdogs extend possessions and stay close."],
+    fg3_pct: [1, 'Accurate from three', 'Inaccurate from three', 'Three-point shooting swings single games; a poor shooting team has less margin for a cold night.'],
+    opp_fg3_pct: [1, 'Defends the three-point line', 'Vulnerable from three', 'A hot night from three is a common way underdogs pull upsets.'],
+    ft_pct: [1, 'Makes its free throws', 'Misses free throws', 'Close tournament games are often decided at the line in the last few minutes.'],
+    ft_rate: [0.75, 'Gets to the line', 'Rarely gets to the line', 'Free throws are reliable points when the offense bogs down.'],
+    opp_ft_rate: [0.75, 'Defends without fouling', 'Fouls a lot', 'Foul trouble and opponent free throws matter more under tournament whistles.'],
+    ast_rate: [0.5, 'Ball movement', 'Little ball movement', 'Assisted offense is harder to game-plan for on short preparation.'],
+  };
+  function marchReport(groups) {
+    const {esc, ord} = window.MM;
+    const stats = groups.flatMap((g) => g.stats).filter((x) => MARCH[x.key] && x.p != null);
+    const score = (x) => (x.p - 50) * MARCH[x.key][0];
+    // The broad ratings can fill at most 2 of the 3 slots, so a specific skill always gets a place when there is one.
+    const BROAD = new Set(['adj_off', 'adj_def', 'adj_sos', 'last10_form']);
+    const pick = (list) => { const out = []; let broad = 0;
+      for (const x of list) { if (out.length === 3) break; if (BROAD.has(x.key)) { if (broad === 2) continue; broad++; } out.push(x); }
+      return out; };
+    const strengths = pick(stats.filter((x) => x.p >= 70).sort((a, b) => score(b) - score(a)));
+    const weaknesses = pick(stats.filter((x) => x.p <= 40).sort((a, b) => score(a) - score(b)));
+    const item = (x, good) => {
+      const m = MARCH[x.key];
+      return `<li class="sw-item ${good ? 'good' : 'bad'}">
+        <div class="sw-top"><b>${esc(good ? m[1] : m[2])}</b><span class="sw-num num">${fmtVal(x)} · ${ord(x.p)} pct</span></div>
+        <div class="sw-why"><span class="def" tabindex="0" data-def="${esc(x.label)}|${x.key === 'fg3_pct' ? 'fg3_pct_team' : x.key}">${esc(x.label)}</span>. ${esc(m[3])}</div></li>`;
+    };
+    const col = (title, list, good, empty) => `<div class="sw-col"><h4 class="${good ? 'good' : 'bad'}">${title}</h4>${list.length ? `<ol class="sw-list">${list.map((x) => item(x, good)).join('')}</ol>` : `<p class="sw-empty">${empty}</p>`}</div>`;
+    return `<div class="sw-grid">${col('Strengths', strengths, true, 'No March-relevant stat is in the top 30% of D1 yet.')}${col('Weaknesses', weaknesses, false, 'No clear weak spot: every March-relevant stat is above the 40th percentile.')}</div>`;
+  }
+
   function draw(p) {
     const {esc, ord, shade, yy, deep} = window.MM;
     const pc = (v, pctl, suf, label, who) => {
@@ -474,6 +528,10 @@
         <div class="profile-section-title">Percentile profile</div>
         <div class="p-grid">${bars(p.groups)}</div>
         <p class="p-note">Each bar is the team's percentile among all D1 teams this season (100 = best). Stats where lower is better, like turnover rate and defense, are flipped so a longer red bar is always good. Tempo shows pace, not quality. Hover or tap a stat's name for its definition.</p>
+        <hr class="profile-divider">
+        <div class="profile-section-title">March strengths &amp; weaknesses</div>
+        ${marchReport(p.groups)}
+        <p class="p-note">Picked automatically from the percentiles above, so they update as the season goes. Only stats that matter in tournament play count, ranked by how strongly each one tracked success in the 2022–2026 tournaments. Strengths need the 70th percentile or better; weaknesses the 40th or worse.</p>
         <hr class="profile-divider">
         <div class="profile-section-title">Game-by-game form</div>
         <div class="trend" id="p-trend"></div>
