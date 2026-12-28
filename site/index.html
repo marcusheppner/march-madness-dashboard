@@ -608,6 +608,17 @@
   .edge.a { background: #fdeedd; color: #9a4509; } .edge.b { background: #e8f2fc; color: #155a9c; } .edge.even { background: #e2e8f0; color: #475569; }
   .edge.a.t1 { background: #fef6ee; color: #b4530f; border: 1px dashed #f5b67f; } .edge.b.t1 { background: #f3f8fd; color: #1f6fbf; border: 1px dashed #93c1ec; }
   .edge.a.t3 { background: #F47B20; color: #fff; } .edge.b.t3 { background: #2F8FE0; color: #fff; }
+  .close-line { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .9rem; color: #475569; } .close-line b { color: #0f172a; }
+  .rf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .rf-team .nm { font-weight: 700; } .rf-team.a .nm { color: #b4530f; } .rf-team.b .nm { color: #1f6fbf; }
+  .rf-stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: #475569; margin: 4px 0 8px; }
+  .rf-stats b { color: #0f172a; }
+  .rf-trend { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #e2e8f0; color: #475569; }
+  .rf-trend.up { background: #fde4e8; color: #a3122c; } .rf-trend.down { background: #e3ebf7; color: #234a8a; }
+  .rf-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .rf-svg .bar { cursor: pointer; } .rf-svg .bar:focus { outline: none; } .rf-svg .bar:focus rect.vis, .rf-svg .bar:hover rect.vis { stroke-width: 3; }
+  .rf-tip { position: absolute; z-index: 30; background: #0f172a; color: #e2e8f0; font-size: .78rem; padding: 8px 10px; border-radius: 8px; pointer-events: none; max-width: 240px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  #mu-form-card { position: relative; }
   .mu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .mu-card { border: 1px solid var(--ice-line); border-top: 4px solid; border-radius: 0 0 12px 12px; padding: 12px 14px; background: var(--ice-2); }
   .mu-card.a { border-top-color: #F47B20; } .mu-card.b { border-top-color: #2F8FE0; }
@@ -683,6 +694,13 @@
     <p class="card-note">How it's projected: each team's adjusted offense is matched against the other's adjusted defense at the pace both teams play, with home court worth about 1.4% per possession. Tested on 9,813 February and March games from 2022–2026 predicted from earlier ratings, it picked the winner 70% of the time, and its win chances matched real results: teams given about 70% won about 70% of the time. Single games are noisy; the final margin typically lands within about 11 points of the projection.</p>
   </section>
 
+  <section class="card" id="mu-form-card">
+    <div class="mu-section">Recent form</div>
+    <div class="rf-grid" id="mu-recent"></div>
+    <div class="rf-tip" id="rf-tip" role="tooltip" hidden></div>
+    <p class="card-note">Each bar is one of the last 10 games: the margin per 100 possessions plus the opponent's rating, the same "adjusted margin" as on team profiles. Filled bars are wins, outlined bars are losses, and the dashed line is the team's full-season rating. The projection above uses the full season; recent form is here as context. In our 2022–26 test, last-10 form tracked March success slightly less well than full-season ratings, which is why the projection doesn't lean on it.</p>
+  </section>
+
   <section class="card" id="mu-compare-card">
     <div class="mu-section">Side by side</div>
     <div class="bfly-head"><span class="ha" id="mu-ha"></span><span></span><span class="hb" id="mu-hb"></span></div>
@@ -744,6 +762,47 @@
     ['Possessions', [['tov_pct', 'Turnover rate', (v) => v.toFixed(1) + '%'], ['opp_tov_pct', 'Forced TO rate', (v) => v.toFixed(1) + '%'], ['oreb_pct', 'Off. rebound %', (v) => v.toFixed(1) + '%'], ['dreb_pct', 'Def. rebound %', (v) => v.toFixed(1) + '%']]],
     ['Defense', [['opp_efg_pct', 'Opp. eFG%', (v) => v.toFixed(1) + '%'], ['opp_fg3_pct', 'Opp. 3P%', (v) => v.toFixed(1) + '%']]],
   ];
+  function recentForm() {
+    const card = $('#mu-form-card'), tip = $('#rf-tip');
+    const side = (T, cls, color) => {
+      const g = T.recent || [], w = g.filter((x) => x.w).length;
+      const adj = g.filter((x) => x.a != null), avg = adj.length ? adj.reduce((s, x) => s + x.a, 0) / adj.length : null;
+      const diff = avg == null ? 0 : avg - T.adj_net;
+      const trend = avg == null ? '' : diff >= 6 ? `<span class="rf-trend up">Playing above its season level</span>` : diff <= -6 ? `<span class="rf-trend down">Playing below its season level</span>` : `<span class="rf-trend">Close to its season level</span>`;
+      // bars
+      const W = 300, H = 110, pad = 18, lo = Math.min(-20, ...adj.map((x) => x.a), T.adj_net - 5), hi = Math.max(20, ...adj.map((x) => x.a), T.adj_net + 5);
+      const y = (v) => pad + (hi - v) / (hi - lo) * (H - 2 * pad), bw = (W - 20) / 10;
+      const bars = g.map((x, i) => {
+        const bx = 10 + i * bw + 3, v = x.a ?? 0, y0 = y(0), y1 = y(v), top = Math.min(y0, y1), h = Math.max(4, Math.abs(y1 - y0));
+        const fill = x.w ? color : '#fff', rx = 4;
+        return `<g class="bar" tabindex="0" data-i="${i}" role="img" aria-label="${esc(x.o)}: ${x.w ? 'win' : 'loss'} ${x.p}-${x.op}">
+          <rect x="${bx - 3}" y="0" width="${bw}" height="${H}" fill="transparent"/>
+          <rect class="vis" x="${bx}" y="${top}" width="${bw - 6}" height="${h}" rx="${rx}" fill="${x.a == null ? '#e2e8f0' : fill}" stroke="${x.a == null ? '#cbd5e1' : color}" stroke-width="2"/></g>`;
+      }).join('');
+      const svg = `<svg class="rf-svg" viewBox="0 0 ${W} ${H}" aria-hidden="false">
+        <line x1="10" x2="${W - 10}" y1="${y(0)}" y2="${y(0)}" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="10" x2="${W - 10}" y1="${y(T.adj_net)}" y2="${y(T.adj_net)}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        ${bars}</svg>`;
+      return `<div class="rf-team ${cls}" data-t="${cls}"><div class="nm">${esc(T.team)}</div>
+        <div class="rf-stats"><span>Last ${g.length}: <b class="num">${w}–${g.length - w}</b></span>${avg == null ? '' : `<span>Avg. adj. margin <b class="num">${sgn(avg)}</b> <span class="muted">vs. season ${sgn(T.adj_net)} (dashed)</span></span>`}${trend}</div>${svg}</div>`;
+    };
+    $('#mu-recent').innerHTML = side(A, 'a', '#F47B20') + side(B, 'b', '#2F8FE0');
+    const show = (el) => {
+      const T = el.closest('.rf-team').dataset.t === 'a' ? A : B, x = T.recent[+el.dataset.i];
+      const d = new Date(x.d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+      tip.innerHTML = `<b>${d} · ${x.s === 'H' ? 'vs.' : x.s === 'A' ? 'at' : 'vs.'} ${esc(x.o)}${x.s === 'N' ? ' (neutral)' : ''}</b><br>${x.w ? 'Won' : 'Lost'} ${x.p}–${x.op}<br>Adj. margin: ${x.a == null ? 'n/a (non-D1 opponent)' : sgn(x.a)}`;
+      tip.hidden = false;
+      const r = el.getBoundingClientRect(), c = card.getBoundingClientRect();
+      tip.style.left = Math.max(6, Math.min(c.width - tip.offsetWidth - 6, r.left - c.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+      tip.style.top = (r.top - c.top - tip.offsetHeight - 8) + 'px';
+    };
+    $('#mu-recent').querySelectorAll('.bar').forEach((el) => {
+      el.addEventListener('mouseenter', () => show(el)); el.addEventListener('focus', () => show(el));
+      el.addEventListener('click', () => show(el));
+      el.addEventListener('mouseleave', () => tip.hidden = true); el.addEventListener('blur', () => tip.hidden = true);
+    });
+  }
+
   function butterfly() {
     $('#mu-ha').textContent = A.team; $('#mu-hb').textContent = B.team;
     $('#mu-bfly').innerHTML = ROWS.map(([g, rows]) => `<div class="mu-section" style="margin:10px 0 2px;text-transform:none;letter-spacing:0;color:#0f172a">${g}</div>` + rows.map(([k, lab, f]) => {
@@ -795,7 +854,7 @@
     const fav = p.margin >= 0 ? A : B, where = site === 0 ? 'on a neutral floor' : site === 1 ? `at ${A.team}` : `at ${B.team}`;
     $('#mu-line').innerHTML = Math.abs(p.margin) < 0.5 ? `A true toss-up ${esc(where)}, at about ${Math.round(p.tempo)} possessions.`
       : `<b>${esc(fav.team)}</b> by about <b>${Math.abs(p.margin).toFixed(1)}</b> ${esc(where)}, at about ${Math.round(p.tempo)} possessions.`;
-    butterfly(); clashes(); shotMap(); cards();
+    recentForm(); butterfly(); clashes(); shotMap(); cards();
     if (push) history.replaceState(null, '', `#matchup-${A.id}-${B.id}-${site === 0 ? 'n' : site === 1 ? 'a' : 'b'}`);
   }
 
@@ -1287,6 +1346,11 @@
         <div class="profile-section-title">Game-by-game form</div>
         <div class="trend" id="p-trend"></div>
         <div class="trend-key"><span><i style="background:#F47B20"></i>Win</span><span><i style="border:2px solid #94a3b8;background:#fff"></i>Loss</span><span><i style="background:#2F8FE0;border-radius:2px;height:3px;width:16px"></i>5-game average</span><span>Each dot: margin per 100 possessions plus the opponent's rating</span></div>
+        <hr class="profile-divider">
+        <div class="profile-section-title">Close games</div>
+        ${p.close ? `<div class="close-line"><span>Record in games decided by 5 or fewer: <b class="num">${p.close.w}–${p.close.l}</b></span>
+          <span>Wins vs. what its ratings predict: <b class="num">${p.close.luck > 0 ? '+' : ''}${p.close.luck.toFixed(1)}</b></span></div>
+          <p class="p-note">Context, not a prediction. We tested six seasons of late-game play-by-play: how a team does in close games doesn't repeat from one month to the next, and it didn't predict close games later in the season or tournament results. A big plus number usually means the record looks better than the team has played; a minus means the team has been unlucky.</p>` : '<p class="p-note">Not available yet.</p>'}
         <hr class="profile-divider">
         <div class="profile-section-title">Schedule</div>
         <div class="table-wrap"><table class="p-table"><thead><tr><th>Date</th><th>Opponent</th><th>Site</th><th>Result</th>${th('Adj. margin', 'adjm', 'r')}</tr></thead><tbody>

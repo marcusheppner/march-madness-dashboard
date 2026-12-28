@@ -171,6 +171,24 @@ adj_net = cur.set_index("team_id").adj_net
 
 tg = pd.read_parquet(D / "team_games" / f"team_games_{season}.parquet")
 tg = tg[(tg.game_type != "other_postseason") | True].sort_values("game_date")
+
+# --- close games and record luck (context only: our clutch test found close-game results don't repeat) ---
+from math import erf, sqrt
+_ci = cur.set_index("team_id")
+_reg = d1_regular_games(tg, cur[["season", "team_id"]])
+_eff = float(_reg.pts.sum() / _reg.poss.sum() * 100); _tmp = float(((_reg.poss + _reg.opp_poss) / 2).mean())
+def _pwin(a, b, loc):
+    h = 1 + 0.014 * loc; t = _ci.tempo[a] * _ci.tempo[b] / _tmp
+    pa = _ci.adj_off[a] * _ci.adj_def[b] / _eff * h * t / 100; pb = _ci.adj_off[b] * _ci.adj_def[a] / _eff / h * t / 100
+    return 0.5 * (1 + erf(0.83 * (pa - pb) / 11.3 / sqrt(2)))
+close_by_team, recent_by_team = {}, {}
+for tid, gms in tg[tg.team_id.isin(_ci.index)].groupby("team_id"):
+    d1g = gms[gms.opponent_id.isin(_ci.index)]
+    loc = np.where(d1g.neutral_site == True, 0, np.where(d1g.home_away == "home", 1, -1))
+    exp_w = sum(_pwin(tid, int(o), l) for o, l in zip(d1g.opponent_id, loc))
+    cl = gms[(gms.pts - gms.opp_pts).abs() <= 5]
+    close_by_team[int(tid)] = {"w": int(cl.win.sum()), "l": int((~cl.win.astype(bool)).sum()),
+                               "luck": round(float(d1g.win.sum() - exp_w), 1), "n_d1": int(len(d1g))}
 opp_name = (pd.read_parquet(D / "team_games", columns=["team_id", "team_location"])
             .drop_duplicates("team_id").set_index("team_id").team_location)
 
@@ -235,7 +253,7 @@ for _, r in cur.iterrows():
                        **{c + "_p": (None if pd.isna(pr[c + "_p"]) else round(float(pr[c + "_p"]))) for c in PSTATS}})
     prof = {"id": tid, "team": r["name"], "rank": int(r["rank"]), "conference": None if pd.isna(r.get("conference")) else r.conference, "w": int(r.wins), "l": int(r.losses),
             "checks": [c["id"] for c in CHECKS if r["chk_" + c["id"]]], "groups": groups,
-            "games": games, "roster": roster, "qualify": QUALIFY, "like": cur_matches[tid],
+            "games": games, "roster": roster, "qualify": QUALIFY, "like": cur_matches[tid], "close": close_by_team.get(tid),
             "updated": stamp["latest_game_date"], "season": season}
     (SITE / "data" / "teams" / f"{tid}.json").write_text(json.dumps(prof, separators=(",", ":")))
 print("profiles written:", len(cur), "| qualified players:", int(pl.qualified.sum()))
@@ -319,6 +337,13 @@ for _, r in cur.iterrows():
            "w": int(r.wins), "l": int(r.losses), "checks": [c["id"] for c in CHECKS if r["chk_" + c["id"]]],
            "like": cur_matches[tid][0],
            "extra100": f1(sq_now.extra100.get(tid)), "extra100_p": f1(sq_now.extra100_p.get(tid)), "given100": f1(given100.get(tid))}
+    last = tg[tg.team_id == tid].sort_values("game_date").tail(10)
+    row["recent"] = [{"d": str(gm.game_date)[:10], "o": opp_name.get(int(gm.opponent_id), gm.opponent) if not pd.isna(gm.opponent_id) else gm.opponent,
+                      "s": "N" if gm.neutral_site == True else ("H" if gm.home_away == "home" else "A"),
+                      "p": int(gm.pts), "op": int(gm.opp_pts), "w": bool(gm.win),
+                      "a": (round(100 * (gm.pts / gm.poss - gm.opp_pts / gm.opp_poss) + float(adj_net[int(gm.opponent_id)]), 1)
+                            if (gm.poss and gm.opp_poss and not pd.isna(gm.opponent_id) and int(gm.opponent_id) in adj_net.index) else None)}
+                     for gm in last.itertuples()]
     for k in MSTATS:
         v = r.get(k)
         row[k] = None if pd.isna(v) else round(float(v) * (100 if k in PCT_STATS else 1), 1)
