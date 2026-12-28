@@ -159,13 +159,17 @@ pl["ppg"], pl["rpg"], pl["apg"] = pl.points / pl.gp, pl.rebounds / pl.gp, pl.ass
 pl["spg"], pl["bpg"] = pl.steals / pl.gp, pl.blocks / pl.gp
 pl["ts_pct"] = 100 * pl.points / (2 * (pl.field_goals_attempted + 0.44 * pl.free_throws_attempted)).replace(0, np.nan)
 pl["fg3_pct"] = 100 * pl.three_point_field_goals_made / pl.three_point_field_goals_attempted.replace(0, np.nan)
+pl["fg_pct"] = 100 * pl.field_goals_made / pl.field_goals_attempted.replace(0, np.nan)
+pl["ft_pct"] = 100 * pl.free_throws_made / pl.free_throws_attempted.replace(0, np.nan)
 pl["d1"] = pl.team_id.isin(cur.team_id)
 QUALIFY = 35.0   # % of team minutes needed for a player percentile
 pl["qualified"] = pl.d1 & (pl.pct_min >= QUALIFY)
 q = pl[pl.qualified]
-PSTATS = ["ppg", "rpg", "apg", "spg", "bpg", "ts_pct", "fg3_pct"]
+PSTATS = ["ppg", "rpg", "apg", "spg", "bpg", "ts_pct", "fg_pct", "fg3_pct", "ft_pct"]
+MIN_ATT = {"fg3_pct": q.three_point_field_goals_attempted >= q.gp,     # 1+ three per game
+           "ft_pct": q.free_throws_attempted >= q.gp}                  # 1+ free throw per game
 for c in PSTATS:
-    base = q if c != "fg3_pct" else q[q.three_point_field_goals_attempted >= q.gp]   # 1+ three per game
+    base = q[MIN_ATT[c]] if c in MIN_ATT else q
     pl[c + "_p"] = np.nan
     pl.loc[base.index, c + "_p"] = base[c].rank(pct=True).mul(100)
 pl.loc[~pl.qualified, [c + "_p" for c in PSTATS]] = np.nan

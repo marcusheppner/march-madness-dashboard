@@ -339,6 +339,11 @@
   .sw-num { font-size: .82rem; font-weight: 700; color: #334155; white-space: nowrap; }
   .sw-why { font-size: .82rem; color: #475569; margin-top: 4px; line-height: 1.45; }
   .sw-empty { font-size: .84rem; color: #64748b; padding: 10px 0; }
+  .roster-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .p-table.roster { min-width: 860px; }
+  .p-table.roster .pname { position: sticky; left: 0; background: #fff; z-index: 1; box-shadow: 1px 0 0 #e2e8f0; }
+  .p-table.roster th.pname { background: #f8fafc; }
+  .p-table.roster tr:last-child td { border-bottom: 0; }
   .p-note { font-size: .78rem; color: #64748b; margin-top: 8px; }
   .p-loading { padding: 60px; text-align: center; color: #64748b; background: #fff; border-radius: 14px; }
   .ptip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px; padding: 6px 9px; font-size: .78rem; line-height: 1.4; display: none; white-space: nowrap; z-index: 3; }
@@ -362,7 +367,9 @@
     rpg: 'Rebounds per game, offensive and defensive.',
     apg: 'Assists per game: passes that led directly to a made basket.',
     ts_pct: 'True shooting %: points per shooting attempt, with threes worth more and free throws counted. Formula: points ÷ (2 × (FGA + 0.44 × FTA)). For D1 rotation players this season, about 56% is average and 61%+ is top quarter.',
+    fg_pct: 'Field goal %: made shots divided by all shot attempts, twos and threes alike. Big men who shoot near the rim usually lead here; TS% is fairer for comparing shooters.',
     fg3_pct: 'Three-point %: made threes divided by three-point attempts. Shaded only for players taking at least one three per game.',
+    ft_pct: 'Free throw %: made free throws divided by attempts. Shaded only for players taking at least one free throw per game.',
     adjm: "This game's margin per 100 possessions plus the opponent's adjusted rating, so beating a strong team counts for more. Roughly: how good the team played that night.",
     adj_net: 'Points scored minus points allowed per 100 possessions, adjusted for opponent strength and home court. The best single measure of team quality.',
     adj_off: 'Points scored per 100 possessions, adjusted for the quality of defenses faced and venue.',
@@ -398,7 +405,7 @@
       html = `<b>${esc(label)}</b><br>${esc(DEFS[key] || '')}`;
     } else if (el.dataset.pt) {
       const [label, v, p, who] = el.dataset.pt.split('|');
-      html = `<b>${esc(who)} · ${esc(label)}: ${esc(v)}</b><br>` + (p === '' ? (label === '3P%' ? 'No percentile: fewer than 1 three per game, or below 35% of team minutes.' : 'No percentile: below 35% of team minutes.') : `${ord(+p)} percentile among qualified D1 players`);
+      html = `<b>${esc(who)} · ${esc(label)}: ${esc(v)}</b><br>` + (p === '' ? (label === '3P%' ? 'No percentile: fewer than 1 three per game, or below 35% of team minutes.' : label === 'FT%' ? 'No percentile: fewer than 1 free throw per game, or below 35% of team minutes.' : 'No percentile: below 35% of team minutes.') : `${ord(+p)} percentile among qualified D1 players`);
     } else return;
     ptip.innerHTML = html;
     ptip.style.display = 'block';
@@ -546,13 +553,14 @@
         </tbody></table></div>
         <hr class="profile-divider">
         <div class="profile-section-title">Roster</div>
-        <div class="table-wrap"><table class="p-table"><thead><tr><th>Player</th>${th('Pos', 'pos')}${th('GP', 'gp', 'r')}${th('MPG', 'mpg', 'r')}${th('% Min', 'pct_min', 'r')}${th('PPG', 'ppg', 'r')}${th('RPG', 'rpg', 'r')}${th('APG', 'apg', 'r')}${th('TS%', 'ts_pct', 'r')}${th('3P%', 'fg3_pct', 'r')}</tr></thead><tbody>
-          ${p.roster.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="muted">${esc(r.pos || '')}</td><td class="r num">${r.gp}</td><td class="r num">${r.mpg.toFixed(1)}</td>
+        <div class="table-wrap roster-wrap" tabindex="0" aria-label="Roster stats, scrolls sideways"><table class="p-table roster"><thead><tr><th class="pname">Player</th>${th('Pos', 'pos')}${th('GP', 'gp', 'r')}${th('MPG', 'mpg', 'r')}${th('% Min', 'pct_min', 'r')}${th('PPG', 'ppg', 'r')}${th('RPG', 'rpg', 'r')}${th('APG', 'apg', 'r')}${th('TS%', 'ts_pct', 'r')}${th('FG%', 'fg_pct', 'r')}${th('3P%', 'fg3_pct', 'r')}${th('FT%', 'ft_pct', 'r')}</tr></thead><tbody>
+          ${p.roster.map((r) => `<tr><td class="pname"><b>${esc(r.name)}</b></td><td class="muted">${esc(r.pos || '')}</td><td class="r num">${r.gp}</td><td class="r num">${r.mpg.toFixed(1)}</td>
             <td class="r num ${r.q ? '' : 'muted'}">${r.pct_min.toFixed(0)}%</td>
             <td class="r num">${pc(r.ppg, r.ppg_p, '', 'PPG', r.name)}</td><td class="r num">${pc(r.rpg, r.rpg_p, '', 'RPG', r.name)}</td><td class="r num">${pc(r.apg, r.apg_p, '', 'APG', r.name)}</td>
-            <td class="r num">${pc(r.ts_pct, r.ts_pct_p, '%', 'TS%', r.name)}</td><td class="r num">${pc(r.fg3_pct, r.fg3_pct_p, '%', '3P%', r.name)}</td></tr>`).join('')}
+            <td class="r num">${pc(r.ts_pct, r.ts_pct_p, '%', 'TS%', r.name)}</td><td class="r num">${pc(r.fg_pct, r.fg_pct_p, '%', 'FG%', r.name)}</td>
+            <td class="r num">${pc(r.fg3_pct, r.fg3_pct_p, '%', '3P%', r.name)}</td><td class="r num">${pc(r.ft_pct, r.ft_pct_p, '%', 'FT%', r.name)}</td></tr>`).join('')}
         </tbody></table></div>
-        <p class="p-note">Shading shows each player's percentile among D1 players who have played at least ${p.qualify}% of their team's minutes; players below that show their stats without shading. Hover or tap any number for its exact percentile, and any column name for what it means.</p>
+        <p class="p-note">Shading shows each player's percentile among D1 players who have played at least ${p.qualify}% of their team's minutes; players below that show their stats without shading. Hover or tap any number for its exact percentile, and any column name for what it means. On smaller screens the table scrolls sideways.</p>
       </div></div>`;
     box.querySelector('.profile-close').addEventListener('click', closeTeam);
     requestAnimationFrame(() => trend(box.querySelector('#p-trend'), p.games));
