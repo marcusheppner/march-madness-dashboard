@@ -317,6 +317,12 @@
   .p-table .W { color: #15803d; font-weight: 700; } .p-table .L { color: #b91c1c; font-weight: 700; }
   .p-table .muted { color: #94a3b8; }
   .p-table .pc { display: inline-block; min-width: 44px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 600; }
+  .def { cursor: help; text-decoration: underline dotted #94a3b8; text-underline-offset: 3px; }
+  .def:hover, .def:focus-visible { color: var(--mm-blue); text-decoration-color: var(--mm-blue); }
+  .p-table .pc { cursor: help; } .p-table .pc.plain { padding: 2px 0; min-width: 0; font-weight: 400; }
+  .p-table .pc:hover, .p-table .pc:focus-visible { outline: 2px solid #0f172a; outline-offset: 1px; }
+  .ptip2 { position: fixed; z-index: 10; display: none; max-width: 300px; background: #0f172a; color: #fff; border-radius: 8px; padding: 8px 11px; font-size: .8rem; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.35); pointer-events: none; }
+  .ptip2 b { font-weight: 700; }
   .p-note { font-size: .78rem; color: #64748b; margin-top: 8px; }
   .p-loading { padding: 60px; text-align: center; color: #64748b; background: #fff; border-radius: 14px; }
   .ptip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px; padding: 6px 9px; font-size: .78rem; line-height: 1.4; display: none; white-space: nowrap; z-index: 3; }
@@ -331,6 +337,68 @@
   const dlg = document.getElementById('profile'), box = document.getElementById('p-content');
   const CHECK_LABELS = {elite: 'Elite overall', balanced: 'Balanced', tested: 'Battle-tested', form: 'In form', trapezoid: 'In the trapezoid'};
   const cache = {};
+  const DEFS = {
+    pos: 'Listed position: G guard, F forward, C center.',
+    gp: 'Games played: games he got into this season.',
+    mpg: 'Minutes per game, in the games he played.',
+    pct_min: "Share of all the team's minutes that he was on the floor. 100% means he never sat. Players need 35% for a percentile.",
+    ppg: 'Points per game.',
+    rpg: 'Rebounds per game, offensive and defensive.',
+    apg: 'Assists per game: passes that led directly to a made basket.',
+    ts_pct: 'True shooting %: points per shooting attempt, with threes worth more and free throws counted. Formula: points ÷ (2 × (FGA + 0.44 × FTA)). For D1 rotation players this season, about 56% is average and 61%+ is top quarter.',
+    fg3_pct: 'Three-point %: made threes divided by three-point attempts. Shaded only for players taking at least one three per game.',
+    adjm: "This game's margin per 100 possessions plus the opponent's adjusted rating, so beating a strong team counts for more. Roughly: how good the team played that night.",
+    adj_net: 'Points scored minus points allowed per 100 possessions, adjusted for opponent strength and home court. The best single measure of team quality.',
+    adj_off: 'Points scored per 100 possessions, adjusted for the quality of defenses faced and venue.',
+    adj_def: 'Points allowed per 100 possessions, adjusted for the quality of offenses faced. Lower is better; the bar is flipped so red means good.',
+    adj_sos: "Strength of schedule: the average adjusted net rating of every opponent played.",
+    last10_form: 'The average opponent-adjusted margin over the last 10 games. Shows whether a team is playing above or below its season level lately.',
+    win_pct: 'Share of games won.',
+    efg_pct: 'Effective field goal %: field goal % with threes counted as 1.5 makes, since they are worth more.',
+    fg3_pct_team: 'Three-point %: made threes divided by attempts.',
+    fg3_rate: 'Share of all shot attempts that are threes. A style stat: high means a three-heavy offense.',
+    ft_pct: 'Free throw %: made free throws divided by attempts.',
+    ft_rate: 'Free throw attempts per field goal attempt. Measures how often a team gets to the line.',
+    ast_rate: 'Share of made baskets that were assisted. High means the ball moves; low means more one-on-one scoring.',
+    tov_pct: 'Turnovers per possession. Lower is better; flipped so red means good.',
+    opp_tov_pct: 'Turnovers the defense forces per opponent possession.',
+    oreb_pct: "Share of the team's own missed shots it rebounds.",
+    dreb_pct: "Share of opponents' missed shots the team rebounds.",
+    opp_efg_pct: "Opponents' effective field goal %. Lower is better; flipped so red means good.",
+    opp_fg3_pct: "Opponents' three-point %. Lower is better; flipped so red means good.",
+    opp_ft_rate: "Opponents' free throw attempts per field goal attempt. Lower is better (fewer fouls); flipped so red means good.",
+    tempo: 'Possessions per game. Shows pace only: red means faster, not better.',
+    top5_min_share: "Share of the team's minutes played by its five most-used players. High means a tight rotation.",
+    top_scorer_pts_share: "Share of the team's points scored by its leading scorer. High means one-star reliance.",
+  };
+  const ptip = document.createElement('div');
+  ptip.className = 'ptip2'; ptip.setAttribute('role', 'tooltip'); ptip.id = 'ptip2';
+  dlg.appendChild(ptip);
+  function showTip(el) {
+    const {esc, ord} = window.MM;
+    let html = '';
+    if (el.dataset.def) {
+      const [label, key] = el.dataset.def.split('|');
+      html = `<b>${esc(label)}</b><br>${esc(DEFS[key] || '')}`;
+    } else if (el.dataset.pt) {
+      const [label, v, p, who] = el.dataset.pt.split('|');
+      html = `<b>${esc(who)} · ${esc(label)}: ${esc(v)}</b><br>` + (p === '' ? (label === '3P%' ? 'No percentile: fewer than 1 three per game, or below 35% of team minutes.' : 'No percentile: below 35% of team minutes.') : `${ord(+p)} percentile among qualified D1 players`);
+    } else return;
+    ptip.innerHTML = html;
+    ptip.style.display = 'block';
+    const r = el.getBoundingClientRect(), tw = ptip.offsetWidth, th = ptip.offsetHeight;
+    const left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+    const top = r.top - th - 8 > 8 ? r.top - th - 8 : r.bottom + 8;
+    ptip.style.left = left + 'px'; ptip.style.top = top + 'px';
+    el.setAttribute('aria-describedby', 'ptip2');
+  }
+  const hideTip = () => { ptip.style.display = 'none'; };
+  const tipTarget = (e) => e.target.closest && e.target.closest('[data-def],[data-pt]');
+  dlg.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const t = tipTarget(e); t ? showTip(t) : hideTip(); } });
+  dlg.addEventListener('pointerleave', hideTip);
+  dlg.addEventListener('click', (e) => { const t = tipTarget(e); if (t) { e.stopPropagation(); showTip(t); } else hideTip(); });
+  dlg.addEventListener('focusin', (e) => { const t = tipTarget(e); t ? showTip(t) : hideTip(); });
+  dlg.addEventListener('scroll', hideTip, true);
   const fmtVal = (s) => s.v == null ? '–' : (s.fmt === '+' ? (s.v > 0 ? '+' : '') + s.v.toFixed(1) : s.fmt === '%' ? s.v.toFixed(1) + '%' : s.v.toFixed(1));
 
   function bars(groups) {
@@ -338,7 +406,7 @@
     return groups.map((g) => `<div class="p-group"><h4>${esc(g.name)}</h4>${g.stats.map((s) => {
       if (s.p == null) return '';
       const c = shade(s.p);
-      return `<div class="pbar"><span>${esc(s.label)}</span>
+      return `<div class="pbar"><span class="def" tabindex="0" data-def="${esc(s.label)}|${s.key === 'fg3_pct' ? 'fg3_pct_team' : s.key}">${esc(s.label)}</span>
         <span class="pbar-track"><span class="pbar-fill" style="width:${s.p}%;background:${c.bg}"></span><span class="pbar-dot num" style="left:${s.p}%;background:${c.bg};color:${c.fg}">${Math.round(s.p)}</span></span>
         <span class="pbar-val num">${fmtVal(s)}</span></div>`;
     }).join('')}</div>`).join('');
@@ -376,7 +444,14 @@
 
   function draw(p) {
     const {esc, ord, shade, yy, deep} = window.MM;
-    const pc = (v, pctl, suf = '') => v == null ? '<span class="muted">–</span>' : pctl == null ? `${v.toFixed(1)}${suf}` : (() => { const c = shade(pctl); return `<span class="pc num" style="background:${c.bg};color:${c.fg}" title="${ord(pctl)} percentile">${v.toFixed(1)}${suf}</span>`; })();
+    const pc = (v, pctl, suf, label, who) => {
+      if (v == null) return '<span class="muted">–</span>';
+      const tip = `data-pt="${label}|${v.toFixed(1)}${suf}|${pctl == null ? '' : pctl}|${esc(who)}" tabindex="0"`;
+      if (pctl == null) return `<span class="pc plain num" ${tip}>${v.toFixed(1)}${suf}</span>`;
+      const c = shade(pctl);
+      return `<span class="pc num" ${tip} style="background:${c.bg};color:${c.fg}">${v.toFixed(1)}${suf}</span>`;
+    };
+    const th = (label, key, cls = '') => `<th class="${cls}"><span class="def" tabindex="0" data-def="${label}|${key}">${label}</span></th>`;
     const site = (s) => s === 'H' ? 'Home' : s === 'A' ? 'Away' : 'Neutral';
     box.innerHTML = `<div class="profile-page">
       <div class="profile-hero">
@@ -395,14 +470,14 @@
         <hr class="profile-divider">
         <div class="profile-section-title">Percentile profile</div>
         <div class="p-grid">${bars(p.groups)}</div>
-        <p class="p-note">Each bar is the team's percentile among all D1 teams this season (100 = best). Stats where lower is better, like turnover rate and defense, are flipped so a longer red bar is always good. Tempo shows pace, not quality.</p>
+        <p class="p-note">Each bar is the team's percentile among all D1 teams this season (100 = best). Stats where lower is better, like turnover rate and defense, are flipped so a longer red bar is always good. Tempo shows pace, not quality. Hover or tap a stat's name for its definition.</p>
         <hr class="profile-divider">
         <div class="profile-section-title">Game-by-game form</div>
         <div class="trend" id="p-trend"></div>
         <div class="trend-key"><span><i style="background:#F47B20"></i>Win</span><span><i style="border:2px solid #94a3b8;background:#fff"></i>Loss</span><span><i style="background:#2F8FE0;border-radius:2px;height:3px;width:16px"></i>5-game average</span><span>Each dot: margin per 100 possessions plus the opponent's rating</span></div>
         <hr class="profile-divider">
         <div class="profile-section-title">Schedule</div>
-        <div class="table-wrap"><table class="p-table"><thead><tr><th>Date</th><th>Opponent</th><th>Site</th><th>Result</th><th class="r">Adj. margin</th></tr></thead><tbody>
+        <div class="table-wrap"><table class="p-table"><thead><tr><th>Date</th><th>Opponent</th><th>Site</th><th>Result</th>${th('Adj. margin', 'adjm', 'r')}</tr></thead><tbody>
           ${p.games.map((g) => `<tr><td class="num">${new Date(g.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'})}</td>
             <td>${esc(g.opp)} ${g.opp_rank ? `<span class="muted num">#${g.opp_rank}</span>` : '<span class="muted">non-D1</span>'}</td><td>${site(g.site)}</td>
             <td class="num"><span class="${g.win ? 'W' : 'L'}">${g.win ? 'W' : 'L'}</span> ${g.pts}-${g.opp_pts}</td>
@@ -410,13 +485,13 @@
         </tbody></table></div>
         <hr class="profile-divider">
         <div class="profile-section-title">Roster</div>
-        <div class="table-wrap"><table class="p-table"><thead><tr><th>Player</th><th>Pos</th><th class="r">GP</th><th class="r">MPG</th><th class="r">% Min</th><th class="r">PPG</th><th class="r">RPG</th><th class="r">APG</th><th class="r">TS%</th><th class="r">3P%</th></tr></thead><tbody>
+        <div class="table-wrap"><table class="p-table"><thead><tr><th>Player</th>${th('Pos', 'pos')}${th('GP', 'gp', 'r')}${th('MPG', 'mpg', 'r')}${th('% Min', 'pct_min', 'r')}${th('PPG', 'ppg', 'r')}${th('RPG', 'rpg', 'r')}${th('APG', 'apg', 'r')}${th('TS%', 'ts_pct', 'r')}${th('3P%', 'fg3_pct', 'r')}</tr></thead><tbody>
           ${p.roster.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="muted">${esc(r.pos || '')}</td><td class="r num">${r.gp}</td><td class="r num">${r.mpg.toFixed(1)}</td>
             <td class="r num ${r.q ? '' : 'muted'}">${r.pct_min.toFixed(0)}%</td>
-            <td class="r num">${pc(r.ppg, r.ppg_p)}</td><td class="r num">${pc(r.rpg, r.rpg_p)}</td><td class="r num">${pc(r.apg, r.apg_p)}</td>
-            <td class="r num">${pc(r.ts_pct, r.ts_pct_p, '%')}</td><td class="r num">${pc(r.fg3_pct, r.fg3_pct_p, '%')}</td></tr>`).join('')}
+            <td class="r num">${pc(r.ppg, r.ppg_p, '', 'PPG', r.name)}</td><td class="r num">${pc(r.rpg, r.rpg_p, '', 'RPG', r.name)}</td><td class="r num">${pc(r.apg, r.apg_p, '', 'APG', r.name)}</td>
+            <td class="r num">${pc(r.ts_pct, r.ts_pct_p, '%', 'TS%', r.name)}</td><td class="r num">${pc(r.fg3_pct, r.fg3_pct_p, '%', '3P%', r.name)}</td></tr>`).join('')}
         </tbody></table></div>
-        <p class="p-note">Shading shows each player's percentile among D1 players who have played at least ${p.qualify}% of their team's minutes; players below that show their stats without shading. 3P% is shaded only for players taking at least one three per game.</p>
+        <p class="p-note">Shading shows each player's percentile among D1 players who have played at least ${p.qualify}% of their team's minutes; players below that show their stats without shading. Hover or tap any number for its exact percentile, and any column name for what it means.</p>
       </div></div>`;
     box.querySelector('.profile-close').addEventListener('click', closeTeam);
     requestAnimationFrame(() => trend(box.querySelector('#p-trend'), p.games));
