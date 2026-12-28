@@ -25,6 +25,7 @@
     --pct-lo: #2F5AA8; --pct-mid: #E6E6E6; --pct-hi: #D22D49;
   }
 
+  html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   body { font-family: var(--mm-font-sans); background: var(--page); color: #1e293b; overflow-x: clip; }
   .num { font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -94,6 +95,87 @@
 </div>
 
 <style>
+  @keyframes titleFadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes titlePulse { 0%,100% { opacity:.18; } 50% { opacity:.38; } }
+  @keyframes titleLineGrow { from { stroke-dashoffset:900; } to { stroke-dashoffset:0; } }
+  .hero { background: linear-gradient(135deg, #050d1f 0%, #0a1f45 40%, #0b2a55 70%, #061426 100%); position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero-bg .pulse { opacity: .22; animation: titlePulse 4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .hero-bg .grow { stroke-dashoffset: 0; } }
+  .hero-bg .pulse:nth-of-type(2) { animation-delay: 1.3s; } .hero-bg .pulse:nth-of-type(3) { animation-delay: 2.6s; }
+  .hero-bg .grow { stroke-dasharray: 900; stroke-dashoffset: 900; animation: titleLineGrow 2.5s ease forwards; }
+  .hero-bg .grow:nth-of-type(5) { animation-delay: .4s; } .hero-bg .grow:nth-of-type(6) { animation-delay: .8s; } .hero-bg .grow:nth-of-type(7) { animation-delay: 1.2s; }
+  .title-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 60px 32px 48px; max-width: 1100px; margin: 0 auto; }
+  .title-badge { background: rgba(244,123,32,.16); border: 1px solid rgba(244,123,32,.45); color: #ffb57a; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 22px; animation: titleFadeUp .6s ease both; text-align: center; }
+  .title-heading { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.08; text-align: center; color: #fff; margin: 0 0 16px; animation: titleFadeUp .7s ease .1s both; }
+  .title-heading span { background: linear-gradient(90deg, #F47B20, #FFB057 45%, #2F8FE0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .title-sub { font-size: 1.15rem; color: #a8b8cc; text-align: center; max-width: 640px; line-height: 1.6; margin: 0 0 40px; animation: titleFadeUp .7s ease .2s both; }
+  .title-stats { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 44px; animation: titleFadeUp .7s ease .3s both; }
+  .title-stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 20px 26px; text-align: center; min-width: 140px; transition: background .25s, border-color .25s, transform .25s; }
+  .title-stat:hover { background: rgba(47,143,224,.12); border-color: rgba(47,143,224,.35); transform: translateY(-4px); }
+  .title-stat-num { font-size: 2.5rem; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 6px; }
+  .title-stat-label { font-size: .8rem; color: #7f93ad; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .title-divider { width: 60px; height: 3px; background: linear-gradient(90deg, #F47B20, #2F8FE0); border-radius: 2px; margin: 0 auto 36px; animation: titleFadeUp .7s ease .35s both; }
+  .title-features-label { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6b7f99; margin-bottom: 18px; animation: titleFadeUp .7s ease .4s both; }
+  .title-feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; width: 100%; max-width: 960px; animation: titleFadeUp .7s ease .45s both; }
+  .title-feature-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 20px 18px; display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+  .title-feature-card:hover { background: rgba(47,143,224,.1); border-color: rgba(47,143,224,.3); transform: translateY(-3px); }
+  .title-feature-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .title-feature-name { font-size: .98rem; font-weight: 700; color: #fff; }
+  .title-feature-desc { font-size: .86rem; color: #93a5bd; line-height: 1.5; }
+  .title-cta { margin-top: 36px; animation: titleFadeUp .7s ease .55s both; }
+  .title-cta a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px; background: var(--mm-orange); color: #fff; font-weight: 700; font-size: .95rem; text-decoration: none; transition: background .2s, transform .2s; }
+  .title-cta a:hover { background: #ff8c33; transform: translateY(-2px); }
+  @media (max-width: 640px) { .title-content { padding: 44px 18px 36px; } .title-stat { min-width: 0; flex: 1 1 40%; padding: 16px 12px; } .title-stat-num { font-size: 2rem; } }
+</style>
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <svg class="hero-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle class="pulse" cx="210" cy="160" r="170" fill="none" stroke="#F47B20" stroke-width="1.2"/>
+    <circle class="pulse" cx="1010" cy="520" r="230" fill="none" stroke="#2F8FE0" stroke-width="1.2"/>
+    <circle class="pulse" cx="600" cy="640" r="140" fill="none" stroke="#F47B20" stroke-width="1"/>
+    <path class="grow" d="M60 90 H200 V230 H340 V160 H480" fill="none" stroke="#2F8FE0" stroke-width="1" opacity=".3"/>
+    <path class="grow" d="M60 370 H200 V230" fill="none" stroke="#2F8FE0" stroke-width="1" opacity=".3"/>
+    <path class="grow" d="M1140 110 H1000 V250 H860 V180 H720" fill="none" stroke="#F47B20" stroke-width="1" opacity=".28"/>
+    <path class="grow" d="M1140 390 H1000 V250" fill="none" stroke="#F47B20" stroke-width="1" opacity=".28"/>
+    <path d="M420 700 A180 180 0 0 1 780 700" fill="none" stroke="#ffffff" stroke-width="1" opacity=".07"/>
+    <line x1="600" y1="0" x2="600" y2="700" stroke="#ffffff" stroke-width="1" opacity=".04"/>
+    <circle cx="480" cy="160" r="4" fill="#2F8FE0" opacity=".45"/><circle cx="720" cy="180" r="4" fill="#F47B20" opacity=".45"/>
+    <circle cx="200" cy="230" r="3.5" fill="#2F8FE0" opacity=".4"/><circle cx="1000" cy="250" r="3.5" fill="#F47B20" opacity=".4"/>
+  </svg>
+  <div class="title-content">
+    <div class="title-badge" id="hero-badge">Men's college basketball · updated daily</div>
+    <h1 class="title-heading" id="hero-title">Find the next <span>national champion</span><br>before March does</h1>
+    <p class="title-sub">Every NCAA champion leaves a trail in its regular-season numbers. This dashboard measures every Division I team against what the last five champions and twenty Final Four teams looked like before the bracket came out, and flags who fits that profile today.</p>
+    <div class="title-stats">
+      <div class="title-stat"><div class="title-stat-num num" id="h-teams">–</div><div class="title-stat-label">D1 teams tracked</div></div>
+      <div class="title-stat"><div class="title-stat-num num" id="h-games">–</div><div class="title-stat-label">Games this season</div></div>
+      <div class="title-stat"><div class="title-stat-num num" id="h-hist">–</div><div class="title-stat-label">Tournament teams studied</div></div>
+      <div class="title-stat"><div class="title-stat-num num" id="h-all5" style="color:var(--mm-orange)">–</div><div class="title-stat-label">Fit the full profile</div></div>
+    </div>
+    <div class="title-divider"></div>
+    <div class="title-features-label">How to read it</div>
+    <div class="title-feature-grid">
+      <a class="title-feature-card" href="#checks-card">
+        <div class="title-feature-icon" style="background:rgba(244,123,32,.15)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffa060" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div>
+        <div class="title-feature-name">The five checks</div>
+        <div class="title-feature-desc">Traits nearly every recent champion shared, with how often past contenders passed each one.</div>
+      </a>
+      <a class="title-feature-card" href="#table-card">
+        <div class="title-feature-icon" style="background:rgba(47,143,224,.15)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6fb3f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div class="title-feature-name">Team rankings</div>
+        <div class="title-feature-desc">Every team ranked by opponent-adjusted efficiency, with each stat shown as a D1 percentile.</div>
+      </a>
+      <a class="title-feature-card" href="#table-card">
+        <div class="title-feature-icon" style="background:rgba(210,45,73,.15)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f07a8e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <div class="title-feature-name">Red is good, blue is bad</div>
+        <div class="title-feature-desc">Shading follows a Baseball Savant-style scale from the bottom of D1 to the top. Hover any cell for the exact number.</div>
+      </a>
+    </div>
+    <div class="title-cta"><a href="#contender-watch">See this season's contenders <span aria-hidden="true">↓</span></a></div>
+  </div>
+</section>
+
+<style>
   .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .stat-card { background: rgba(255,255,255,.05); border-radius: 10px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.08); text-align: center; transition: background .2s, border-color .2s, transform .2s; }
   .stat-card:hover { background: rgba(47,143,224,.12); border-color: rgba(47,143,224,.3); transform: translateY(-2px); }
@@ -124,7 +206,6 @@
     <div class="stat-card"><div class="val accent num" id="s-all5">–</div><div class="lbl">Pass all 5 checks</div><div class="sub" id="s-all5-names">&nbsp;</div></div>
     <div class="stat-card"><div class="val num" id="s-4plus">–</div><div class="lbl">Pass 4 or more</div><div class="sub">of every D1 team</div></div>
     <div class="stat-card"><div class="val small" id="s-top">–</div><div class="lbl">No. 1 in adjusted net</div><div class="sub num" id="s-top-sub">&nbsp;</div></div>
-    <div class="stat-card"><div class="val num" id="s-games">–</div><div class="lbl">Games played</div><div class="sub" id="s-date">&nbsp;</div></div>
   </div>
 
   <section class="card" id="checks-card">
@@ -278,8 +359,11 @@
     $('#s-4plus').textContent = four.length;
     $('#s-top').textContent = d.teams[0].team;
     $('#s-top-sub').textContent = `${d.teams[0].w}-${d.teams[0].l} · ${d.teams[0].net > 0 ? '+' : ''}${d.teams[0].net.toFixed(1)} per 100`;
-    $('#s-games').textContent = d.games.toLocaleString();
-    $('#s-date').textContent = `through ${dt}`;
+    $('#h-teams').textContent = d.teams.length;
+    $('#h-games').textContent = d.games.toLocaleString();
+    $('#h-hist').textContent = d.history_teams ?? 340;
+    $('#h-all5').textContent = all5.length;
+    $('#hero-badge').textContent = `Men's college basketball · ${d.season - 1}-${String(d.season).slice(2)} · through ${dt}`;
     $('#checks').innerHTML = d.checks.map((c) => `<div class="check-item">
       <div class="check-key"><i></i>${esc(c.label)}</div>
       <div class="check-rule">${esc(c.rule)}</div>

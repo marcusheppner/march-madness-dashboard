@@ -82,7 +82,7 @@ teams = [{
 } for _, t in cur.iterrows()]
 
 out = {"updated": stamp["latest_game_date"], "season": stamp["current_season"],
-       "games": stamp["current_season_games"], "history_seasons": sorted(int(s) for s in hist.season.unique()),
+       "games": stamp["current_season_games"], "history_seasons": sorted(int(s) for s in hist.season.unique()), "history_teams": int(len(hist)),
        "checks": checks_out, "history_all": all5, "teams": teams}
 (SITE / "data" / "contenders.json").write_text(json.dumps(out, separators=(",", ":")))
 print(f"{len(teams)} teams; checks:", [(c["label"], c["champions"], c["final_four"]) for c in checks_out], all5)
