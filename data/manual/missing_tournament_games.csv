@@ -1,0 +1,5 @@
+season,game_id,team_id,ncaa_round,win,note
+2017,manual-2017-ff-1,116,First Four,True,Mount St. Mary's 67 New Orleans 66 (Mar 14 2017; missing from ESPN source)
+2017,manual-2017-ff-1,2443,First Four,False,Mount St. Mary's 67 New Orleans 66 (Mar 14 2017; missing from ESPN source)
+2017,manual-2017-ff-2,2306,First Four,True,Kansas State 95 Wake Forest 88 (Mar 14 2017; missing from ESPN source)
+2017,manual-2017-ff-2,154,First Four,False,Kansas State 95 Wake Forest 88 (Mar 14 2017; missing from ESPN source)

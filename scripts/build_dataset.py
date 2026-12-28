@@ -18,7 +18,7 @@ import pandas as pd
 SRC = Path(sys.argv[1]) / "mbb"
 OUT = Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
-FIRST_SEASON = 2022              # season = year the tournament is played (2022 = 2021-22)
+FIRST_SEASON = 2017              # season = year the tournament is played (2017 = 2016-17); 2020 had no tournament (COVID)
 
 available = sorted(int(m.group(1)) for f in (SRC / "schedules/parquet").glob("mbb_schedule_*.parquet")
                    if (m := re.search(r"_(\d{4})\.parquet$", f.name)))
@@ -27,6 +27,7 @@ MIN_D1_GAMES = 15                # teams with fewer regular-season games are tre
 
 ROUND_ORDER = {"First Four": 0, "1st Round": 1, "2nd Round": 2, "Sweet 16": 3,
                "Elite 8": 4, "Final Four": 5, "National Championship": 6}
+ROUND_UPPER = {k.upper(): k for k in ROUND_ORDER}
 ROUND_NAME = {0: "Lost First Four", 1: "Lost Round of 64", 2: "Lost Round of 32",
               3: "Lost Sweet 16", 4: "Lost Elite 8", 5: "Lost Final Four",
               6: "Lost Championship", 7: "Champion"}
@@ -41,8 +42,8 @@ def write_by_season(df, name):
 
 
 def game_type(headline, season_type):
-    h = headline if isinstance(headline, str) else ""
-    if "Men's Basketball Championship" in h:
+    h = headline.upper() if isinstance(headline, str) else ""   # older seasons write headlines in capitals
+    if "MEN'S BASKETBALL CHAMPIONSHIP" in h:
         return "ncaa_tournament"
     if season_type == 3:
         return "other_postseason"   # NIT, CBI, Crown, etc.
@@ -50,10 +51,10 @@ def game_type(headline, season_type):
 
 
 def ncaa_round(headline):
-    if not isinstance(headline, str) or "Men's Basketball Championship" not in headline:
+    if not isinstance(headline, str) or "MEN'S BASKETBALL CHAMPIONSHIP" not in headline.upper():
         return None
-    last = headline.split(" - ")[-1].strip()
-    return last if last in ROUND_ORDER else None
+    last = headline.split(" - ")[-1].strip().upper()
+    return ROUND_UPPER.get(last)
 
 
 games, team_games, player_games, confs, conf_names = [], [], [], [], []
@@ -182,6 +183,13 @@ g["adj_net_eff_simple"] = g.net_eff + g.sos_opp_net_eff       # crude schedule a
 # ---------- NCAA tournament results (the outcome) ----------
 t = tg_out[tg_out.game_type == "ncaa_tournament"].copy()
 t["round_num"] = t.ncaa_round.map(ROUND_ORDER)
+# Tournament games the source is missing (data/manual/missing_tournament_games.csv): results only, no box scores
+miss_path = Path(__file__).resolve().parent.parent / "data/manual/missing_tournament_games.csv"
+if miss_path.exists():
+    miss = pd.read_csv(miss_path)
+    miss = miss[miss.season.isin(SEASONS)]
+    t = pd.concat([t, miss.assign(game_type="ncaa_tournament")[["season", "game_id", "team_id", "ncaa_round", "win", "game_type"]]
+                   .assign(round_num=lambda d: d.ncaa_round.map(ROUND_ORDER))], ignore_index=True)
 res = t.groupby(["season", "team_id"]).agg(
     ncaa_games=("game_id", "count"), ncaa_wins=("win", "sum"),
     last_round=("round_num", "max")).reset_index()
@@ -199,8 +207,8 @@ res.to_csv(OUT / "ncaa_tournament_results.csv", index=False)
 
 g = g.merge(res, on=["season", "team_id"], how="left")
 g["made_ncaa"] = g.ncaa_games.notna()
-done_seasons = set(res.season)
-g["season_status"] = ["complete" if y in done_seasons else "in_progress" for y in g.season]
+done_seasons = set(res.season)                       # seasons with a finished tournament (2020 had none)
+g["season_status"] = ["complete" if y < max(SEASONS) or y in done_seasons else "in_progress" for y in g.season]
 g["made_ncaa"] = g.made_ncaa.astype("object")
 g.loc[g.season_status == "in_progress", "made_ncaa"] = None      # not known yet
 g = g.round(4)
@@ -252,7 +260,8 @@ stamp = {"built_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
 
 # sanity checks: fail loudly (and fail the scheduled job) if the source format changes
 for y in done_seasons:
-    assert (res.season == y).sum() == 68, f"{y}: expected 68 tournament teams"
+    field = 67 if y == 2021 else 68                  # 2021: VCU-Oregon was a COVID no-contest, VCU never played
+    assert (res.season == y).sum() == field, f"{y}: expected {field} tournament teams, got {(res.season == y).sum()}"
     assert ((g.season == y) & (g.finish == "Champion")).sum() == 1, f"{y}: expected 1 champion"
 assert g[["off_eff", "def_eff", "tempo"]].notna().all().all(), "missing core team metrics"
 print(json.dumps(stamp))

@@ -1,341 +1,613 @@
 season,team_id,team,region,seed
-2022,2006,Akron,East,13
+2017,222,Villanova Wildcats,East,1
+2017,150,Duke Blue Devils,East,2
+2017,239,Baylor Bears,East,3
+2017,57,Florida Gators,East,4
+2017,258,Virginia Cavaliers,East,5
+2017,2567,SMU Mustangs,East,6
+2017,2579,South Carolina Gamecocks,East,7
+2017,275,Wisconsin Badgers,East,8
+2017,259,Virginia Tech Hokies,East,9
+2017,269,Marquette Golden Eagles,East,10
+2017,2507,Providence Friars,East,11
+2017,30,USC Trojans,East,11
+2017,350,UNC Wilmington Seahawks,East,12
+2017,2193,East Tennessee State Buccaneers,East,13
+2017,166,New Mexico State Aggies,East,14
+2017,2653,Troy Trojans,East,15
+2017,116,Mount St. Mary's Mountaineers,East,16
+2017,2443,New Orleans Privateers,East,16
+2017,2305,Kansas Jayhawks,Midwest,1
+2017,97,Louisville Cardinals,Midwest,2
+2017,2483,Oregon Ducks,Midwest,3
+2017,2509,Purdue Boilermakers,Midwest,4
+2017,66,Iowa State Cyclones,Midwest,5
+2017,156,Creighton Bluejays,Midwest,6
+2017,130,Michigan Wolverines,Midwest,7
+2017,2390,Miami Hurricanes,Midwest,8
+2017,127,Michigan State Spartans,Midwest,9
+2017,197,Oklahoma State Cowboys,Midwest,10
+2017,227,Rhode Island Rams,Midwest,11
+2017,2440,Nevada Wolf Pack,Midwest,12
+2017,261,Vermont Catamounts,Midwest,13
+2017,314,Iona Gaels,Midwest,14
+2017,55,Jacksonville State Gamecocks,Midwest,15
+2017,2428,North Carolina Central Eagles,Midwest,16
+2017,302,UC Davis Aggies,Midwest,16
+2017,153,North Carolina Tar Heels,South,1
+2017,96,Kentucky Wildcats,South,2
+2017,26,UCLA Bruins,South,3
+2017,2086,Butler Bulldogs,South,4
+2017,135,Minnesota Golden Gophers,South,5
+2017,2132,Cincinnati Bearcats,South,6
+2017,2168,Dayton Flyers,South,7
+2017,8,Arkansas Razorbacks,South,8
+2017,2550,Seton Hall Pirates,South,9
+2017,2724,Wichita State Shockers,South,10
+2017,2306,Kansas State Wildcats,South,11
+2017,154,Wake Forest Demon Deacons,South,11
+2017,2393,Middle Tennessee Blue Raiders,South,12
+2017,2737,Winthrop Eagles,South,13
+2017,2309,Kent State Golden Flashes,South,14
+2017,94,Northern Kentucky Norse,South,15
+2017,2640,Texas Southern Tigers,South,16
+2017,2250,Gonzaga Bulldogs,West,1
+2017,12,Arizona Wildcats,West,2
+2017,52,Florida State Seminoles,West,3
+2017,277,West Virginia Mountaineers,West,4
+2017,87,Notre Dame Fighting Irish,West,5
+2017,120,Maryland Terrapins,West,6
+2017,2608,Saint Mary's Gaels,West,7
+2017,77,Northwestern Wildcats,West,8
+2017,238,Vanderbilt Commodores,West,9
+2017,2670,VCU Rams,West,10
+2017,2752,Xavier Musketeers,West,11
+2017,163,Princeton Tigers,West,12
+2017,2083,Bucknell Bison,West,13
+2017,526,Florida Gulf Coast Eagles,West,14
+2017,155,North Dakota Fighting Hawks,West,15
+2017,2571,South Dakota State Jackrabbits,West,16
+2018,222,Villanova Wildcats,East,1
+2018,2509,Purdue Boilermakers,East,2
+2018,2641,Texas Tech Red Raiders,East,3
+2018,2724,Wichita State Shockers,East,4
+2018,277,West Virginia Mountaineers,East,5
+2018,57,Florida Gators,East,6
+2018,8,Arkansas Razorbacks,East,7
+2018,259,Virginia Tech Hokies,East,8
+2018,333,Alabama Crimson Tide,East,9
+2018,2086,Butler Bulldogs,East,10
+2018,179,St. Bonaventure Bonnies,East,11
+2018,26,UCLA Bruins,East,11
+2018,93,Murray State Racers,East,12
+2018,276,Marshall Thundering Herd,East,13
+2018,2617,Stephen F. Austin Lumberjacks,East,14
+2018,2239,Cal State Fullerton Titans,East,15
+2018,112358,Long Island University Sharks,East,16
+2018,2515,Radford Highlanders,East,16
+2018,2305,Kansas Jayhawks,Midwest,1
+2018,150,Duke Blue Devils,Midwest,2
+2018,127,Michigan State Spartans,Midwest,3
+2018,2,Auburn Tigers,Midwest,4
+2018,228,Clemson Tigers,Midwest,5
+2018,2628,TCU Horned Frogs,Midwest,6
+2018,227,Rhode Island Rams,Midwest,7
+2018,2550,Seton Hall Pirates,Midwest,8
+2018,152,NC State Wolfpack,Midwest,9
+2018,201,Oklahoma Sooners,Midwest,10
+2018,9,Arizona State Sun Devils,Midwest,11
+2018,183,Syracuse Orange,Midwest,11
+2018,166,New Mexico State Aggies,Midwest,12
+2018,232,Charleston Cougars,Midwest,13
+2018,2083,Bucknell Bison,Midwest,14
+2018,314,Iona Gaels,Midwest,15
+2018,219,Pennsylvania Quakers,Midwest,16
+2018,258,Virginia Cavaliers,South,1
+2018,2132,Cincinnati Bearcats,South,2
+2018,2633,Tennessee Volunteers,South,3
+2018,12,Arizona Wildcats,South,4
+2018,96,Kentucky Wildcats,South,5
+2018,2390,Miami Hurricanes,South,6
+2018,2440,Nevada Wolf Pack,South,7
+2018,156,Creighton Bluejays,South,8
+2018,2306,Kansas State Wildcats,South,9
+2018,251,Texas Longhorns,South,10
+2018,2350,Loyola Chicago Ramblers,South,11
+2018,2166,Davidson Wildcats,South,12
+2018,2084,Buffalo Bulls,South,13
+2018,2750,Wright State Raiders,South,14
+2018,2247,Georgia State Panthers,South,15
+2018,2378,UMBC Retrievers,South,16
+2018,2752,Xavier Musketeers,West,1
+2018,153,North Carolina Tar Heels,West,2
+2018,130,Michigan Wolverines,West,3
+2018,2250,Gonzaga Bulldogs,West,4
+2018,194,Ohio State Buckeyes,West,5
+2018,248,Houston Cougars,West,6
+2018,245,Texas A&M Aggies,West,7
+2018,142,Missouri Tigers,West,8
+2018,52,Florida State Seminoles,West,9
+2018,2507,Providence Friars,West,10
+2018,21,San Diego State Aztecs,West,11
+2018,2571,South Dakota State Jackrabbits,West,12
+2018,2430,UNC Greensboro Spartans,West,13
+2018,149,Montana Grizzlies,West,14
+2018,288,Lipscomb Bisons,West,15
+2018,2428,North Carolina Central Eagles,West,16
+2018,2640,Texas Southern Tigers,West,16
+2019,150,Duke Blue Devils,East,1
+2019,127,Michigan State Spartans,East,2
+2019,99,LSU Tigers,East,3
+2019,259,Virginia Tech Hokies,East,4
+2019,344,Mississippi State Bulldogs,East,5
+2019,120,Maryland Terrapins,East,6
+2019,97,Louisville Cardinals,East,7
+2019,2670,VCU Rams,East,8
+2019,2116,UCF Knights,East,9
+2019,135,Minnesota Golden Gophers,East,10
+2019,2057,Belmont Bruins,East,11
+2019,218,Temple Owls,East,11
+2019,2335,Liberty Flames,East,12
+2019,139,Saint Louis Billikens,East,13
+2019,43,Yale Bulldogs,East,14
+2019,71,Bradley Braves,East,15
+2019,2428,North Carolina Central Eagles,East,16
+2019,2449,North Dakota State Bison,East,16
+2019,153,North Carolina Tar Heels,Midwest,1
+2019,96,Kentucky Wildcats,Midwest,2
+2019,248,Houston Cougars,Midwest,3
+2019,2305,Kansas Jayhawks,Midwest,4
+2019,2,Auburn Tigers,Midwest,5
+2019,66,Iowa State Cyclones,Midwest,6
+2019,2747,Wofford Terriers,Midwest,7
+2019,328,Utah State Aggies,Midwest,8
+2019,264,Washington Huskies,Midwest,9
+2019,2550,Seton Hall Pirates,Midwest,10
+2019,194,Ohio State Buckeyes,Midwest,11
+2019,166,New Mexico State Aggies,Midwest,12
+2019,111,Northeastern Huskies,Midwest,13
+2019,2247,Georgia State Panthers,Midwest,14
+2019,2000,Abilene Christian Wildcats,Midwest,15
+2019,314,Iona Gaels,Midwest,16
+2019,258,Virginia Cavaliers,South,1
+2019,2633,Tennessee Volunteers,South,2
+2019,2509,Purdue Boilermakers,South,3
+2019,2306,Kansas State Wildcats,South,4
+2019,275,Wisconsin Badgers,South,5
+2019,222,Villanova Wildcats,South,6
+2019,2132,Cincinnati Bearcats,South,7
+2019,145,Ole Miss Rebels,South,8
+2019,201,Oklahoma Sooners,South,9
+2019,2294,Iowa Hawkeyes,South,10
+2019,2608,Saint Mary's Gaels,South,11
+2019,2483,Oregon Ducks,South,12
+2019,300,UC Irvine Anteaters,South,13
+2019,295,Old Dominion Monarchs,South,14
+2019,2142,Colgate Raiders,South,15
+2019,2241,Gardner-Webb Runnin' Bulldogs,South,16
+2019,2250,Gonzaga Bulldogs,West,1
+2019,130,Michigan Wolverines,West,2
+2019,2641,Texas Tech Red Raiders,West,3
+2019,52,Florida State Seminoles,West,4
+2019,269,Marquette Golden Eagles,West,5
+2019,2084,Buffalo Bulls,West,6
+2019,2440,Nevada Wolf Pack,West,7
+2019,183,Syracuse Orange,West,8
+2019,239,Baylor Bears,West,9
+2019,57,Florida Gators,West,10
+2019,9,Arizona State Sun Devils,West,11
+2019,2599,St. John's Red Storm,West,11
+2019,93,Murray State Racers,West,12
+2019,261,Vermont Catamounts,West,13
+2019,94,Northern Kentucky Norse,West,14
+2019,149,Montana Grizzlies,West,15
+2019,161,Fairleigh Dickinson Knights,West,16
+2019,2504,Prairie View A&M Panthers,West,16
+2021,130,Michigan Wolverines,East,1
+2021,333,Alabama Crimson Tide,East,2
+2021,251,Texas Longhorns,East,3
+2021,52,Florida State Seminoles,East,4
+2021,38,Colorado Buffaloes,East,5
+2021,252,BYU Cougars,East,6
+2021,41,UConn Huskies,East,7
+2021,99,LSU Tigers,East,8
+2021,179,St. Bonaventure Bonnies,East,9
+2021,120,Maryland Terrapins,East,10
+2021,127,Michigan State Spartans,East,11
+2021,26,UCLA Bruins,East,11
+2021,46,Georgetown Hoyas,East,12
+2021,2430,UNC Greensboro Spartans,East,13
+2021,2000,Abilene Christian Wildcats,East,14
+2021,314,Iona Gaels,East,15
+2021,116,Mount St. Mary's Mountaineers,East,16
+2021,2640,Texas Southern Tigers,East,16
+2021,356,Illinois Fighting Illini,Midwest,1
+2021,248,Houston Cougars,Midwest,2
+2021,277,West Virginia Mountaineers,Midwest,3
+2021,197,Oklahoma State Cowboys,Midwest,4
+2021,2633,Tennessee Volunteers,Midwest,5
+2021,21,San Diego State Aztecs,Midwest,6
+2021,228,Clemson Tigers,Midwest,7
+2021,2350,Loyola Chicago Ramblers,Midwest,8
+2021,59,Georgia Tech Yellow Jackets,Midwest,9
+2021,164,Rutgers Scarlet Knights,Midwest,10
+2021,183,Syracuse Orange,Midwest,11
+2021,204,Oregon State Beavers,Midwest,12
+2021,2335,Liberty Flames,Midwest,13
+2021,2413,Morehead State Eagles,Midwest,14
+2021,325,Cleveland State Vikings,Midwest,15
+2021,2182,Drexel Dragons,Midwest,16
+2021,239,Baylor Bears,South,1
+2021,194,Ohio State Buckeyes,South,2
+2021,8,Arkansas Razorbacks,South,3
+2021,2509,Purdue Boilermakers,South,4
+2021,222,Villanova Wildcats,South,5
+2021,2641,Texas Tech Red Raiders,South,6
+2021,57,Florida Gators,South,7
+2021,153,North Carolina Tar Heels,South,8
+2021,275,Wisconsin Badgers,South,9
+2021,259,Virginia Tech Hokies,South,10
+2021,328,Utah State Aggies,South,11
+2021,2737,Winthrop Eagles,South,12
+2021,249,North Texas Mean Green,South,13
+2021,2142,Colgate Raiders,South,14
+2021,198,Oral Roberts Golden Eagles,South,15
+2021,42,Hartford Hawks,South,16
+2021,2250,Gonzaga Bulldogs,West,1
+2021,2294,Iowa Hawkeyes,West,2
+2021,2305,Kansas Jayhawks,West,3
+2021,258,Virginia Cavaliers,West,4
+2021,156,Creighton Bluejays,West,5
+2021,30,USC Trojans,West,6
+2021,2483,Oregon Ducks,West,7
+2021,201,Oklahoma Sooners,West,8
+2021,142,Missouri Tigers,West,9
+2021,2670,VCU Rams,West,10
+2021,2181,Drake Bulldogs,West,11
+2021,2724,Wichita State Shockers,West,11
+2021,2540,UC Santa Barbara Gauchos,West,12
+2021,195,Ohio Bobcats,West,13
+2021,331,Eastern Washington Eagles,West,14
+2021,2253,Grand Canyon Lopes,West,15
+2021,2026,Appalachian State Mountaineers,West,16
+2021,2450,Norfolk State Spartans,West,16
 2022,239,Baylor,East,1
-2022,84,Indiana,East,12
 2022,96,Kentucky,East,2
-2022,269,Marquette,East,9
-2022,93,Murray State,East,7
-2022,2450,Norfolk State,East,16
-2022,153,North Carolina,East,8
 2022,2509,Purdue,East,3
-2022,2608,Saint Mary's,East,5
-2022,2612,Saint Peter's,East,15
-2022,2539,San Francisco,East,10
-2022,251,Texas,East,6
 2022,26,UCLA,East,4
+2022,2608,Saint Mary's,East,5
+2022,251,Texas,East,6
+2022,93,Murray State,East,7
+2022,153,North Carolina,East,8
+2022,269,Marquette,East,9
+2022,2539,San Francisco,East,10
 2022,259,Virginia Tech,East,11
+2022,84,Indiana,East,12
 2022,2751,Wyoming,East,12
+2022,2006,Akron,East,13
 2022,43,Yale,East,14
-2022,2,Auburn,Midwest,2
-2022,2142,Colgate,Midwest,14
-2022,156,Creighton,Midwest,9
-2022,2294,Iowa,Midwest,5
-2022,66,Iowa State,Midwest,11
-2022,55,Jacksonville State,Midwest,15
+2022,2612,Saint Peter's,East,15
+2022,2450,Norfolk State,East,16
 2022,2305,Kansas,Midwest,1
-2022,99,LSU,Midwest,6
-2022,2390,Miami,Midwest,10
+2022,2,Auburn,Midwest,2
+2022,275,Wisconsin,Midwest,3
 2022,2507,Providence,Midwest,4
-2022,257,Richmond,Midwest,12
+2022,2294,Iowa,Midwest,5
+2022,99,LSU,Midwest,6
+2022,30,USC,Midwest,7
 2022,21,San Diego State,Midwest,8
+2022,156,Creighton,Midwest,9
+2022,2390,Miami,Midwest,10
+2022,66,Iowa State,Midwest,11
+2022,257,Richmond,Midwest,12
 2022,2571,South Dakota State,Midwest,13
+2022,2142,Colgate,Midwest,14
+2022,55,Jacksonville State,Midwest,15
 2022,357,Texas A&M-Corpus Christi,Midwest,16
 2022,2640,Texas Southern,Midwest,16
-2022,30,USC,Midwest,7
-2022,275,Wisconsin,Midwest,3
 2022,12,Arizona,South,1
-2022,2803,Bryant,South,16
-2022,236,Chattanooga,South,13
-2022,36,Colorado State,South,6
-2022,48,Delaware,South,15
-2022,248,Houston,South,5
+2022,222,Villanova,South,2
+2022,2633,Tennessee,South,3
 2022,356,Illinois,South,4
-2022,2344,Longwood,South,14
-2022,2350,Loyola Chicago,South,10
-2022,130,Michigan,South,11
+2022,248,Houston,South,5
+2022,36,Colorado State,South,6
 2022,194,Ohio State,South,7
 2022,2550,Seton Hall,South,8
 2022,2628,TCU,South,9
-2022,2633,Tennessee,South,3
+2022,2350,Loyola Chicago,South,10
+2022,130,Michigan,South,11
 2022,5,UAB,South,12
-2022,222,Villanova,South,2
+2022,236,Chattanooga,South,13
+2022,2344,Longwood,South,14
+2022,48,Delaware,South,15
+2022,2803,Bryant,South,16
 2022,2750,Wright State,South,16
-2022,333,Alabama,West,6
-2022,8,Arkansas,West,4
-2022,68,Boise State,West,8
-2022,2239,Cal State Fullerton,West,15
-2022,2166,Davidson,West,10
-2022,150,Duke,West,2
-2022,2247,Georgia State,West,16
 2022,2250,Gonzaga,West,1
-2022,235,Memphis,West,9
+2022,150,Duke,West,2
+2022,2641,Texas Tech,West,3
+2022,8,Arkansas,West,4
+2022,41,UConn,West,5
+2022,333,Alabama,West,6
 2022,127,Michigan State,West,7
-2022,147,Montana State,West,14
-2022,166,New Mexico State,West,12
+2022,68,Boise State,West,8
+2022,235,Memphis,West,9
+2022,2166,Davidson,West,10
 2022,87,Notre Dame,West,11
 2022,164,Rutgers,West,11
-2022,2641,Texas Tech,West,3
-2022,41,UConn,West,5
+2022,166,New Mexico State,West,12
 2022,261,Vermont,West,13
-2023,150,Duke,East,5
-2023,161,Fairleigh Dickinson,East,16
-2023,2226,Florida Atlantic,East,9
-2023,2306,Kansas State,East,3
-2023,96,Kentucky,East,6
-2023,309,Louisiana,East,13
-2023,269,Marquette,East,2
-2023,235,Memphis,East,8
-2023,127,Michigan State,East,7
-2023,147,Montana State,East,14
-2023,198,Oral Roberts,East,12
-2023,2507,Providence,East,11
+2022,147,Montana State,West,14
+2022,2239,Cal State Fullerton,West,15
+2022,2247,Georgia State,West,16
 2023,2509,Purdue,East,1
+2023,269,Marquette,East,2
+2023,2306,Kansas State,East,3
 2023,2633,Tennessee,East,4
-2023,2640,Texas Southern,East,16
+2023,150,Duke,East,5
+2023,96,Kentucky,East,6
+2023,127,Michigan State,East,7
+2023,235,Memphis,East,8
+2023,2226,Florida Atlantic,East,9
 2023,30,USC,East,10
+2023,2507,Providence,East,11
+2023,198,Oral Roberts,East,12
+2023,309,Louisiana,East,13
+2023,147,Montana State,East,14
 2023,261,Vermont,East,15
-2023,2,Auburn,Midwest,9
-2023,2142,Colgate,Midwest,15
-2023,2181,Drake,Midwest,12
+2023,161,Fairleigh Dickinson,East,16
+2023,2640,Texas Southern,East,16
 2023,248,Houston,Midwest,1
-2023,84,Indiana,Midwest,4
-2023,2294,Iowa,Midwest,8
-2023,66,Iowa State,Midwest,6
-2023,338,Kennesaw State,Midwest,14
-2023,2309,Kent State,Midwest,13
-2023,2390,Miami,Midwest,5
-2023,344,Mississippi State,Midwest,11
-2023,94,Northern Kentucky,Midwest,16
-2023,213,Penn State,Midwest,10
-2023,221,Pittsburgh,Midwest,11
 2023,251,Texas,Midwest,2
-2023,245,Texas A&M,Midwest,7
 2023,2752,Xavier,Midwest,3
+2023,84,Indiana,Midwest,4
+2023,2390,Miami,Midwest,5
+2023,66,Iowa State,Midwest,6
+2023,245,Texas A&M,Midwest,7
+2023,2294,Iowa,Midwest,8
+2023,2,Auburn,Midwest,9
+2023,213,Penn State,Midwest,10
+2023,344,Mississippi State,Midwest,11
+2023,221,Pittsburgh,Midwest,11
+2023,2181,Drake,Midwest,12
+2023,2309,Kent State,Midwest,13
+2023,338,Kennesaw State,Midwest,14
+2023,2142,Colgate,Midwest,15
+2023,94,Northern Kentucky,Midwest,16
 2023,333,Alabama,South,1
 2023,12,Arizona,South,2
 2023,239,Baylor,South,3
-2023,232,Charleston,South,12
-2023,156,Creighton,South,6
-2023,231,Furman,South,13
-2023,120,Maryland,South,8
-2023,142,Missouri,South,7
-2023,152,NC State,South,11
-2023,163,Princeton,South,15
+2023,258,Virginia,South,4
 2023,21,San Diego State,South,5
+2023,156,Creighton,South,6
+2023,142,Missouri,South,7
+2023,120,Maryland,South,8
+2023,277,West Virginia,South,9
+2023,328,Utah State,South,10
+2023,152,NC State,South,11
+2023,232,Charleston,South,12
+2023,231,Furman,South,13
+2023,2540,UC Santa Barbara,South,14
+2023,163,Princeton,South,15
 2023,2546,Southeast Missouri State,South,16
 2023,357,Texas A&M-Corpus Christi,South,16
-2023,2540,UC Santa Barbara,South,14
-2023,328,Utah State,South,10
-2023,258,Virginia,South,4
-2023,277,West Virginia,South,9
-2023,9,Arizona State,West,11
-2023,8,Arkansas,West,8
-2023,68,Boise State,West,10
-2023,2250,Gonzaga,West,3
-2023,2253,Grand Canyon,West,14
-2023,47,Howard,West,16
-2023,356,Illinois,West,9
-2023,314,Iona,West,13
 2023,2305,Kansas,West,1
-2023,2440,Nevada,West,11
-2023,77,Northwestern,West,7
+2023,26,UCLA,West,2
+2023,2250,Gonzaga,West,3
+2023,41,UConn,West,4
 2023,2608,Saint Mary's,West,5
 2023,2628,TCU,West,6
-2023,26,UCLA,West,2
-2023,41,UConn,West,4
-2023,2427,UNC Asheville,West,15
+2023,77,Northwestern,West,7
+2023,8,Arkansas,West,8
+2023,356,Illinois,West,9
+2023,68,Boise State,West,10
+2023,9,Arizona State,West,11
+2023,2440,Nevada,West,11
 2023,2670,VCU,West,12
+2023,314,Iona,West,13
+2023,2253,Grand Canyon,West,14
+2023,2427,UNC Asheville,West,15
+2023,47,Howard,West,16
+2024,41,UConn,East,1
+2024,66,Iowa State,East,2
+2024,356,Illinois,East,3
 2024,2,Auburn,East,4
+2024,21,San Diego State,East,5
 2024,252,BYU,East,6
+2024,265,Washington State,East,7
+2024,2226,Florida Atlantic,East,8
+2024,77,Northwestern,East,9
 2024,2181,Drake,East,10
 2024,2184,Duquesne,East,11
-2024,2226,Florida Atlantic,East,8
-2024,356,Illinois,East,3
-2024,66,Iowa State,East,2
+2024,5,UAB,East,12
+2024,43,Yale,East,13
 2024,2413,Morehead State,East,14
-2024,77,Northwestern,East,9
-2024,21,San Diego State,East,5
 2024,2571,South Dakota State,East,15
 2024,56,Stetson,East,16
-2024,5,UAB,East,12
-2024,41,UConn,East,1
-2024,265,Washington State,East,7
-2024,43,Yale,East,13
-2024,2006,Akron,Midwest,14
-2024,36,Colorado State,Midwest,10
-2024,156,Creighton,Midwest,3
-2024,2250,Gonzaga,Midwest,5
-2024,2755,Grambling,Midwest,16
-2024,2305,Kansas,Midwest,4
-2024,2377,McNeese,Midwest,12
-2024,147,Montana State,Midwest,16
-2024,2483,Oregon,Midwest,11
 2024,2509,Purdue,Midwest,1
-2024,2612,Saint Peter's,Midwest,15
-2024,2535,Samford,Midwest,13
-2024,2579,South Carolina,Midwest,6
-2024,2628,TCU,Midwest,9
 2024,2633,Tennessee,Midwest,2
+2024,156,Creighton,Midwest,3
+2024,2305,Kansas,Midwest,4
+2024,2250,Gonzaga,Midwest,5
+2024,2579,South Carolina,Midwest,6
 2024,251,Texas,Midwest,7
 2024,328,Utah State,Midwest,8
+2024,2628,TCU,Midwest,9
+2024,36,Colorado State,Midwest,10
 2024,258,Virginia,Midwest,10
+2024,2483,Oregon,Midwest,11
+2024,2377,McNeese,Midwest,12
+2024,2535,Samford,Midwest,13
+2024,2006,Akron,Midwest,14
+2024,2612,Saint Peter's,Midwest,15
+2024,2755,Grambling,Midwest,16
+2024,147,Montana State,Midwest,16
+2024,248,Houston,South,1
+2024,269,Marquette,South,2
+2024,96,Kentucky,South,3
+2024,150,Duke,South,4
+2024,275,Wisconsin,South,5
+2024,2641,Texas Tech,South,6
+2024,57,Florida,South,7
+2024,158,Nebraska,South,8
+2024,245,Texas A&M,South,9
 2024,68,Boise State,South,10
 2024,38,Colorado,South,10
-2024,150,Duke,South,4
-2024,57,Florida,South,7
-2024,248,Houston,South,1
-2024,256,James Madison,South,12
-2024,96,Kentucky,South,3
-2024,2344,Longwood,South,16
-2024,269,Marquette,South,2
 2024,152,NC State,South,11
-2024,158,Nebraska,South,8
-2024,2473,Oakland,South,14
-2024,245,Texas A&M,South,9
-2024,2641,Texas Tech,South,6
+2024,256,James Madison,South,12
 2024,261,Vermont,South,13
+2024,2473,Oakland,South,14
 2024,98,Western Kentucky,South,15
-2024,275,Wisconsin,South,5
-2024,333,Alabama,West,4
+2024,2344,Longwood,South,16
+2024,153,North Carolina,West,1
 2024,12,Arizona,West,2
 2024,239,Baylor,West,3
-2024,232,Charleston,West,13
+2024,333,Alabama,West,4
+2024,2608,Saint Mary's,West,5
 2024,228,Clemson,West,6
-2024,2142,Colgate,West,14
 2024,2168,Dayton,West,7
-2024,2253,Grand Canyon,West,12
-2024,47,Howard,West,16
-2024,299,Long Beach State,West,15
-2024,127,Michigan State,West,9
 2024,344,Mississippi State,West,8
+2024,127,Michigan State,West,9
 2024,2440,Nevada,West,10
 2024,167,New Mexico,West,11
-2024,153,North Carolina,West,1
-2024,2608,Saint Mary's,West,5
+2024,2253,Grand Canyon,West,12
+2024,232,Charleston,West,13
+2024,2142,Colgate,West,14
+2024,299,Long Beach State,West,15
+2024,47,Howard,West,16
 2024,2681,Wagner,West,16
-2025,2006,Akron,East,13
-2025,333,Alabama,East,2
-2025,44,American University,East,16
-2025,12,Arizona,East,4
-2025,252,BYU,East,6
-2025,239,Baylor,East,9
 2025,150,Duke,East,1
-2025,2335,Liberty,East,12
-2025,344,Mississippi State,East,8
-2025,149,Montana,East,14
-2025,116,Mount St. Mary's,East,16
-2025,2483,Oregon,East,5
-2025,2523,Robert Morris,East,15
-2025,2608,Saint Mary's,East,7
-2025,2670,VCU,East,11
-2025,238,Vanderbilt,East,10
+2025,333,Alabama,East,2
 2025,275,Wisconsin,East,3
-2025,228,Clemson,Midwest,5
-2025,61,Georgia,Midwest,9
-2025,2250,Gonzaga,Midwest,8
-2025,2272,High Point,Midwest,13
+2025,12,Arizona,East,4
+2025,2483,Oregon,East,5
+2025,252,BYU,East,6
+2025,2608,Saint Mary's,East,7
+2025,344,Mississippi State,East,8
+2025,239,Baylor,East,9
+2025,238,Vanderbilt,East,10
+2025,2670,VCU,East,11
+2025,2335,Liberty,East,12
+2025,2006,Akron,East,13
+2025,149,Montana,East,14
+2025,2523,Robert Morris,East,15
+2025,44,American University,East,16
+2025,116,Mount St. Mary's,East,16
 2025,248,Houston,Midwest,1
-2025,356,Illinois,Midwest,6
-2025,96,Kentucky,Midwest,3
-2025,2377,McNeese,Midwest,12
-2025,2509,Purdue,Midwest,4
-2025,2565,SIU Edwardsville,Midwest,16
 2025,2633,Tennessee,Midwest,2
-2025,251,Texas,Midwest,11
-2025,2653,Troy,Midwest,14
+2025,96,Kentucky,Midwest,3
+2025,2509,Purdue,Midwest,4
+2025,228,Clemson,Midwest,5
+2025,356,Illinois,Midwest,6
 2025,26,UCLA,Midwest,7
+2025,2250,Gonzaga,Midwest,8
+2025,61,Georgia,Midwest,9
 2025,328,Utah State,Midwest,10
-2025,2747,Wofford,Midwest,15
+2025,251,Texas,Midwest,11
 2025,2752,Xavier,Midwest,11
-2025,2011,Alabama State,South,16
+2025,2377,McNeese,Midwest,12
+2025,2272,High Point,Midwest,13
+2025,2653,Troy,Midwest,14
+2025,2747,Wofford,Midwest,15
+2025,2565,SIU Edwardsville,Midwest,16
 2025,2,Auburn,South,1
-2025,2803,Bryant,South,15
-2025,156,Creighton,South,9
-2025,66,Iowa State,South,3
-2025,288,Lipscomb,South,14
-2025,97,Louisville,South,8
-2025,269,Marquette,South,7
-2025,130,Michigan,South,5
 2025,127,Michigan State,South,2
+2025,66,Iowa State,South,3
+2025,245,Texas A&M,South,4
+2025,130,Michigan,South,5
+2025,145,Ole Miss,South,6
+2025,269,Marquette,South,7
+2025,97,Louisville,South,8
+2025,156,Creighton,South,9
 2025,167,New Mexico,South,10
 2025,153,North Carolina,South,11
-2025,145,Ole Miss,South,6
-2025,2598,Saint Francis,South,16
 2025,21,San Diego State,South,11
-2025,245,Texas A&M,South,4
 2025,28,UC San Diego,South,12
 2025,43,Yale,South,13
-2025,8,Arkansas,West,10
-2025,36,Colorado State,West,12
-2025,2181,Drake,West,11
+2025,288,Lipscomb,South,14
+2025,2803,Bryant,South,15
+2025,2011,Alabama State,South,16
+2025,2598,Saint Francis,South,16
 2025,57,Florida,West,1
-2025,2253,Grand Canyon,West,13
-2025,2305,Kansas,West,7
+2025,2599,St. John's,West,2
+2025,2641,Texas Tech,West,3
 2025,120,Maryland,West,4
 2025,235,Memphis,West,5
 2025,142,Missouri,West,6
-2025,2450,Norfolk State,West,16
-2025,201,Oklahoma,West,9
-2025,2437,Omaha,West,15
-2025,2599,St. John's,West,2
-2025,2641,Texas Tech,West,3
+2025,2305,Kansas,West,7
 2025,41,UConn,West,8
+2025,201,Oklahoma,West,9
+2025,8,Arkansas,West,10
+2025,2181,Drake,West,11
+2025,36,Colorado State,West,12
+2025,2253,Grand Canyon,West,13
 2025,350,UNC Wilmington,West,14
-2026,2856,California Baptist,East,13
+2025,2437,Omaha,West,15
+2025,2450,Norfolk State,West,16
 2026,150,Duke,East,1
-2026,231,Furman,East,15
-2026,2305,Kansas,East,4
-2026,97,Louisville,East,6
+2026,41,UConn,East,2
 2026,127,Michigan State,East,3
-2026,2449,North Dakota State,East,14
-2026,2460,Northern Iowa,East,12
-2026,194,Ohio State,East,8
-2026,2561,Siena,East,16
-2026,58,South Florida,East,11
+2026,2305,Kansas,East,4
 2026,2599,St. John's,East,5
+2026,97,Louisville,East,6
+2026,26,UCLA,East,7
+2026,194,Ohio State,East,8
 2026,2628,TCU,East,9
 2026,2116,UCF,East,10
-2026,26,UCLA,East,7
-2026,41,UConn,East,2
-2026,2006,Akron,Midwest,12
-2026,333,Alabama,Midwest,4
-2026,61,Georgia,Midwest,8
-2026,2275,Hofstra,Midwest,13
-2026,47,Howard,Midwest,16
-2026,66,Iowa State,Midwest,2
-2026,96,Kentucky,Midwest,7
-2026,193,Miami (OH),Midwest,11
+2026,58,South Florida,East,11
+2026,2460,Northern Iowa,East,12
+2026,2856,California Baptist,East,13
+2026,2449,North Dakota State,East,14
+2026,231,Furman,East,15
+2026,2561,Siena,East,16
 2026,130,Michigan,Midwest,1
-2026,2567,SMU,Midwest,11
+2026,66,Iowa State,Midwest,2
+2026,258,Virginia,Midwest,3
+2026,333,Alabama,Midwest,4
+2026,2641,Texas Tech,Midwest,5
+2026,2633,Tennessee,Midwest,6
+2026,96,Kentucky,Midwest,7
+2026,61,Georgia,Midwest,8
 2026,139,Saint Louis,Midwest,9
 2026,2541,Santa Clara,Midwest,10
-2026,2633,Tennessee,Midwest,6
-2026,2634,Tennessee State,Midwest,15
-2026,2641,Texas Tech,Midwest,5
-2026,2378,UMBC,Midwest,16
-2026,258,Virginia,Midwest,3
+2026,193,Miami (OH),Midwest,11
+2026,2567,SMU,Midwest,11
+2026,2006,Akron,Midwest,12
+2026,2275,Hofstra,Midwest,13
 2026,2750,Wright State,Midwest,14
-2026,228,Clemson,South,9
+2026,2634,Tennessee State,Midwest,15
+2026,47,Howard,Midwest,16
+2026,2378,UMBC,Midwest,16
 2026,57,Florida,South,1
 2026,248,Houston,South,2
-2026,70,Idaho,South,15
 2026,356,Illinois,South,3
-2026,2294,Iowa,South,8
-2026,2329,Lehigh,South,16
-2026,2377,McNeese,South,12
 2026,158,Nebraska,South,4
-2026,153,North Carolina,South,6
-2026,219,Pennsylvania,South,14
-2026,2504,Prairie View A&M,South,16
-2026,2608,Saint Mary's,South,7
-2026,245,Texas A&M,South,10
-2026,2653,Troy,South,13
-2026,2670,VCU,South,11
 2026,238,Vanderbilt,South,5
+2026,153,North Carolina,South,6
+2026,2608,Saint Mary's,South,7
+2026,2294,Iowa,South,8
+2026,228,Clemson,South,9
+2026,245,Texas A&M,South,10
+2026,2670,VCU,South,11
+2026,2377,McNeese,South,12
+2026,2653,Troy,South,13
+2026,219,Pennsylvania,South,14
+2026,70,Idaho,South,15
+2026,2329,Lehigh,South,16
+2026,2504,Prairie View A&M,South,16
 2026,12,Arizona,West,1
-2026,8,Arkansas,West,4
-2026,252,BYU,West,6
+2026,2509,Purdue,West,2
 2026,2250,Gonzaga,West,3
-2026,62,Hawai'i,West,13
-2026,2272,High Point,West,12
-2026,338,Kennesaw State,West,14
-2026,112358,Long Island University,West,16
+2026,8,Arkansas,West,4
+2026,275,Wisconsin,West,5
+2026,252,BYU,West,6
 2026,2390,Miami,West,7
+2026,222,Villanova,West,8
+2026,328,Utah State,West,9
 2026,142,Missouri,West,10
 2026,152,NC State,West,11
-2026,2509,Purdue,West,2
-2026,2511,Queens University,West,15
 2026,251,Texas,West,11
-2026,328,Utah State,West,9
-2026,222,Villanova,West,8
-2026,275,Wisconsin,West,5
+2026,2272,High Point,West,12
+2026,62,Hawai'i,West,13
+2026,338,Kennesaw State,West,14
+2026,2511,Queens University,West,15
+2026,112358,Long Island University,West,16

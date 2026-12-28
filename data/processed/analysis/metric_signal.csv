@@ -1,25 +1,25 @@
 metric,label,corr_with_wins,auc_sweet16,auc_elite8,auc_final4,median_pctl_final4,median_pctl_r64_exit,corr_with_wins_vs_seed
-adj_net,Adjusted net efficiency,0.631,0.872,0.842,0.849,98.75,79.4,-0.033
-last10_form,Last-10-game form,0.583,0.842,0.828,0.819,98.19999999999999,80.25,-0.023
-adj_off,Adjusted offense,0.556,0.826,0.827,0.858,98.6,79.6,-0.021
-adj_sos,Strength of schedule,0.554,0.795,0.751,0.738,94.35,55.0,0.009
-adj_def,Adjusted defense,0.52,0.786,0.735,0.732,95.45,76.25,-0.071
-win_pct,Win %,0.236,0.654,0.691,0.785,97.5,86.05,-0.085
-oreb_pct,Offensive rebound %,0.181,0.608,0.648,0.711,87.69999999999999,68.19999999999999,-0.005
-efg_pct,Effective FG%,0.151,0.6,0.64,0.693,90.0,74.4,0.068
-opp_efg_pct,Opponent eFG% (defense),0.202,0.632,0.64,0.692,92.05000000000001,70.35,-0.022
-opp_fg3_pct,Opponent 3-point %,0.183,0.632,0.632,0.699,87.05,66.0,0.047
-ft_pct,Free throw %,0.112,0.568,0.63,0.654,70.35,63.0,0.068
-ast_rate,Assist rate,0.252,0.607,0.604,0.536,68.5,59.95,0.062
-tov_pct,Turnover rate,0.156,0.602,0.601,0.623,83.6,68.45,-0.026
-fg3_pct,3-point %,0.058,0.559,0.595,0.704,84.15,67.45,0.032
-dreb_pct,Defensive rebound %,0.079,0.56,0.554,0.54,71.25,62.6,0.059
-best_player_ts,Best player's true shooting %,0.105,0.574,0.545,0.588,77.55,66.19999999999999,0.07
-fg3_rate,3-point attempt rate,-0.009,0.488,0.537,0.563,58.3,52.8,-0.019
-top5_min_share,Top-5 players' share of minutes,0.098,0.549,0.536,0.52,63.6,55.4,0.012
-opp_ft_rate,Opponent FT rate,0.056,0.546,0.531,0.595,75.7,58.05,-0.015
-form_vs_season,Form vs. season average,-0.107,0.462,0.526,0.469,51.55,64.1,0.081
-top_scorer_pts_share,Top scorer's share of points,-0.015,0.496,0.499,0.445,52.400000000000006,55.1,-0.046
-ft_rate,Free throw rate,-0.046,0.49,0.494,0.445,51.3,62.9,0.001
-tempo,Tempo,-0.025,0.519,0.479,0.486,55.400000000000006,51.650000000000006,-0.05
-opp_tov_pct,Forced turnover rate,-0.067,0.445,0.433,0.378,48.35,56.05,-0.074
+adj_net,Adjusted net efficiency,0.626,0.859,0.841,0.85,98.55,79.7,-0.038
+last10_form,Last-10-game form,0.571,0.827,0.822,0.826,98.44999999999999,80.3,-0.039
+adj_off,Adjusted offense,0.548,0.813,0.811,0.832,98.5,79.3,-0.037
+adj_def,Adjusted defense,0.532,0.788,0.761,0.762,95.65,76.1,-0.039
+adj_sos,Strength of schedule,0.505,0.756,0.725,0.684,88.4,57.7,-0.044
+win_pct,Win %,0.255,0.669,0.7,0.792,97.3,84.8,-0.059
+oreb_pct,Offensive rebound %,0.192,0.612,0.646,0.643,84.2,66.0,0.013
+efg_pct,Effective FG%,0.147,0.605,0.641,0.713,91.25,75.5,0.046
+opp_efg_pct,Opponent eFG% (defense),0.214,0.631,0.639,0.668,88.95,72.4,0.01
+opp_fg3_pct,Opponent 3-point %,0.127,0.588,0.605,0.666,86.44999999999999,69.0,0.041
+fg3_pct,3-point %,0.082,0.567,0.594,0.714,85.15,68.6,-0.004
+best_player_ts,Best player's true shooting %,0.108,0.589,0.584,0.621,79.35,66.3,0.048
+tov_pct,Turnover rate,0.164,0.588,0.581,0.616,83.6,67.9,-0.026
+ast_rate,Assist rate,0.185,0.581,0.572,0.554,68.0,60.6,0.008
+ft_pct,Free throw %,0.107,0.574,0.57,0.594,69.05,60.8,0.021
+opp_ft_rate,Opponent FT rate,0.078,0.561,0.551,0.589,79.4,60.5,-0.024
+top5_min_share,Top-5 players' share of minutes,0.064,0.546,0.531,0.513,63.6,59.4,0.0
+dreb_pct,Defensive rebound %,0.003,0.52,0.524,0.536,70.7,62.9,-0.022
+ft_rate,Free throw rate,-0.079,0.474,0.505,0.415,46.95,63.0,-0.042
+tempo,Tempo,-0.033,0.507,0.496,0.471,48.85,48.7,-0.056
+top_scorer_pts_share,Top scorer's share of points,-0.066,0.464,0.495,0.431,46.95,54.5,-0.076
+fg3_rate,3-point attempt rate,-0.028,0.489,0.491,0.546,54.15,52.5,-0.006
+opp_tov_pct,Forced turnover rate,-0.016,0.479,0.484,0.472,51.3,55.8,0.014
+form_vs_season,Form vs. season average,-0.125,0.444,0.483,0.475,51.55,64.6,0.047

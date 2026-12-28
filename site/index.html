@@ -232,7 +232,7 @@
   <section class="card" id="checks-card">
     <div class="ov-header">
       <div class="ov-icon" style="background:#fdeedd;color:var(--mm-orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg></div>
-      <div><div class="ov-title">The five contender checks</div><div class="ov-sub">Traits that 2022–2026 champions and Final Four teams shared before the tournament began</div></div>
+      <div><div class="ov-title">The five contender checks</div><div class="ov-sub">Traits that 2017–2026 champions and Final Four teams shared before the tournament began</div></div>
     </div>
     <div class="check-grid" id="checks"></div>
   </section>
@@ -354,7 +354,7 @@
   <section class="card" id="sc-wins-card">
     <div class="ov-header">
       <div class="ov-icon" style="background:#fdeedd;color:var(--mm-orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div>
-      <div style="flex:1 1 320px"><div class="ov-title">Pre-tournament rating vs. how far teams went, 2022–2026</div><div class="ov-sub">Each dot is one of the 340 tournament teams. Left to right is its percentile among D1 that season; bottom to top is how many bracket games it won. Dots far from the trend are the stories: strong teams that went out early, and runs nobody's numbers predicted.</div></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Pre-tournament rating vs. how far teams went, 2017–2026</div><div class="ov-sub">Each dot is one of the 611 tournament teams (there was no 2020 tournament). Left to right is its percentile among D1 that season; bottom to top is how many bracket games it won. Dots far from the trend are the stories: strong teams that went out early, and runs nobody's numbers predicted.</div></div>
     </div>
     <div class="sc-tools">
       <label for="sc-metric">Metric</label>
@@ -381,7 +381,7 @@
     <div class="sc-tools">
       <div class="seg2" role="group" aria-label="Which teams to plot">
         <button type="button" class="active" data-view="cur" aria-pressed="true">This season</button>
-        <button type="button" data-view="hist" aria-pressed="false">2022–26 tournament teams</button>
+        <button type="button" data-view="hist" aria-pressed="false">2017–26 tournament teams</button>
       </div>
 
       <div class="sc-key" id="sc-shots-key"></div>
@@ -477,7 +477,7 @@
         tip: `<b>${esc(r.team)} (${r.season})</b><br>${r.seed ? r.seed + ' seed · ' : ''}${esc(r.finish)}<br>${esc(lab)}: ${fmt(r[m])} · ${ord(r[m + '_p'])} percentile`};
     });
     plot($('#sc-wins'), {pts, xd: [0, 100], yd: [-0.5, 6.5], ylabW: 116, yticks: ROUND.map((t, i) => ({v: i, label: t})), xlab: `${lab}: percentile among D1 teams that season`, xlabShort: `${lab} (percentile)`,
-      refX: [{v: 90, label: 'Top 10% →'}], aria: `Scatterplot of ${lab} percentile against tournament wins for ${pts.length} teams, 2022 to 2026`});
+      refX: [{v: 90, label: 'Top 10% →'}], aria: `Scatterplot of ${lab} percentile against tournament wins for ${pts.length} teams, 2017 to 2026`});
     const ch = rows.filter((r) => r.wins === 6).map((r) => r[m + '_p']), f4 = rows.filter((r) => r.wins >= 4).map((r) => r[m + '_p']);
     const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
     $('#sc-wins-note').textContent = `${lab}: champions ranged from the ${ord(Math.min(...ch))} to the ${ord(Math.max(...ch))} percentile; the median Final Four team was at the ${ord(med(f4))}. Labeled teams are champions and the biggest surprises in each direction.`;
@@ -504,8 +504,8 @@
     $('#sc-shots-facts').innerHTML = [['both', 'Top half of the field in both'], ['quality', 'Shot quality only'], ['volume', XL[0] + ' only'], ['neither', 'Neither']]
       .map(([k, t]) => `<div class="sc-fact"><b class="num">${q[k].elite8_pct}%</b><span>${t}: reached the Elite 8 (${q[k].teams} teams)</span></div>`).join('');
     $('#sc-shots-note').textContent = cur
-      ? 'Lines mark the D1 average on each axis. The boxes above show how 2022–2026 tournament teams in each corner fared, splitting the tournament field at its own middle; switch to the tournament view to see them.'
-      : 'Lines split the 340 tournament teams at their own middle on each axis, so each corner holds a similar number of teams.';
+      ? 'Lines mark the D1 average on each axis. The boxes above show how 2017–2026 tournament teams in each corner fared, splitting the tournament field at its own middle; switch to the tournament view to see them.'
+      : 'Lines split the 611 tournament teams at their own middle on each axis, so each corner holds a similar number of teams.';
     $('#sc-shots-note').textContent += ' Shot volume rises with offensive rebounds and falls with a team\'s own turnovers.';
   }
 
@@ -522,7 +522,7 @@
     plot($('#sc-trap'), {pts, xd, yd, xlab: 'Tempo: possessions per game', xlabShort: 'Tempo', ylab: 'Adjusted net efficiency', ylabShort: 'Adj. net', yfmt: (v) => (v > 0 ? '+' : '') + v, poly,
       aria: `Scatterplot of tempo against adjusted net efficiency for ${rows.length} D1 teams; ${inZ} inside the contender zone`});
     const th = S.trap_hist;
-    $('#sc-trap-note').textContent = `${inZ} teams sit inside the zone right now. In 2022–2026 the zone held all ${th.champions} champions and ${th.final_four} of the 20 Final Four teams, but only ${th.field_pct}% of all tournament teams. Teams have played about a dozen games, so expect movement.`;
+    $('#sc-trap-note').textContent = `${inZ} teams sit inside the zone right now. In 2017–2026 the zone held ${th.champions} of the 9 champions and ${th.final_four} of the 36 Final Four teams, but only ${th.field_pct}% of all tournament teams. Teams have played about a dozen games, so expect movement.`;
   }
 
   const drawAll = () => { if (!S || $('#scatterplots').hidden) return; drawWins(); drawShots(); drawTrap(); };
@@ -691,14 +691,14 @@
       <div class="mu-prob-bar" id="mu-bar" role="img" aria-label=""><div class="a" id="mu-bar-a"></div><div class="b" id="mu-bar-b"></div></div>
       <p class="mu-line" id="mu-line" aria-live="polite"></p>
     </div>
-    <p class="card-note">How it's projected: each team's adjusted offense is matched against the other's adjusted defense at the pace both teams play, with home court worth about 1.4% per possession. Tested on 9,813 February and March games from 2022–2026 predicted from earlier ratings, it picked the winner 70% of the time, and its win chances matched real results: teams given about 70% won about 70% of the time. Single games are noisy; the final margin typically lands within about 11 points of the projection.</p>
+    <p class="card-note">How it's projected: each team's adjusted offense is matched against the other's adjusted defense at the pace both teams play, with home court worth about 1.4% per possession. Tested on 9,813 February and March games from 2022–2026 predicted from earlier ratings, it picked the winner 70% of the time (69% on 8,842 games from 2017–2021 it was never fit on), and its win chances matched real results: teams given about 70% won about 70% of the time. Single games are noisy; the final margin typically lands within about 11 points of the projection.</p>
   </section>
 
   <section class="card" id="mu-form-card">
     <div class="mu-section">Recent form</div>
     <div class="rf-grid" id="mu-recent"></div>
     <div class="rf-tip" id="rf-tip" role="tooltip" hidden></div>
-    <p class="card-note">Each bar is one of the last 10 games: the margin per 100 possessions plus the opponent's rating, the same "adjusted margin" as on team profiles. Filled bars are wins, outlined bars are losses, and the dashed line is the team's full-season rating. The projection above uses the full season; recent form is here as context. In our 2022–26 test, last-10 form tracked March success slightly less well than full-season ratings, which is why the projection doesn't lean on it.</p>
+    <p class="card-note">Each bar is one of the last 10 games: the margin per 100 possessions plus the opponent's rating, the same "adjusted margin" as on team profiles. Filled bars are wins, outlined bars are losses, and the dashed line is the team's full-season rating. The projection above uses the full season; recent form is here as context. In our 2017–26 test, last-10 form tracked March success slightly less well than full-season ratings, which is why the projection doesn't lean on it.</p>
   </section>
 
   <section class="card" id="mu-compare-card">
@@ -1052,7 +1052,7 @@
       </div>
       <div>
         <h3>Where the five checks come from</h3>
-        <p>The checks come from studying all 340 NCAA tournament teams from 2022 to 2026: what their numbers looked like on Selection Sunday, and how far they went. Seeds were compiled by hand, and "wins vs. seed" uses NCAA.com's average wins for each seed since 1985. The "Looks like" matches compare each team to those same 340.</p>
+        <p>The checks come from studying all 611 NCAA tournament teams from 2017 to 2026 (there was no 2020 tournament): what their numbers looked like on Selection Sunday, and how far they went. Seeds for 2022–2026 were compiled by hand and 2017–2021 come from Wikipedia's brackets, checked against every first-round pairing; and "wins vs. seed" uses NCAA.com's average wins for each seed since 1985. The "Looks like" matches compare each team to those same 611.</p>
       </div>
       <div>
         <h3>Data and checks</h3>
@@ -1060,6 +1060,7 @@
           <li>Games, box scores and rosters: ESPN, collected by the open-source <a href="https://github.com/sportsdataverse/hoopR-mbb-data" rel="noopener">SportsDataverse project</a>.</li>
           <li>Shot locations: ESPN play-by-play from the same project, charted to the nearest foot. Shot totals match the box scores in more than 98% of games.</li>
           <li>Ratings were checked against Barttorvik's for 2022 and 2023: they correlate at 0.99, with 23 of the same top 25 teams.</li>
+          <li>The 2017–2021 seasons were checked against Barttorvik's Selection Sunday ratings the same way and agree as closely as 2022 and 2023 do. Two 2017 First Four games missing from ESPN's data were added by hand.</li>
           <li>Updated automatically every morning; the date at the top shows the latest games included.</li>
         </ul>
       </div>
@@ -1268,11 +1269,11 @@
     el.querySelector('svg').addEventListener('pointerleave', () => (tip.style.display = 'none'));
   }
 
-  // March relevance: weights follow how strongly each stat tracked tournament success in 2022-2026.
+  // March relevance: weights follow how strongly each stat tracked tournament success in 2017-2026.
   // [weight, strength title, weakness title, why it matters in March]
   const MARCH = {
-    adj_off: [3, 'Elite offense', 'Limited offense', 'Every champion from 2022 to 2026 ranked in the top 20% of D1 on offense.'],
-    adj_def: [3, 'Elite defense', 'Leaky defense', 'Every champion from 2022 to 2026 ranked in the top 20% on defense; a weak defense is hard to hide over six games.'],
+    adj_off: [3, 'Elite offense', 'Limited offense', 'Every champion from 2017 to 2026 ranked in the top 20% of D1 on offense.'],
+    adj_def: [3, 'Elite defense', 'Leaky defense', 'Every champion from 2017 to 2026 ranked in the top 20% on defense; a weak defense is hard to hide over six games.'],
     adj_sos: [2.5, 'Battle-tested schedule', 'Untested schedule', 'Teams that lost in the first round had faced middling schedules; a strong schedule means the record is real.'],
     last10_form: [2, 'Playing its best lately', 'Recent form has slipped', 'Recent form tracked tournament success nearly as well as the full season did.'],
     efg_pct: [1.5, 'Efficient shooting', 'Inefficient shooting', 'Tournament opponents defend better than most regular-season ones, so scoring efficiently matters more.'],
@@ -1333,7 +1334,7 @@
           <div class="nm">${i === 0 ? 'Closest: ' : ''}${esc(l.team)} ${yy(l.season)}</div>
           <div class="fn ${deep(l) ? 'deep' : ''}">${l.seed ? l.seed + ' seed · ' : ''}${esc(l.finish)}</div>
           <div class="like-meter"><i style="width:${l.sim}%"></i></div><small class="num">Match score ${l.sim} / 100</small></div>`).join('')}</div>
-        <p class="p-note">The 2022–2026 tournament teams whose pre-tournament numbers were closest to ${esc(p.team)}'s, weighing overall quality most, then offense, defense, schedule and style. A similar profile is not a prediction: it shows how teams built like this have fared.</p>
+        <p class="p-note">The 2017–2026 tournament teams whose pre-tournament numbers were closest to ${esc(p.team)}'s, weighing overall quality most, then offense, defense, schedule and style. A similar profile is not a prediction: it shows how teams built like this have fared.</p>
         <hr class="profile-divider">
         <div class="profile-section-title">Percentile profile</div>
         <div class="p-grid">${bars(p.groups)}</div>
@@ -1341,7 +1342,7 @@
         <hr class="profile-divider">
         <div class="profile-section-title">March strengths &amp; weaknesses</div>
         ${marchReport(p.groups)}
-        <p class="p-note">Picked automatically from the percentiles above, so they update as the season goes. Only stats that matter in tournament play count, ranked by how strongly each one tracked success in the 2022–2026 tournaments. Strengths need the 70th percentile or better; weaknesses the 40th or worse.</p>
+        <p class="p-note">Picked automatically from the percentiles above, so they update as the season goes. Only stats that matter in tournament play count, ranked by how strongly each one tracked success in the 2017–2026 tournaments. Strengths need the 70th percentile or better; weaknesses the 40th or worse.</p>
         <hr class="profile-divider">
         <div class="profile-section-title">Game-by-game form</div>
         <div class="trend" id="p-trend"></div>
@@ -1512,7 +1513,7 @@
     move: ['7-day movement', 'How many spots the team has moved in the rankings over the past week of games. ▲ means it climbed, ▼ means it fell. Hover a number for the before-and-after.'],
     conf: ['Conference', "The team's conference this season. Use the Conference filter above to see one conference at a time."],
     nchk: ['Contender checks', 'How many of the five champion traits the team passes right now: elite overall, balanced, battle-tested, in form, and inside the trapezoid. See the five checks above.'],
-    like_sim: ['Looks like', 'The 2022–2026 tournament team whose pre-tournament numbers were closest to this team, weighing overall quality most, then offense, defense, schedule and style. Orange means that team reached the Final Four. Sort to group teams by how far their match went.'],
+    like_sim: ['Looks like', 'The 2017–2026 tournament team whose pre-tournament numbers were closest to this team, weighing overall quality most, then offense, defense, schedule and style. Orange means that team reached the Final Four. Sort to group teams by how far their match went.'],
   };
   function headerTip(th) {
     const d = HDEF[th.dataset.hdef]; if (!d || !D) return;

@@ -1,4 +1,1763 @@
 season,team_id,conf_id,conference,conf
+2017,2,23,Southeastern Conference,SEC
+2017,5,11,Conference USA,C-USA
+2017,6,27,Sun Belt Conference,Sun Belt
+2017,8,23,Southeastern Conference,SEC
+2017,9,21,Pac-12 Conference,Pac-12
+2017,12,21,Pac-12 Conference,Pac-12
+2017,13,9,Big West Conference,Big West
+2017,16,5,Big Sky Conference,Big Sky
+2017,21,44,Mountain West Conference,Mountain West
+2017,23,44,Mountain West Conference,Mountain West
+2017,24,21,Pac-12 Conference,Pac-12
+2017,25,21,Pac-12 Conference,Pac-12
+2017,26,21,Pac-12 Conference,Pac-12
+2017,27,9,Big West Conference,Big West
+2017,30,21,Pac-12 Conference,Pac-12
+2017,36,44,Mountain West Conference,Mountain West
+2017,38,21,Pac-12 Conference,Pac-12
+2017,41,62,American Athletic Conference,American
+2017,42,1,America East Conference,America East
+2017,43,12,Ivy League,Ivy
+2017,44,22,Patriot League,Patriot
+2017,45,3,Atlantic 10 Conference,A-10
+2017,46,4,Big East Conference,Big East
+2017,47,16,Mid-Eastern Athletic Conference,MEAC
+2017,48,10,Colonial Athletic Association,CAA
+2017,50,16,Mid-Eastern Athletic Conference,MEAC
+2017,52,2,Atlantic Coast Conference,ACC
+2017,55,20,Ohio Valley Conference,OVC
+2017,56,46,ASUN Conference,ASUN
+2017,57,23,Southeastern Conference,SEC
+2017,58,62,American Athletic Conference,American
+2017,59,2,Atlantic Coast Conference,ACC
+2017,61,23,Southeastern Conference,SEC
+2017,62,9,Big West Conference,Big West
+2017,66,8,Big 12 Conference,Big 12
+2017,68,44,Mountain West Conference,Mountain West
+2017,70,5,Big Sky Conference,Big Sky
+2017,71,18,Missouri Valley Conference,MVC
+2017,77,7,Big Ten Conference,Big Ten
+2017,79,18,Missouri Valley Conference,MVC
+2017,82,45,Horizon League,Horizon
+2017,84,7,Big Ten Conference,Big Ten
+2017,85,49,Summit League,Summit
+2017,87,2,Atlantic Coast Conference,ACC
+2017,93,20,Ohio Valley Conference,OVC
+2017,94,45,Horizon League,Horizon
+2017,96,23,Southeastern Conference,SEC
+2017,97,2,Atlantic Coast Conference,ACC
+2017,98,11,Conference USA,C-USA
+2017,99,23,Southeastern Conference,SEC
+2017,103,2,Atlantic Coast Conference,ACC
+2017,104,22,Patriot League,Patriot
+2017,107,22,Patriot League,Patriot
+2017,108,12,Ivy League,Ivy
+2017,111,10,Colonial Athletic Association,CAA
+2017,113,3,Atlantic 10 Conference,A-10
+2017,116,19,Northeast Conference,NEC
+2017,119,10,Colonial Athletic Association,CAA
+2017,120,7,Big Ten Conference,Big Ten
+2017,127,7,Big Ten Conference,Big Ten
+2017,130,7,Big Ten Conference,Big Ten
+2017,135,7,Big Ten Conference,Big Ten
+2017,139,3,Atlantic 10 Conference,A-10
+2017,140,30,Western Athletic Conference,WAC
+2017,142,23,Southeastern Conference,SEC
+2017,145,23,Southeastern Conference,SEC
+2017,147,5,Big Sky Conference,Big Sky
+2017,149,5,Big Sky Conference,Big Sky
+2017,150,2,Atlantic Coast Conference,ACC
+2017,151,62,American Athletic Conference,American
+2017,152,2,Atlantic Coast Conference,ACC
+2017,153,2,Atlantic Coast Conference,ACC
+2017,154,2,Atlantic Coast Conference,ACC
+2017,155,5,Big Sky Conference,Big Sky
+2017,156,4,Big East Conference,Big East
+2017,158,7,Big Ten Conference,Big Ten
+2017,159,12,Ivy League,Ivy
+2017,160,1,America East Conference,America East
+2017,161,19,Northeast Conference,NEC
+2017,163,12,Ivy League,Ivy
+2017,164,7,Big Ten Conference,Big Ten
+2017,166,30,Western Athletic Conference,WAC
+2017,167,44,Mountain West Conference,Mountain West
+2017,171,12,Ivy League,Ivy
+2017,172,12,Ivy League,Ivy
+2017,179,3,Atlantic 10 Conference,A-10
+2017,183,2,Atlantic Coast Conference,ACC
+2017,189,14,Mid-American Conference,MAC
+2017,193,14,Mid-American Conference,MAC
+2017,194,7,Big Ten Conference,Big Ten
+2017,195,14,Mid-American Conference,MAC
+2017,197,8,Big 12 Conference,Big 12
+2017,198,49,Summit League,Summit
+2017,201,8,Big 12 Conference,Big 12
+2017,202,62,American Athletic Conference,American
+2017,204,21,Pac-12 Conference,Pac-12
+2017,213,7,Big Ten Conference,Big Ten
+2017,218,62,American Athletic Conference,American
+2017,219,12,Ivy League,Ivy
+2017,221,2,Atlantic Coast Conference,ACC
+2017,222,4,Big East Conference,Big East
+2017,225,12,Ivy League,Ivy
+2017,227,3,Atlantic 10 Conference,A-10
+2017,228,2,Atlantic Coast Conference,ACC
+2017,231,24,Southern Conference,Southern
+2017,232,10,Colonial Athletic Association,CAA
+2017,233,49,Summit League,Summit
+2017,235,62,American Athletic Conference,American
+2017,236,24,Southern Conference,Southern
+2017,238,23,Southeastern Conference,SEC
+2017,239,8,Big 12 Conference,Big 12
+2017,242,11,Conference USA,C-USA
+2017,245,23,Southeastern Conference,SEC
+2017,248,62,American Athletic Conference,American
+2017,249,11,Conference USA,C-USA
+2017,250,27,Sun Belt Conference,Sun Belt
+2017,251,8,Big 12 Conference,Big 12
+2017,252,29,West Coast Conference,WCC
+2017,253,5,Big Sky Conference,Big Sky
+2017,254,21,Pac-12 Conference,Pac-12
+2017,256,10,Colonial Athletic Association,CAA
+2017,257,3,Atlantic 10 Conference,A-10
+2017,258,2,Atlantic Coast Conference,ACC
+2017,259,2,Atlantic Coast Conference,ACC
+2017,261,1,America East Conference,America East
+2017,264,21,Pac-12 Conference,Pac-12
+2017,265,21,Pac-12 Conference,Pac-12
+2017,269,4,Big East Conference,Big East
+2017,270,45,Horizon League,Horizon
+2017,275,7,Big Ten Conference,Big Ten
+2017,276,11,Conference USA,C-USA
+2017,277,8,Big 12 Conference,Big 12
+2017,278,44,Mountain West Conference,Mountain West
+2017,279,29,West Coast Conference,WCC
+2017,282,18,Missouri Valley Conference,MVC
+2017,288,46,ASUN Conference,ASUN
+2017,290,27,Sun Belt Conference,Sun Belt
+2017,292,30,Western Athletic Conference,WAC
+2017,294,46,ASUN Conference,ASUN
+2017,295,11,Conference USA,C-USA
+2017,299,9,Big West Conference,Big West
+2017,300,9,Big West Conference,Big West
+2017,301,29,West Coast Conference,WCC
+2017,302,9,Big West Conference,Big West
+2017,304,5,Big Sky Conference,Big Sky
+2017,305,4,Big East Conference,Big East
+2017,309,27,Sun Belt Conference,Sun Belt
+2017,311,1,America East Conference,America East
+2017,314,13,Metro Atlantic Athletic Conference,MAAC
+2017,315,13,Metro Atlantic Athletic Conference,MAAC
+2017,322,22,Patriot League,Patriot
+2017,324,27,Sun Belt Conference,Sun Belt
+2017,325,45,Horizon League,Horizon
+2017,326,27,Sun Belt Conference,Sun Belt
+2017,328,44,Mountain West Conference,Mountain West
+2017,331,5,Big Sky Conference,Big Sky
+2017,333,23,Southeastern Conference,SEC
+2017,338,46,ASUN Conference,ASUN
+2017,339,18,Missouri Valley Conference,MVC
+2017,344,23,Southeastern Conference,SEC
+2017,349,22,Patriot League,Patriot
+2017,350,10,Colonial Athletic Association,CAA
+2017,356,7,Big Ten Conference,Big Ten
+2017,357,25,Southland Conference,Southland
+2017,399,1,America East Conference,America East
+2017,526,46,ASUN Conference,ASUN
+2017,2000,25,Southland Conference,Southland
+2017,2005,44,Mountain West Conference,Mountain West
+2017,2006,14,Mid-American Conference,MAC
+2017,2010,26,Southwestern Athletic Conference,SWAC
+2017,2011,26,Southwestern Athletic Conference,SWAC
+2017,2016,26,Southwestern Athletic Conference,SWAC
+2017,2026,27,Sun Belt Conference,Sun Belt
+2017,2029,26,Southwestern Athletic Conference,SWAC
+2017,2031,27,Sun Belt Conference,Sun Belt
+2017,2032,27,Sun Belt Conference,Sun Belt
+2017,2046,20,Ohio Valley Conference,OVC
+2017,2050,14,Mid-American Conference,MAC
+2017,2057,20,Ohio Valley Conference,OVC
+2017,2065,16,Mid-Eastern Athletic Conference,MEAC
+2017,2066,1,America East Conference,America East
+2017,2083,22,Patriot League,Patriot
+2017,2084,14,Mid-American Conference,MAC
+2017,2086,4,Big East Conference,Big East
+2017,2097,6,Big South Conference,Big South
+2017,2099,13,Metro Atlantic Athletic Conference,MAAC
+2017,2110,25,Southland Conference,Southland
+2017,2115,19,Northeast Conference,NEC
+2017,2116,62,American Athletic Conference,American
+2017,2117,14,Mid-American Conference,MAC
+2017,2127,6,Big South Conference,Big South
+2017,2130,30,Western Athletic Conference,WAC
+2017,2132,62,American Athletic Conference,American
+2017,2142,22,Patriot League,Patriot
+2017,2154,16,Mid-Eastern Athletic Conference,MEAC
+2017,2166,3,Atlantic 10 Conference,A-10
+2017,2168,3,Atlantic 10 Conference,A-10
+2017,2169,16,Mid-Eastern Athletic Conference,MEAC
+2017,2172,49,Summit League,Summit
+2017,2174,45,Horizon League,Horizon
+2017,2181,18,Missouri Valley Conference,MVC
+2017,2182,10,Colonial Athletic Association,CAA
+2017,2184,3,Atlantic 10 Conference,A-10
+2017,2193,24,Southern Conference,Southern
+2017,2197,20,Ohio Valley Conference,OVC
+2017,2198,20,Ohio Valley Conference,OVC
+2017,2199,14,Mid-American Conference,MAC
+2017,2210,10,Colonial Athletic Association,CAA
+2017,2217,13,Metro Atlantic Athletic Conference,MAAC
+2017,2226,11,Conference USA,C-USA
+2017,2229,11,Conference USA,C-USA
+2017,2230,3,Atlantic 10 Conference,A-10
+2017,2239,9,Big West Conference,Big West
+2017,2241,6,Big South Conference,Big South
+2017,2244,3,Atlantic 10 Conference,A-10
+2017,2247,27,Sun Belt Conference,Sun Belt
+2017,2250,29,West Coast Conference,WCC
+2017,2253,30,Western Athletic Conference,WAC
+2017,2261,16,Mid-Eastern Athletic Conference,MEAC
+2017,2272,6,Big South Conference,Big South
+2017,2275,10,Colonial Athletic Association,CAA
+2017,2277,25,Southland Conference,Southland
+2017,2287,18,Missouri Valley Conference,MVC
+2017,2294,7,Big Ten Conference,Big Ten
+2017,2296,26,Southwestern Athletic Conference,SWAC
+2017,2305,8,Big 12 Conference,Big 12
+2017,2306,8,Big 12 Conference,Big 12
+2017,2309,14,Mid-American Conference,MAC
+2017,2320,25,Southland Conference,Southland
+2017,2325,3,Atlantic 10 Conference,A-10
+2017,2329,22,Patriot League,Patriot
+2017,2335,6,Big South Conference,Big South
+2017,2344,6,Big South Conference,Big South
+2017,2348,11,Conference USA,C-USA
+2017,2349,1,America East Conference,America East
+2017,2350,18,Missouri Valley Conference,MVC
+2017,2351,29,West Coast Conference,WCC
+2017,2352,22,Patriot League,Patriot
+2017,2363,13,Metro Atlantic Athletic Conference,MAAC
+2017,2368,13,Metro Atlantic Athletic Conference,MAAC
+2017,2377,25,Southland Conference,Southland
+2017,2378,1,America East Conference,America East
+2017,2379,16,Mid-Eastern Athletic Conference,MEAC
+2017,2382,24,Southern Conference,Southern
+2017,2390,2,Atlantic Coast Conference,ACC
+2017,2393,11,Conference USA,C-USA
+2017,2400,26,Southwestern Athletic Conference,SWAC
+2017,2405,13,Metro Atlantic Athletic Conference,MAAC
+2017,2413,20,Ohio Valley Conference,OVC
+2017,2415,16,Mid-Eastern Athletic Conference,MEAC
+2017,2426,22,Patriot League,Patriot
+2017,2427,6,Big South Conference,Big South
+2017,2428,16,Mid-Eastern Athletic Conference,MEAC
+2017,2429,11,Conference USA,C-USA
+2017,2430,24,Southern Conference,Southern
+2017,2433,27,Sun Belt Conference,Sun Belt
+2017,2437,49,Summit League,Summit
+2017,2439,44,Mountain West Conference,Mountain West
+2017,2440,44,Mountain West Conference,Mountain West
+2017,2443,25,Southland Conference,Southland
+2017,2447,25,Southland Conference,Southland
+2017,2448,16,Mid-Eastern Athletic Conference,MEAC
+2017,2449,49,Summit League,Summit
+2017,2450,16,Mid-Eastern Athletic Conference,MEAC
+2017,2454,46,ASUN Conference,ASUN
+2017,2458,5,Big Sky Conference,Big Sky
+2017,2459,14,Mid-American Conference,MAC
+2017,2460,18,Missouri Valley Conference,MVC
+2017,2463,9,Big West Conference,Big West
+2017,2464,5,Big Sky Conference,Big Sky
+2017,2466,25,Southland Conference,Southland
+2017,2473,45,Horizon League,Horizon
+2017,2483,21,Pac-12 Conference,Pac-12
+2017,2492,29,West Coast Conference,WCC
+2017,2501,29,West Coast Conference,WCC
+2017,2502,5,Big Sky Conference,Big Sky
+2017,2504,26,Southwestern Athletic Conference,SWAC
+2017,2506,6,Big South Conference,Big South
+2017,2507,4,Big East Conference,Big East
+2017,2509,7,Big Ten Conference,Big Ten
+2017,2514,13,Metro Atlantic Athletic Conference,MAAC
+2017,2515,6,Big South Conference,Big South
+2017,2520,13,Metro Atlantic Athletic Conference,MAAC
+2017,2523,19,Northeast Conference,NEC
+2017,2529,19,Northeast Conference,NEC
+2017,2534,25,Southland Conference,Southland
+2017,2535,24,Southern Conference,Southern
+2017,2539,29,West Coast Conference,WCC
+2017,2540,9,Big West Conference,Big West
+2017,2541,29,West Coast Conference,WCC
+2017,2542,16,Mid-Eastern Athletic Conference,MEAC
+2017,2545,25,Southland Conference,Southland
+2017,2546,20,Ohio Valley Conference,OVC
+2017,2547,30,Western Athletic Conference,WAC
+2017,2550,4,Big East Conference,Big East
+2017,2561,13,Metro Atlantic Athletic Conference,MAAC
+2017,2565,20,Ohio Valley Conference,OVC
+2017,2567,62,American Athletic Conference,American
+2017,2569,16,Mid-Eastern Athletic Conference,MEAC
+2017,2571,49,Summit League,Summit
+2017,2572,11,Conference USA,C-USA
+2017,2579,23,Southeastern Conference,SEC
+2017,2582,26,Southwestern Athletic Conference,SWAC
+2017,2597,19,Northeast Conference,NEC
+2017,2598,19,Northeast Conference,NEC
+2017,2599,4,Big East Conference,Big East
+2017,2603,3,Atlantic 10 Conference,A-10
+2017,2608,29,West Coast Conference,WCC
+2017,2612,13,Metro Atlantic Athletic Conference,MAAC
+2017,2617,25,Southland Conference,Southland
+2017,2619,1,America East Conference,America East
+2017,2623,18,Missouri Valley Conference,MVC
+2017,2628,8,Big 12 Conference,Big 12
+2017,2630,20,Ohio Valley Conference,OVC
+2017,2633,23,Southeastern Conference,SEC
+2017,2634,20,Ohio Valley Conference,OVC
+2017,2635,20,Ohio Valley Conference,OVC
+2017,2636,11,Conference USA,C-USA
+2017,2638,11,Conference USA,C-USA
+2017,2640,26,Southwestern Athletic Conference,SWAC
+2017,2641,8,Big 12 Conference,Big 12
+2017,2643,24,Southern Conference,Southern
+2017,2649,14,Mid-American Conference,MAC
+2017,2653,27,Sun Belt Conference,Sun Belt
+2017,2655,62,American Athletic Conference,American
+2017,2670,3,Atlantic 10 Conference,A-10
+2017,2674,45,Horizon League,Horizon
+2017,2678,24,Southern Conference,Southern
+2017,2681,19,Northeast Conference,NEC
+2017,2692,5,Big Sky Conference,Big Sky
+2017,2710,49,Summit League,Summit
+2017,2711,14,Mid-American Conference,MAC
+2017,2717,24,Southern Conference,Southern
+2017,2724,18,Missouri Valley Conference,MVC
+2017,2729,10,Colonial Athletic Association,CAA
+2017,2737,6,Big South Conference,Big South
+2017,2739,45,Horizon League,Horizon
+2017,2747,24,Southern Conference,Southern
+2017,2750,45,Horizon League,Horizon
+2017,2751,44,Mountain West Conference,Mountain West
+2017,2752,4,Big East Conference,Big East
+2017,2754,45,Horizon League,Horizon
+2017,2755,26,Southwestern Athletic Conference,SWAC
+2017,2803,19,Northeast Conference,NEC
+2017,2870,49,Summit League,Summit
+2017,2885,46,ASUN Conference,ASUN
+2017,2908,46,ASUN Conference,ASUN
+2017,2916,25,Southland Conference,Southland
+2017,2934,30,Western Athletic Conference,WAC
+2017,3084,30,Western Athletic Conference,WAC
+2017,112358,19,Northeast Conference,NEC
+2018,2,23,Southeastern Conference,SEC
+2018,5,11,Conference USA,C-USA
+2018,6,27,Sun Belt Conference,Sun Belt
+2018,8,23,Southeastern Conference,SEC
+2018,9,21,Pac-12 Conference,Pac-12
+2018,12,21,Pac-12 Conference,Pac-12
+2018,13,9,Big West Conference,Big West
+2018,16,5,Big Sky Conference,Big Sky
+2018,21,44,Mountain West Conference,Mountain West
+2018,23,44,Mountain West Conference,Mountain West
+2018,24,21,Pac-12 Conference,Pac-12
+2018,25,21,Pac-12 Conference,Pac-12
+2018,26,21,Pac-12 Conference,Pac-12
+2018,27,9,Big West Conference,Big West
+2018,30,21,Pac-12 Conference,Pac-12
+2018,36,44,Mountain West Conference,Mountain West
+2018,38,21,Pac-12 Conference,Pac-12
+2018,41,62,American Athletic Conference,American
+2018,42,1,America East Conference,America East
+2018,43,12,Ivy League,Ivy
+2018,44,22,Patriot League,Patriot
+2018,45,3,Atlantic 10 Conference,A-10
+2018,46,4,Big East Conference,Big East
+2018,47,16,Mid-Eastern Athletic Conference,MEAC
+2018,48,10,Colonial Athletic Association,CAA
+2018,50,16,Mid-Eastern Athletic Conference,MEAC
+2018,52,2,Atlantic Coast Conference,ACC
+2018,55,20,Ohio Valley Conference,OVC
+2018,56,46,ASUN Conference,ASUN
+2018,57,23,Southeastern Conference,SEC
+2018,58,62,American Athletic Conference,American
+2018,59,2,Atlantic Coast Conference,ACC
+2018,61,23,Southeastern Conference,SEC
+2018,62,9,Big West Conference,Big West
+2018,66,8,Big 12 Conference,Big 12
+2018,68,44,Mountain West Conference,Mountain West
+2018,70,5,Big Sky Conference,Big Sky
+2018,71,18,Missouri Valley Conference,MVC
+2018,77,7,Big Ten Conference,Big Ten
+2018,79,18,Missouri Valley Conference,MVC
+2018,82,45,Horizon League,Horizon
+2018,84,7,Big Ten Conference,Big Ten
+2018,85,45,Horizon League,Horizon
+2018,87,2,Atlantic Coast Conference,ACC
+2018,93,20,Ohio Valley Conference,OVC
+2018,94,45,Horizon League,Horizon
+2018,96,23,Southeastern Conference,SEC
+2018,97,2,Atlantic Coast Conference,ACC
+2018,98,11,Conference USA,C-USA
+2018,99,23,Southeastern Conference,SEC
+2018,103,2,Atlantic Coast Conference,ACC
+2018,104,22,Patriot League,Patriot
+2018,107,22,Patriot League,Patriot
+2018,108,12,Ivy League,Ivy
+2018,111,10,Colonial Athletic Association,CAA
+2018,113,3,Atlantic 10 Conference,A-10
+2018,116,19,Northeast Conference,NEC
+2018,119,10,Colonial Athletic Association,CAA
+2018,120,7,Big Ten Conference,Big Ten
+2018,127,7,Big Ten Conference,Big Ten
+2018,130,7,Big Ten Conference,Big Ten
+2018,135,7,Big Ten Conference,Big Ten
+2018,139,3,Atlantic 10 Conference,A-10
+2018,140,30,Western Athletic Conference,WAC
+2018,142,23,Southeastern Conference,SEC
+2018,145,23,Southeastern Conference,SEC
+2018,147,5,Big Sky Conference,Big Sky
+2018,149,5,Big Sky Conference,Big Sky
+2018,150,2,Atlantic Coast Conference,ACC
+2018,151,62,American Athletic Conference,American
+2018,152,2,Atlantic Coast Conference,ACC
+2018,153,2,Atlantic Coast Conference,ACC
+2018,154,2,Atlantic Coast Conference,ACC
+2018,155,5,Big Sky Conference,Big Sky
+2018,156,4,Big East Conference,Big East
+2018,158,7,Big Ten Conference,Big Ten
+2018,159,12,Ivy League,Ivy
+2018,160,1,America East Conference,America East
+2018,161,19,Northeast Conference,NEC
+2018,163,12,Ivy League,Ivy
+2018,164,7,Big Ten Conference,Big Ten
+2018,166,30,Western Athletic Conference,WAC
+2018,167,44,Mountain West Conference,Mountain West
+2018,171,12,Ivy League,Ivy
+2018,172,12,Ivy League,Ivy
+2018,179,3,Atlantic 10 Conference,A-10
+2018,183,2,Atlantic Coast Conference,ACC
+2018,189,14,Mid-American Conference,MAC
+2018,193,14,Mid-American Conference,MAC
+2018,194,7,Big Ten Conference,Big Ten
+2018,195,14,Mid-American Conference,MAC
+2018,197,8,Big 12 Conference,Big 12
+2018,198,49,Summit League,Summit
+2018,201,8,Big 12 Conference,Big 12
+2018,202,62,American Athletic Conference,American
+2018,204,21,Pac-12 Conference,Pac-12
+2018,213,7,Big Ten Conference,Big Ten
+2018,218,62,American Athletic Conference,American
+2018,219,12,Ivy League,Ivy
+2018,221,2,Atlantic Coast Conference,ACC
+2018,222,4,Big East Conference,Big East
+2018,225,12,Ivy League,Ivy
+2018,227,3,Atlantic 10 Conference,A-10
+2018,228,2,Atlantic Coast Conference,ACC
+2018,231,24,Southern Conference,Southern
+2018,232,10,Colonial Athletic Association,CAA
+2018,233,49,Summit League,Summit
+2018,235,62,American Athletic Conference,American
+2018,236,24,Southern Conference,Southern
+2018,238,23,Southeastern Conference,SEC
+2018,239,8,Big 12 Conference,Big 12
+2018,242,11,Conference USA,C-USA
+2018,245,23,Southeastern Conference,SEC
+2018,248,62,American Athletic Conference,American
+2018,249,11,Conference USA,C-USA
+2018,250,27,Sun Belt Conference,Sun Belt
+2018,251,8,Big 12 Conference,Big 12
+2018,252,29,West Coast Conference,WCC
+2018,253,5,Big Sky Conference,Big Sky
+2018,254,21,Pac-12 Conference,Pac-12
+2018,256,10,Colonial Athletic Association,CAA
+2018,257,3,Atlantic 10 Conference,A-10
+2018,258,2,Atlantic Coast Conference,ACC
+2018,259,2,Atlantic Coast Conference,ACC
+2018,261,1,America East Conference,America East
+2018,264,21,Pac-12 Conference,Pac-12
+2018,265,21,Pac-12 Conference,Pac-12
+2018,269,4,Big East Conference,Big East
+2018,270,45,Horizon League,Horizon
+2018,275,7,Big Ten Conference,Big Ten
+2018,276,11,Conference USA,C-USA
+2018,277,8,Big 12 Conference,Big 12
+2018,278,44,Mountain West Conference,Mountain West
+2018,279,29,West Coast Conference,WCC
+2018,282,18,Missouri Valley Conference,MVC
+2018,288,46,ASUN Conference,ASUN
+2018,290,27,Sun Belt Conference,Sun Belt
+2018,292,30,Western Athletic Conference,WAC
+2018,294,46,ASUN Conference,ASUN
+2018,295,11,Conference USA,C-USA
+2018,299,9,Big West Conference,Big West
+2018,300,9,Big West Conference,Big West
+2018,301,29,West Coast Conference,WCC
+2018,302,9,Big West Conference,Big West
+2018,304,5,Big Sky Conference,Big Sky
+2018,305,4,Big East Conference,Big East
+2018,309,27,Sun Belt Conference,Sun Belt
+2018,311,1,America East Conference,America East
+2018,314,13,Metro Atlantic Athletic Conference,MAAC
+2018,315,13,Metro Atlantic Athletic Conference,MAAC
+2018,322,22,Patriot League,Patriot
+2018,324,27,Sun Belt Conference,Sun Belt
+2018,325,45,Horizon League,Horizon
+2018,326,27,Sun Belt Conference,Sun Belt
+2018,328,44,Mountain West Conference,Mountain West
+2018,331,5,Big Sky Conference,Big Sky
+2018,333,23,Southeastern Conference,SEC
+2018,338,46,ASUN Conference,ASUN
+2018,339,18,Missouri Valley Conference,MVC
+2018,344,23,Southeastern Conference,SEC
+2018,349,22,Patriot League,Patriot
+2018,350,10,Colonial Athletic Association,CAA
+2018,356,7,Big Ten Conference,Big Ten
+2018,357,25,Southland Conference,Southland
+2018,399,1,America East Conference,America East
+2018,526,46,ASUN Conference,ASUN
+2018,2000,25,Southland Conference,Southland
+2018,2005,44,Mountain West Conference,Mountain West
+2018,2006,14,Mid-American Conference,MAC
+2018,2010,26,Southwestern Athletic Conference,SWAC
+2018,2011,26,Southwestern Athletic Conference,SWAC
+2018,2016,26,Southwestern Athletic Conference,SWAC
+2018,2026,27,Sun Belt Conference,Sun Belt
+2018,2029,26,Southwestern Athletic Conference,SWAC
+2018,2031,27,Sun Belt Conference,Sun Belt
+2018,2032,27,Sun Belt Conference,Sun Belt
+2018,2046,20,Ohio Valley Conference,OVC
+2018,2050,14,Mid-American Conference,MAC
+2018,2057,20,Ohio Valley Conference,OVC
+2018,2065,16,Mid-Eastern Athletic Conference,MEAC
+2018,2066,1,America East Conference,America East
+2018,2083,22,Patriot League,Patriot
+2018,2084,14,Mid-American Conference,MAC
+2018,2086,4,Big East Conference,Big East
+2018,2097,6,Big South Conference,Big South
+2018,2099,13,Metro Atlantic Athletic Conference,MAAC
+2018,2110,25,Southland Conference,Southland
+2018,2115,19,Northeast Conference,NEC
+2018,2116,62,American Athletic Conference,American
+2018,2117,14,Mid-American Conference,MAC
+2018,2127,6,Big South Conference,Big South
+2018,2130,30,Western Athletic Conference,WAC
+2018,2132,62,American Athletic Conference,American
+2018,2142,22,Patriot League,Patriot
+2018,2154,16,Mid-Eastern Athletic Conference,MEAC
+2018,2166,3,Atlantic 10 Conference,A-10
+2018,2168,3,Atlantic 10 Conference,A-10
+2018,2169,16,Mid-Eastern Athletic Conference,MEAC
+2018,2172,49,Summit League,Summit
+2018,2174,45,Horizon League,Horizon
+2018,2181,18,Missouri Valley Conference,MVC
+2018,2182,10,Colonial Athletic Association,CAA
+2018,2184,3,Atlantic 10 Conference,A-10
+2018,2193,24,Southern Conference,Southern
+2018,2197,20,Ohio Valley Conference,OVC
+2018,2198,20,Ohio Valley Conference,OVC
+2018,2199,14,Mid-American Conference,MAC
+2018,2210,10,Colonial Athletic Association,CAA
+2018,2217,13,Metro Atlantic Athletic Conference,MAAC
+2018,2226,11,Conference USA,C-USA
+2018,2229,11,Conference USA,C-USA
+2018,2230,3,Atlantic 10 Conference,A-10
+2018,2239,9,Big West Conference,Big West
+2018,2241,6,Big South Conference,Big South
+2018,2244,3,Atlantic 10 Conference,A-10
+2018,2247,27,Sun Belt Conference,Sun Belt
+2018,2250,29,West Coast Conference,WCC
+2018,2253,30,Western Athletic Conference,WAC
+2018,2261,16,Mid-Eastern Athletic Conference,MEAC
+2018,2272,6,Big South Conference,Big South
+2018,2275,10,Colonial Athletic Association,CAA
+2018,2277,25,Southland Conference,Southland
+2018,2287,18,Missouri Valley Conference,MVC
+2018,2294,7,Big Ten Conference,Big Ten
+2018,2296,26,Southwestern Athletic Conference,SWAC
+2018,2305,8,Big 12 Conference,Big 12
+2018,2306,8,Big 12 Conference,Big 12
+2018,2309,14,Mid-American Conference,MAC
+2018,2320,25,Southland Conference,Southland
+2018,2325,3,Atlantic 10 Conference,A-10
+2018,2329,22,Patriot League,Patriot
+2018,2335,6,Big South Conference,Big South
+2018,2344,6,Big South Conference,Big South
+2018,2348,11,Conference USA,C-USA
+2018,2349,1,America East Conference,America East
+2018,2350,18,Missouri Valley Conference,MVC
+2018,2351,29,West Coast Conference,WCC
+2018,2352,22,Patriot League,Patriot
+2018,2363,13,Metro Atlantic Athletic Conference,MAAC
+2018,2368,13,Metro Atlantic Athletic Conference,MAAC
+2018,2377,25,Southland Conference,Southland
+2018,2378,1,America East Conference,America East
+2018,2379,16,Mid-Eastern Athletic Conference,MEAC
+2018,2382,24,Southern Conference,Southern
+2018,2390,2,Atlantic Coast Conference,ACC
+2018,2393,11,Conference USA,C-USA
+2018,2400,26,Southwestern Athletic Conference,SWAC
+2018,2405,13,Metro Atlantic Athletic Conference,MAAC
+2018,2413,20,Ohio Valley Conference,OVC
+2018,2415,16,Mid-Eastern Athletic Conference,MEAC
+2018,2426,22,Patriot League,Patriot
+2018,2427,6,Big South Conference,Big South
+2018,2428,16,Mid-Eastern Athletic Conference,MEAC
+2018,2429,11,Conference USA,C-USA
+2018,2430,24,Southern Conference,Southern
+2018,2433,27,Sun Belt Conference,Sun Belt
+2018,2437,49,Summit League,Summit
+2018,2439,44,Mountain West Conference,Mountain West
+2018,2440,44,Mountain West Conference,Mountain West
+2018,2443,25,Southland Conference,Southland
+2018,2447,25,Southland Conference,Southland
+2018,2448,16,Mid-Eastern Athletic Conference,MEAC
+2018,2449,49,Summit League,Summit
+2018,2450,16,Mid-Eastern Athletic Conference,MEAC
+2018,2454,46,ASUN Conference,ASUN
+2018,2458,5,Big Sky Conference,Big Sky
+2018,2459,14,Mid-American Conference,MAC
+2018,2460,18,Missouri Valley Conference,MVC
+2018,2463,9,Big West Conference,Big West
+2018,2464,5,Big Sky Conference,Big Sky
+2018,2466,25,Southland Conference,Southland
+2018,2473,45,Horizon League,Horizon
+2018,2483,21,Pac-12 Conference,Pac-12
+2018,2492,29,West Coast Conference,WCC
+2018,2501,29,West Coast Conference,WCC
+2018,2502,5,Big Sky Conference,Big Sky
+2018,2504,26,Southwestern Athletic Conference,SWAC
+2018,2506,6,Big South Conference,Big South
+2018,2507,4,Big East Conference,Big East
+2018,2509,7,Big Ten Conference,Big Ten
+2018,2514,13,Metro Atlantic Athletic Conference,MAAC
+2018,2515,6,Big South Conference,Big South
+2018,2520,13,Metro Atlantic Athletic Conference,MAAC
+2018,2523,19,Northeast Conference,NEC
+2018,2529,19,Northeast Conference,NEC
+2018,2534,25,Southland Conference,Southland
+2018,2535,24,Southern Conference,Southern
+2018,2539,29,West Coast Conference,WCC
+2018,2540,9,Big West Conference,Big West
+2018,2541,29,West Coast Conference,WCC
+2018,2542,16,Mid-Eastern Athletic Conference,MEAC
+2018,2545,25,Southland Conference,Southland
+2018,2546,20,Ohio Valley Conference,OVC
+2018,2547,30,Western Athletic Conference,WAC
+2018,2550,4,Big East Conference,Big East
+2018,2561,13,Metro Atlantic Athletic Conference,MAAC
+2018,2565,20,Ohio Valley Conference,OVC
+2018,2567,62,American Athletic Conference,American
+2018,2569,16,Mid-Eastern Athletic Conference,MEAC
+2018,2571,49,Summit League,Summit
+2018,2572,11,Conference USA,C-USA
+2018,2579,23,Southeastern Conference,SEC
+2018,2582,26,Southwestern Athletic Conference,SWAC
+2018,2597,19,Northeast Conference,NEC
+2018,2598,19,Northeast Conference,NEC
+2018,2599,4,Big East Conference,Big East
+2018,2603,3,Atlantic 10 Conference,A-10
+2018,2608,29,West Coast Conference,WCC
+2018,2612,13,Metro Atlantic Athletic Conference,MAAC
+2018,2617,25,Southland Conference,Southland
+2018,2619,1,America East Conference,America East
+2018,2623,18,Missouri Valley Conference,MVC
+2018,2628,8,Big 12 Conference,Big 12
+2018,2630,20,Ohio Valley Conference,OVC
+2018,2633,23,Southeastern Conference,SEC
+2018,2634,20,Ohio Valley Conference,OVC
+2018,2635,20,Ohio Valley Conference,OVC
+2018,2636,11,Conference USA,C-USA
+2018,2638,11,Conference USA,C-USA
+2018,2640,26,Southwestern Athletic Conference,SWAC
+2018,2641,8,Big 12 Conference,Big 12
+2018,2643,24,Southern Conference,Southern
+2018,2649,14,Mid-American Conference,MAC
+2018,2653,27,Sun Belt Conference,Sun Belt
+2018,2655,62,American Athletic Conference,American
+2018,2670,3,Atlantic 10 Conference,A-10
+2018,2674,18,Missouri Valley Conference,MVC
+2018,2678,24,Southern Conference,Southern
+2018,2681,19,Northeast Conference,NEC
+2018,2692,5,Big Sky Conference,Big Sky
+2018,2710,49,Summit League,Summit
+2018,2711,14,Mid-American Conference,MAC
+2018,2717,24,Southern Conference,Southern
+2018,2724,62,American Athletic Conference,American
+2018,2729,10,Colonial Athletic Association,CAA
+2018,2737,6,Big South Conference,Big South
+2018,2739,45,Horizon League,Horizon
+2018,2747,24,Southern Conference,Southern
+2018,2750,45,Horizon League,Horizon
+2018,2751,44,Mountain West Conference,Mountain West
+2018,2752,4,Big East Conference,Big East
+2018,2754,45,Horizon League,Horizon
+2018,2755,26,Southwestern Athletic Conference,SWAC
+2018,2803,19,Northeast Conference,NEC
+2018,2870,49,Summit League,Summit
+2018,2885,46,ASUN Conference,ASUN
+2018,2908,46,ASUN Conference,ASUN
+2018,2916,25,Southland Conference,Southland
+2018,2934,30,Western Athletic Conference,WAC
+2018,3084,30,Western Athletic Conference,WAC
+2018,112358,19,Northeast Conference,NEC
+2019,2,23,Southeastern Conference,SEC
+2019,5,11,Conference USA,C-USA
+2019,6,27,Sun Belt Conference,Sun Belt
+2019,8,23,Southeastern Conference,SEC
+2019,9,21,Pac-12 Conference,Pac-12
+2019,12,21,Pac-12 Conference,Pac-12
+2019,13,9,Big West Conference,Big West
+2019,16,5,Big Sky Conference,Big Sky
+2019,21,44,Mountain West Conference,Mountain West
+2019,23,44,Mountain West Conference,Mountain West
+2019,24,21,Pac-12 Conference,Pac-12
+2019,25,21,Pac-12 Conference,Pac-12
+2019,26,21,Pac-12 Conference,Pac-12
+2019,27,9,Big West Conference,Big West
+2019,30,21,Pac-12 Conference,Pac-12
+2019,36,44,Mountain West Conference,Mountain West
+2019,38,21,Pac-12 Conference,Pac-12
+2019,41,62,American Athletic Conference,American
+2019,42,1,America East Conference,America East
+2019,43,12,Ivy League,Ivy
+2019,44,22,Patriot League,Patriot
+2019,45,3,Atlantic 10 Conference,A-10
+2019,46,4,Big East Conference,Big East
+2019,47,16,Mid-Eastern Athletic Conference,MEAC
+2019,48,10,Colonial Athletic Association,CAA
+2019,50,16,Mid-Eastern Athletic Conference,MEAC
+2019,52,2,Atlantic Coast Conference,ACC
+2019,55,20,Ohio Valley Conference,OVC
+2019,56,46,ASUN Conference,ASUN
+2019,57,23,Southeastern Conference,SEC
+2019,58,62,American Athletic Conference,American
+2019,59,2,Atlantic Coast Conference,ACC
+2019,61,23,Southeastern Conference,SEC
+2019,62,9,Big West Conference,Big West
+2019,66,8,Big 12 Conference,Big 12
+2019,68,44,Mountain West Conference,Mountain West
+2019,70,5,Big Sky Conference,Big Sky
+2019,71,18,Missouri Valley Conference,MVC
+2019,77,7,Big Ten Conference,Big Ten
+2019,79,18,Missouri Valley Conference,MVC
+2019,82,45,Horizon League,Horizon
+2019,84,7,Big Ten Conference,Big Ten
+2019,85,45,Horizon League,Horizon
+2019,87,2,Atlantic Coast Conference,ACC
+2019,93,20,Ohio Valley Conference,OVC
+2019,94,45,Horizon League,Horizon
+2019,96,23,Southeastern Conference,SEC
+2019,97,2,Atlantic Coast Conference,ACC
+2019,98,11,Conference USA,C-USA
+2019,99,23,Southeastern Conference,SEC
+2019,103,2,Atlantic Coast Conference,ACC
+2019,104,22,Patriot League,Patriot
+2019,107,22,Patriot League,Patriot
+2019,108,12,Ivy League,Ivy
+2019,111,10,Colonial Athletic Association,CAA
+2019,113,3,Atlantic 10 Conference,A-10
+2019,116,19,Northeast Conference,NEC
+2019,119,10,Colonial Athletic Association,CAA
+2019,120,7,Big Ten Conference,Big Ten
+2019,127,7,Big Ten Conference,Big Ten
+2019,130,7,Big Ten Conference,Big Ten
+2019,135,7,Big Ten Conference,Big Ten
+2019,139,3,Atlantic 10 Conference,A-10
+2019,140,30,Western Athletic Conference,WAC
+2019,142,23,Southeastern Conference,SEC
+2019,145,23,Southeastern Conference,SEC
+2019,147,5,Big Sky Conference,Big Sky
+2019,149,5,Big Sky Conference,Big Sky
+2019,150,2,Atlantic Coast Conference,ACC
+2019,151,62,American Athletic Conference,American
+2019,152,2,Atlantic Coast Conference,ACC
+2019,153,2,Atlantic Coast Conference,ACC
+2019,154,2,Atlantic Coast Conference,ACC
+2019,155,49,Summit League,Summit
+2019,156,4,Big East Conference,Big East
+2019,158,7,Big Ten Conference,Big Ten
+2019,159,12,Ivy League,Ivy
+2019,160,1,America East Conference,America East
+2019,161,19,Northeast Conference,NEC
+2019,163,12,Ivy League,Ivy
+2019,164,7,Big Ten Conference,Big Ten
+2019,166,30,Western Athletic Conference,WAC
+2019,167,44,Mountain West Conference,Mountain West
+2019,171,12,Ivy League,Ivy
+2019,172,12,Ivy League,Ivy
+2019,179,3,Atlantic 10 Conference,A-10
+2019,183,2,Atlantic Coast Conference,ACC
+2019,189,14,Mid-American Conference,MAC
+2019,193,14,Mid-American Conference,MAC
+2019,194,7,Big Ten Conference,Big Ten
+2019,195,14,Mid-American Conference,MAC
+2019,197,8,Big 12 Conference,Big 12
+2019,198,49,Summit League,Summit
+2019,201,8,Big 12 Conference,Big 12
+2019,202,62,American Athletic Conference,American
+2019,204,21,Pac-12 Conference,Pac-12
+2019,213,7,Big Ten Conference,Big Ten
+2019,218,62,American Athletic Conference,American
+2019,219,12,Ivy League,Ivy
+2019,221,2,Atlantic Coast Conference,ACC
+2019,222,4,Big East Conference,Big East
+2019,225,12,Ivy League,Ivy
+2019,227,3,Atlantic 10 Conference,A-10
+2019,228,2,Atlantic Coast Conference,ACC
+2019,231,24,Southern Conference,Southern
+2019,232,10,Colonial Athletic Association,CAA
+2019,233,49,Summit League,Summit
+2019,235,62,American Athletic Conference,American
+2019,236,24,Southern Conference,Southern
+2019,238,23,Southeastern Conference,SEC
+2019,239,8,Big 12 Conference,Big 12
+2019,242,11,Conference USA,C-USA
+2019,245,23,Southeastern Conference,SEC
+2019,248,62,American Athletic Conference,American
+2019,249,11,Conference USA,C-USA
+2019,250,27,Sun Belt Conference,Sun Belt
+2019,251,8,Big 12 Conference,Big 12
+2019,252,29,West Coast Conference,WCC
+2019,253,5,Big Sky Conference,Big Sky
+2019,254,21,Pac-12 Conference,Pac-12
+2019,256,10,Colonial Athletic Association,CAA
+2019,257,3,Atlantic 10 Conference,A-10
+2019,258,2,Atlantic Coast Conference,ACC
+2019,259,2,Atlantic Coast Conference,ACC
+2019,261,1,America East Conference,America East
+2019,264,21,Pac-12 Conference,Pac-12
+2019,265,21,Pac-12 Conference,Pac-12
+2019,269,4,Big East Conference,Big East
+2019,270,45,Horizon League,Horizon
+2019,275,7,Big Ten Conference,Big Ten
+2019,276,11,Conference USA,C-USA
+2019,277,8,Big 12 Conference,Big 12
+2019,278,44,Mountain West Conference,Mountain West
+2019,279,29,West Coast Conference,WCC
+2019,282,18,Missouri Valley Conference,MVC
+2019,288,46,ASUN Conference,ASUN
+2019,290,27,Sun Belt Conference,Sun Belt
+2019,292,30,Western Athletic Conference,WAC
+2019,294,46,ASUN Conference,ASUN
+2019,295,11,Conference USA,C-USA
+2019,299,9,Big West Conference,Big West
+2019,300,9,Big West Conference,Big West
+2019,301,29,West Coast Conference,WCC
+2019,302,9,Big West Conference,Big West
+2019,304,5,Big Sky Conference,Big Sky
+2019,305,4,Big East Conference,Big East
+2019,309,27,Sun Belt Conference,Sun Belt
+2019,311,1,America East Conference,America East
+2019,314,13,Metro Atlantic Athletic Conference,MAAC
+2019,315,13,Metro Atlantic Athletic Conference,MAAC
+2019,322,22,Patriot League,Patriot
+2019,324,27,Sun Belt Conference,Sun Belt
+2019,325,45,Horizon League,Horizon
+2019,326,27,Sun Belt Conference,Sun Belt
+2019,328,44,Mountain West Conference,Mountain West
+2019,331,5,Big Sky Conference,Big Sky
+2019,333,23,Southeastern Conference,SEC
+2019,338,46,ASUN Conference,ASUN
+2019,339,18,Missouri Valley Conference,MVC
+2019,344,23,Southeastern Conference,SEC
+2019,349,22,Patriot League,Patriot
+2019,350,10,Colonial Athletic Association,CAA
+2019,356,7,Big Ten Conference,Big Ten
+2019,357,25,Southland Conference,Southland
+2019,399,1,America East Conference,America East
+2019,526,46,ASUN Conference,ASUN
+2019,2000,25,Southland Conference,Southland
+2019,2005,44,Mountain West Conference,Mountain West
+2019,2006,14,Mid-American Conference,MAC
+2019,2010,26,Southwestern Athletic Conference,SWAC
+2019,2011,26,Southwestern Athletic Conference,SWAC
+2019,2016,26,Southwestern Athletic Conference,SWAC
+2019,2026,27,Sun Belt Conference,Sun Belt
+2019,2029,26,Southwestern Athletic Conference,SWAC
+2019,2031,27,Sun Belt Conference,Sun Belt
+2019,2032,27,Sun Belt Conference,Sun Belt
+2019,2046,20,Ohio Valley Conference,OVC
+2019,2050,14,Mid-American Conference,MAC
+2019,2057,20,Ohio Valley Conference,OVC
+2019,2065,16,Mid-Eastern Athletic Conference,MEAC
+2019,2066,1,America East Conference,America East
+2019,2083,22,Patriot League,Patriot
+2019,2084,14,Mid-American Conference,MAC
+2019,2086,4,Big East Conference,Big East
+2019,2097,6,Big South Conference,Big South
+2019,2099,13,Metro Atlantic Athletic Conference,MAAC
+2019,2110,25,Southland Conference,Southland
+2019,2115,19,Northeast Conference,NEC
+2019,2116,62,American Athletic Conference,American
+2019,2117,14,Mid-American Conference,MAC
+2019,2127,6,Big South Conference,Big South
+2019,2130,30,Western Athletic Conference,WAC
+2019,2132,62,American Athletic Conference,American
+2019,2142,22,Patriot League,Patriot
+2019,2154,16,Mid-Eastern Athletic Conference,MEAC
+2019,2166,3,Atlantic 10 Conference,A-10
+2019,2168,3,Atlantic 10 Conference,A-10
+2019,2169,16,Mid-Eastern Athletic Conference,MEAC
+2019,2172,49,Summit League,Summit
+2019,2174,45,Horizon League,Horizon
+2019,2181,18,Missouri Valley Conference,MVC
+2019,2182,10,Colonial Athletic Association,CAA
+2019,2184,3,Atlantic 10 Conference,A-10
+2019,2193,24,Southern Conference,Southern
+2019,2197,20,Ohio Valley Conference,OVC
+2019,2198,20,Ohio Valley Conference,OVC
+2019,2199,14,Mid-American Conference,MAC
+2019,2210,10,Colonial Athletic Association,CAA
+2019,2217,13,Metro Atlantic Athletic Conference,MAAC
+2019,2226,11,Conference USA,C-USA
+2019,2229,11,Conference USA,C-USA
+2019,2230,3,Atlantic 10 Conference,A-10
+2019,2239,9,Big West Conference,Big West
+2019,2241,6,Big South Conference,Big South
+2019,2244,3,Atlantic 10 Conference,A-10
+2019,2247,27,Sun Belt Conference,Sun Belt
+2019,2250,29,West Coast Conference,WCC
+2019,2253,30,Western Athletic Conference,WAC
+2019,2261,6,Big South Conference,Big South
+2019,2272,6,Big South Conference,Big South
+2019,2275,10,Colonial Athletic Association,CAA
+2019,2277,25,Southland Conference,Southland
+2019,2287,18,Missouri Valley Conference,MVC
+2019,2294,7,Big Ten Conference,Big Ten
+2019,2296,26,Southwestern Athletic Conference,SWAC
+2019,2305,8,Big 12 Conference,Big 12
+2019,2306,8,Big 12 Conference,Big 12
+2019,2309,14,Mid-American Conference,MAC
+2019,2320,25,Southland Conference,Southland
+2019,2325,3,Atlantic 10 Conference,A-10
+2019,2329,22,Patriot League,Patriot
+2019,2335,46,ASUN Conference,ASUN
+2019,2344,6,Big South Conference,Big South
+2019,2348,11,Conference USA,C-USA
+2019,2349,1,America East Conference,America East
+2019,2350,18,Missouri Valley Conference,MVC
+2019,2351,29,West Coast Conference,WCC
+2019,2352,22,Patriot League,Patriot
+2019,2363,13,Metro Atlantic Athletic Conference,MAAC
+2019,2368,13,Metro Atlantic Athletic Conference,MAAC
+2019,2377,25,Southland Conference,Southland
+2019,2378,1,America East Conference,America East
+2019,2379,16,Mid-Eastern Athletic Conference,MEAC
+2019,2382,24,Southern Conference,Southern
+2019,2390,2,Atlantic Coast Conference,ACC
+2019,2393,11,Conference USA,C-USA
+2019,2400,26,Southwestern Athletic Conference,SWAC
+2019,2405,13,Metro Atlantic Athletic Conference,MAAC
+2019,2413,20,Ohio Valley Conference,OVC
+2019,2415,16,Mid-Eastern Athletic Conference,MEAC
+2019,2426,22,Patriot League,Patriot
+2019,2427,6,Big South Conference,Big South
+2019,2428,16,Mid-Eastern Athletic Conference,MEAC
+2019,2429,11,Conference USA,C-USA
+2019,2430,24,Southern Conference,Southern
+2019,2433,27,Sun Belt Conference,Sun Belt
+2019,2437,49,Summit League,Summit
+2019,2439,44,Mountain West Conference,Mountain West
+2019,2440,44,Mountain West Conference,Mountain West
+2019,2443,25,Southland Conference,Southland
+2019,2447,25,Southland Conference,Southland
+2019,2448,16,Mid-Eastern Athletic Conference,MEAC
+2019,2449,49,Summit League,Summit
+2019,2450,16,Mid-Eastern Athletic Conference,MEAC
+2019,2453,46,ASUN Conference,ASUN
+2019,2454,46,ASUN Conference,ASUN
+2019,2458,5,Big Sky Conference,Big Sky
+2019,2459,14,Mid-American Conference,MAC
+2019,2460,18,Missouri Valley Conference,MVC
+2019,2463,9,Big West Conference,Big West
+2019,2464,5,Big Sky Conference,Big Sky
+2019,2466,25,Southland Conference,Southland
+2019,2473,45,Horizon League,Horizon
+2019,2483,21,Pac-12 Conference,Pac-12
+2019,2492,29,West Coast Conference,WCC
+2019,2501,29,West Coast Conference,WCC
+2019,2502,5,Big Sky Conference,Big Sky
+2019,2504,26,Southwestern Athletic Conference,SWAC
+2019,2506,6,Big South Conference,Big South
+2019,2507,4,Big East Conference,Big East
+2019,2509,7,Big Ten Conference,Big Ten
+2019,2514,13,Metro Atlantic Athletic Conference,MAAC
+2019,2515,6,Big South Conference,Big South
+2019,2520,13,Metro Atlantic Athletic Conference,MAAC
+2019,2523,19,Northeast Conference,NEC
+2019,2529,19,Northeast Conference,NEC
+2019,2534,25,Southland Conference,Southland
+2019,2535,24,Southern Conference,Southern
+2019,2539,29,West Coast Conference,WCC
+2019,2540,9,Big West Conference,Big West
+2019,2541,29,West Coast Conference,WCC
+2019,2542,16,Mid-Eastern Athletic Conference,MEAC
+2019,2545,25,Southland Conference,Southland
+2019,2546,20,Ohio Valley Conference,OVC
+2019,2547,30,Western Athletic Conference,WAC
+2019,2550,4,Big East Conference,Big East
+2019,2561,13,Metro Atlantic Athletic Conference,MAAC
+2019,2565,20,Ohio Valley Conference,OVC
+2019,2567,62,American Athletic Conference,American
+2019,2569,16,Mid-Eastern Athletic Conference,MEAC
+2019,2571,49,Summit League,Summit
+2019,2572,11,Conference USA,C-USA
+2019,2579,23,Southeastern Conference,SEC
+2019,2582,26,Southwestern Athletic Conference,SWAC
+2019,2597,19,Northeast Conference,NEC
+2019,2598,19,Northeast Conference,NEC
+2019,2599,4,Big East Conference,Big East
+2019,2603,3,Atlantic 10 Conference,A-10
+2019,2608,29,West Coast Conference,WCC
+2019,2612,13,Metro Atlantic Athletic Conference,MAAC
+2019,2617,25,Southland Conference,Southland
+2019,2619,1,America East Conference,America East
+2019,2623,18,Missouri Valley Conference,MVC
+2019,2628,8,Big 12 Conference,Big 12
+2019,2630,20,Ohio Valley Conference,OVC
+2019,2633,23,Southeastern Conference,SEC
+2019,2634,20,Ohio Valley Conference,OVC
+2019,2635,20,Ohio Valley Conference,OVC
+2019,2636,11,Conference USA,C-USA
+2019,2638,11,Conference USA,C-USA
+2019,2640,26,Southwestern Athletic Conference,SWAC
+2019,2641,8,Big 12 Conference,Big 12
+2019,2643,24,Southern Conference,Southern
+2019,2649,14,Mid-American Conference,MAC
+2019,2653,27,Sun Belt Conference,Sun Belt
+2019,2655,62,American Athletic Conference,American
+2019,2670,3,Atlantic 10 Conference,A-10
+2019,2674,18,Missouri Valley Conference,MVC
+2019,2678,24,Southern Conference,Southern
+2019,2681,19,Northeast Conference,NEC
+2019,2692,5,Big Sky Conference,Big Sky
+2019,2710,49,Summit League,Summit
+2019,2711,14,Mid-American Conference,MAC
+2019,2717,24,Southern Conference,Southern
+2019,2724,62,American Athletic Conference,American
+2019,2729,10,Colonial Athletic Association,CAA
+2019,2737,6,Big South Conference,Big South
+2019,2739,45,Horizon League,Horizon
+2019,2747,24,Southern Conference,Southern
+2019,2750,45,Horizon League,Horizon
+2019,2751,44,Mountain West Conference,Mountain West
+2019,2752,4,Big East Conference,Big East
+2019,2754,45,Horizon League,Horizon
+2019,2755,26,Southwestern Athletic Conference,SWAC
+2019,2803,19,Northeast Conference,NEC
+2019,2815,20,Ohio Valley Conference,OVC
+2019,2856,30,Western Athletic Conference,WAC
+2019,2870,49,Summit League,Summit
+2019,2885,46,ASUN Conference,ASUN
+2019,2908,6,Big South Conference,Big South
+2019,2916,25,Southland Conference,Southland
+2019,2934,30,Western Athletic Conference,WAC
+2019,3084,30,Western Athletic Conference,WAC
+2019,3101,30,Western Athletic Conference,WAC
+2019,112358,19,Northeast Conference,NEC
+2020,2,23,Southeastern Conference,SEC
+2020,5,11,Conference USA,C-USA
+2020,6,27,Sun Belt Conference,Sun Belt
+2020,8,23,Southeastern Conference,SEC
+2020,9,21,Pac-12 Conference,Pac-12
+2020,12,21,Pac-12 Conference,Pac-12
+2020,13,9,Big West Conference,Big West
+2020,16,5,Big Sky Conference,Big Sky
+2020,21,44,Mountain West Conference,Mountain West
+2020,23,44,Mountain West Conference,Mountain West
+2020,24,21,Pac-12 Conference,Pac-12
+2020,25,21,Pac-12 Conference,Pac-12
+2020,26,21,Pac-12 Conference,Pac-12
+2020,27,9,Big West Conference,Big West
+2020,30,21,Pac-12 Conference,Pac-12
+2020,36,44,Mountain West Conference,Mountain West
+2020,38,21,Pac-12 Conference,Pac-12
+2020,41,62,American Athletic Conference,American
+2020,42,1,America East Conference,America East
+2020,43,12,Ivy League,Ivy
+2020,44,22,Patriot League,Patriot
+2020,45,3,Atlantic 10 Conference,A-10
+2020,46,4,Big East Conference,Big East
+2020,47,16,Mid-Eastern Athletic Conference,MEAC
+2020,48,10,Colonial Athletic Association,CAA
+2020,50,16,Mid-Eastern Athletic Conference,MEAC
+2020,52,2,Atlantic Coast Conference,ACC
+2020,55,20,Ohio Valley Conference,OVC
+2020,56,46,ASUN Conference,ASUN
+2020,57,23,Southeastern Conference,SEC
+2020,58,62,American Athletic Conference,American
+2020,59,2,Atlantic Coast Conference,ACC
+2020,61,23,Southeastern Conference,SEC
+2020,62,9,Big West Conference,Big West
+2020,66,8,Big 12 Conference,Big 12
+2020,68,44,Mountain West Conference,Mountain West
+2020,70,5,Big Sky Conference,Big Sky
+2020,71,18,Missouri Valley Conference,MVC
+2020,77,7,Big Ten Conference,Big Ten
+2020,79,18,Missouri Valley Conference,MVC
+2020,82,45,Horizon League,Horizon
+2020,84,7,Big Ten Conference,Big Ten
+2020,85,45,Horizon League,Horizon
+2020,87,2,Atlantic Coast Conference,ACC
+2020,93,20,Ohio Valley Conference,OVC
+2020,94,45,Horizon League,Horizon
+2020,96,23,Southeastern Conference,SEC
+2020,97,2,Atlantic Coast Conference,ACC
+2020,98,11,Conference USA,C-USA
+2020,99,23,Southeastern Conference,SEC
+2020,103,2,Atlantic Coast Conference,ACC
+2020,104,22,Patriot League,Patriot
+2020,107,22,Patriot League,Patriot
+2020,108,12,Ivy League,Ivy
+2020,111,10,Colonial Athletic Association,CAA
+2020,113,3,Atlantic 10 Conference,A-10
+2020,116,19,Northeast Conference,NEC
+2020,119,10,Colonial Athletic Association,CAA
+2020,120,7,Big Ten Conference,Big Ten
+2020,127,7,Big Ten Conference,Big Ten
+2020,130,7,Big Ten Conference,Big Ten
+2020,135,7,Big Ten Conference,Big Ten
+2020,139,3,Atlantic 10 Conference,A-10
+2020,140,30,Western Athletic Conference,WAC
+2020,142,23,Southeastern Conference,SEC
+2020,145,23,Southeastern Conference,SEC
+2020,147,5,Big Sky Conference,Big Sky
+2020,149,5,Big Sky Conference,Big Sky
+2020,150,2,Atlantic Coast Conference,ACC
+2020,151,62,American Athletic Conference,American
+2020,152,2,Atlantic Coast Conference,ACC
+2020,153,2,Atlantic Coast Conference,ACC
+2020,154,2,Atlantic Coast Conference,ACC
+2020,155,49,Summit League,Summit
+2020,156,4,Big East Conference,Big East
+2020,158,7,Big Ten Conference,Big Ten
+2020,159,12,Ivy League,Ivy
+2020,160,1,America East Conference,America East
+2020,161,19,Northeast Conference,NEC
+2020,163,12,Ivy League,Ivy
+2020,164,7,Big Ten Conference,Big Ten
+2020,166,30,Western Athletic Conference,WAC
+2020,167,44,Mountain West Conference,Mountain West
+2020,171,12,Ivy League,Ivy
+2020,172,12,Ivy League,Ivy
+2020,179,3,Atlantic 10 Conference,A-10
+2020,183,2,Atlantic Coast Conference,ACC
+2020,189,14,Mid-American Conference,MAC
+2020,193,14,Mid-American Conference,MAC
+2020,194,7,Big Ten Conference,Big Ten
+2020,195,14,Mid-American Conference,MAC
+2020,197,8,Big 12 Conference,Big 12
+2020,198,49,Summit League,Summit
+2020,201,8,Big 12 Conference,Big 12
+2020,202,62,American Athletic Conference,American
+2020,204,21,Pac-12 Conference,Pac-12
+2020,213,7,Big Ten Conference,Big Ten
+2020,218,62,American Athletic Conference,American
+2020,219,12,Ivy League,Ivy
+2020,221,2,Atlantic Coast Conference,ACC
+2020,222,4,Big East Conference,Big East
+2020,225,12,Ivy League,Ivy
+2020,227,3,Atlantic 10 Conference,A-10
+2020,228,2,Atlantic Coast Conference,ACC
+2020,231,24,Southern Conference,Southern
+2020,232,10,Colonial Athletic Association,CAA
+2020,233,49,Summit League,Summit
+2020,235,62,American Athletic Conference,American
+2020,236,24,Southern Conference,Southern
+2020,238,23,Southeastern Conference,SEC
+2020,239,8,Big 12 Conference,Big 12
+2020,242,11,Conference USA,C-USA
+2020,245,23,Southeastern Conference,SEC
+2020,248,62,American Athletic Conference,American
+2020,249,11,Conference USA,C-USA
+2020,250,27,Sun Belt Conference,Sun Belt
+2020,251,8,Big 12 Conference,Big 12
+2020,252,29,West Coast Conference,WCC
+2020,253,5,Big Sky Conference,Big Sky
+2020,254,21,Pac-12 Conference,Pac-12
+2020,256,10,Colonial Athletic Association,CAA
+2020,257,3,Atlantic 10 Conference,A-10
+2020,258,2,Atlantic Coast Conference,ACC
+2020,259,2,Atlantic Coast Conference,ACC
+2020,261,1,America East Conference,America East
+2020,264,21,Pac-12 Conference,Pac-12
+2020,265,21,Pac-12 Conference,Pac-12
+2020,269,4,Big East Conference,Big East
+2020,270,45,Horizon League,Horizon
+2020,275,7,Big Ten Conference,Big Ten
+2020,276,11,Conference USA,C-USA
+2020,277,8,Big 12 Conference,Big 12
+2020,278,44,Mountain West Conference,Mountain West
+2020,279,29,West Coast Conference,WCC
+2020,282,18,Missouri Valley Conference,MVC
+2020,288,46,ASUN Conference,ASUN
+2020,290,27,Sun Belt Conference,Sun Belt
+2020,292,30,Western Athletic Conference,WAC
+2020,294,46,ASUN Conference,ASUN
+2020,295,11,Conference USA,C-USA
+2020,299,9,Big West Conference,Big West
+2020,300,9,Big West Conference,Big West
+2020,301,29,West Coast Conference,WCC
+2020,302,9,Big West Conference,Big West
+2020,304,5,Big Sky Conference,Big Sky
+2020,305,4,Big East Conference,Big East
+2020,309,27,Sun Belt Conference,Sun Belt
+2020,311,1,America East Conference,America East
+2020,314,13,Metro Atlantic Athletic Conference,MAAC
+2020,315,13,Metro Atlantic Athletic Conference,MAAC
+2020,322,22,Patriot League,Patriot
+2020,324,27,Sun Belt Conference,Sun Belt
+2020,325,45,Horizon League,Horizon
+2020,326,27,Sun Belt Conference,Sun Belt
+2020,328,44,Mountain West Conference,Mountain West
+2020,331,5,Big Sky Conference,Big Sky
+2020,333,23,Southeastern Conference,SEC
+2020,338,46,ASUN Conference,ASUN
+2020,339,18,Missouri Valley Conference,MVC
+2020,344,23,Southeastern Conference,SEC
+2020,349,22,Patriot League,Patriot
+2020,350,10,Colonial Athletic Association,CAA
+2020,356,7,Big Ten Conference,Big Ten
+2020,357,25,Southland Conference,Southland
+2020,399,1,America East Conference,America East
+2020,526,46,ASUN Conference,ASUN
+2020,2000,25,Southland Conference,Southland
+2020,2005,44,Mountain West Conference,Mountain West
+2020,2006,14,Mid-American Conference,MAC
+2020,2010,26,Southwestern Athletic Conference,SWAC
+2020,2011,26,Southwestern Athletic Conference,SWAC
+2020,2016,26,Southwestern Athletic Conference,SWAC
+2020,2026,27,Sun Belt Conference,Sun Belt
+2020,2029,26,Southwestern Athletic Conference,SWAC
+2020,2031,27,Sun Belt Conference,Sun Belt
+2020,2032,27,Sun Belt Conference,Sun Belt
+2020,2046,20,Ohio Valley Conference,OVC
+2020,2050,14,Mid-American Conference,MAC
+2020,2057,20,Ohio Valley Conference,OVC
+2020,2065,16,Mid-Eastern Athletic Conference,MEAC
+2020,2066,1,America East Conference,America East
+2020,2083,22,Patriot League,Patriot
+2020,2084,14,Mid-American Conference,MAC
+2020,2086,4,Big East Conference,Big East
+2020,2097,6,Big South Conference,Big South
+2020,2099,13,Metro Atlantic Athletic Conference,MAAC
+2020,2110,25,Southland Conference,Southland
+2020,2115,19,Northeast Conference,NEC
+2020,2116,62,American Athletic Conference,American
+2020,2117,14,Mid-American Conference,MAC
+2020,2127,6,Big South Conference,Big South
+2020,2130,30,Western Athletic Conference,WAC
+2020,2132,62,American Athletic Conference,American
+2020,2142,22,Patriot League,Patriot
+2020,2154,16,Mid-Eastern Athletic Conference,MEAC
+2020,2166,3,Atlantic 10 Conference,A-10
+2020,2168,3,Atlantic 10 Conference,A-10
+2020,2169,16,Mid-Eastern Athletic Conference,MEAC
+2020,2172,49,Summit League,Summit
+2020,2174,45,Horizon League,Horizon
+2020,2181,18,Missouri Valley Conference,MVC
+2020,2182,10,Colonial Athletic Association,CAA
+2020,2184,3,Atlantic 10 Conference,A-10
+2020,2193,24,Southern Conference,Southern
+2020,2197,20,Ohio Valley Conference,OVC
+2020,2198,20,Ohio Valley Conference,OVC
+2020,2199,14,Mid-American Conference,MAC
+2020,2210,10,Colonial Athletic Association,CAA
+2020,2217,13,Metro Atlantic Athletic Conference,MAAC
+2020,2226,11,Conference USA,C-USA
+2020,2229,11,Conference USA,C-USA
+2020,2230,3,Atlantic 10 Conference,A-10
+2020,2239,9,Big West Conference,Big West
+2020,2241,6,Big South Conference,Big South
+2020,2244,3,Atlantic 10 Conference,A-10
+2020,2247,27,Sun Belt Conference,Sun Belt
+2020,2250,29,West Coast Conference,WCC
+2020,2253,30,Western Athletic Conference,WAC
+2020,2261,6,Big South Conference,Big South
+2020,2272,6,Big South Conference,Big South
+2020,2275,10,Colonial Athletic Association,CAA
+2020,2277,25,Southland Conference,Southland
+2020,2287,18,Missouri Valley Conference,MVC
+2020,2294,7,Big Ten Conference,Big Ten
+2020,2296,26,Southwestern Athletic Conference,SWAC
+2020,2305,8,Big 12 Conference,Big 12
+2020,2306,8,Big 12 Conference,Big 12
+2020,2309,14,Mid-American Conference,MAC
+2020,2320,25,Southland Conference,Southland
+2020,2325,3,Atlantic 10 Conference,A-10
+2020,2329,22,Patriot League,Patriot
+2020,2335,46,ASUN Conference,ASUN
+2020,2344,6,Big South Conference,Big South
+2020,2348,11,Conference USA,C-USA
+2020,2349,1,America East Conference,America East
+2020,2350,18,Missouri Valley Conference,MVC
+2020,2351,29,West Coast Conference,WCC
+2020,2352,22,Patriot League,Patriot
+2020,2363,13,Metro Atlantic Athletic Conference,MAAC
+2020,2368,13,Metro Atlantic Athletic Conference,MAAC
+2020,2377,25,Southland Conference,Southland
+2020,2378,1,America East Conference,America East
+2020,2379,16,Mid-Eastern Athletic Conference,MEAC
+2020,2382,24,Southern Conference,Southern
+2020,2390,2,Atlantic Coast Conference,ACC
+2020,2393,11,Conference USA,C-USA
+2020,2400,26,Southwestern Athletic Conference,SWAC
+2020,2405,13,Metro Atlantic Athletic Conference,MAAC
+2020,2413,20,Ohio Valley Conference,OVC
+2020,2415,16,Mid-Eastern Athletic Conference,MEAC
+2020,2426,22,Patriot League,Patriot
+2020,2427,6,Big South Conference,Big South
+2020,2428,16,Mid-Eastern Athletic Conference,MEAC
+2020,2429,11,Conference USA,C-USA
+2020,2430,24,Southern Conference,Southern
+2020,2433,27,Sun Belt Conference,Sun Belt
+2020,2437,49,Summit League,Summit
+2020,2439,44,Mountain West Conference,Mountain West
+2020,2440,44,Mountain West Conference,Mountain West
+2020,2443,25,Southland Conference,Southland
+2020,2447,25,Southland Conference,Southland
+2020,2448,16,Mid-Eastern Athletic Conference,MEAC
+2020,2449,49,Summit League,Summit
+2020,2450,16,Mid-Eastern Athletic Conference,MEAC
+2020,2453,46,ASUN Conference,ASUN
+2020,2454,46,ASUN Conference,ASUN
+2020,2458,5,Big Sky Conference,Big Sky
+2020,2459,14,Mid-American Conference,MAC
+2020,2460,18,Missouri Valley Conference,MVC
+2020,2463,9,Big West Conference,Big West
+2020,2464,5,Big Sky Conference,Big Sky
+2020,2466,25,Southland Conference,Southland
+2020,2473,45,Horizon League,Horizon
+2020,2483,21,Pac-12 Conference,Pac-12
+2020,2492,29,West Coast Conference,WCC
+2020,2501,29,West Coast Conference,WCC
+2020,2502,5,Big Sky Conference,Big Sky
+2020,2504,26,Southwestern Athletic Conference,SWAC
+2020,2506,6,Big South Conference,Big South
+2020,2507,4,Big East Conference,Big East
+2020,2509,7,Big Ten Conference,Big Ten
+2020,2514,13,Metro Atlantic Athletic Conference,MAAC
+2020,2515,6,Big South Conference,Big South
+2020,2520,13,Metro Atlantic Athletic Conference,MAAC
+2020,2523,19,Northeast Conference,NEC
+2020,2529,19,Northeast Conference,NEC
+2020,2534,25,Southland Conference,Southland
+2020,2535,24,Southern Conference,Southern
+2020,2539,29,West Coast Conference,WCC
+2020,2540,9,Big West Conference,Big West
+2020,2541,29,West Coast Conference,WCC
+2020,2545,25,Southland Conference,Southland
+2020,2546,20,Ohio Valley Conference,OVC
+2020,2547,30,Western Athletic Conference,WAC
+2020,2550,4,Big East Conference,Big East
+2020,2561,13,Metro Atlantic Athletic Conference,MAAC
+2020,2565,20,Ohio Valley Conference,OVC
+2020,2567,62,American Athletic Conference,American
+2020,2569,16,Mid-Eastern Athletic Conference,MEAC
+2020,2571,49,Summit League,Summit
+2020,2572,11,Conference USA,C-USA
+2020,2579,23,Southeastern Conference,SEC
+2020,2582,26,Southwestern Athletic Conference,SWAC
+2020,2597,19,Northeast Conference,NEC
+2020,2598,19,Northeast Conference,NEC
+2020,2599,4,Big East Conference,Big East
+2020,2603,3,Atlantic 10 Conference,A-10
+2020,2608,29,West Coast Conference,WCC
+2020,2612,13,Metro Atlantic Athletic Conference,MAAC
+2020,2617,25,Southland Conference,Southland
+2020,2619,1,America East Conference,America East
+2020,2623,18,Missouri Valley Conference,MVC
+2020,2628,8,Big 12 Conference,Big 12
+2020,2630,20,Ohio Valley Conference,OVC
+2020,2633,23,Southeastern Conference,SEC
+2020,2634,20,Ohio Valley Conference,OVC
+2020,2635,20,Ohio Valley Conference,OVC
+2020,2636,11,Conference USA,C-USA
+2020,2638,11,Conference USA,C-USA
+2020,2640,26,Southwestern Athletic Conference,SWAC
+2020,2641,8,Big 12 Conference,Big 12
+2020,2643,24,Southern Conference,Southern
+2020,2649,14,Mid-American Conference,MAC
+2020,2653,27,Sun Belt Conference,Sun Belt
+2020,2655,62,American Athletic Conference,American
+2020,2670,3,Atlantic 10 Conference,A-10
+2020,2674,18,Missouri Valley Conference,MVC
+2020,2678,24,Southern Conference,Southern
+2020,2681,19,Northeast Conference,NEC
+2020,2692,5,Big Sky Conference,Big Sky
+2020,2710,49,Summit League,Summit
+2020,2711,14,Mid-American Conference,MAC
+2020,2717,24,Southern Conference,Southern
+2020,2724,62,American Athletic Conference,American
+2020,2729,10,Colonial Athletic Association,CAA
+2020,2737,6,Big South Conference,Big South
+2020,2739,45,Horizon League,Horizon
+2020,2747,24,Southern Conference,Southern
+2020,2750,45,Horizon League,Horizon
+2020,2751,44,Mountain West Conference,Mountain West
+2020,2752,4,Big East Conference,Big East
+2020,2754,45,Horizon League,Horizon
+2020,2755,26,Southwestern Athletic Conference,SWAC
+2020,2771,19,Northeast Conference,NEC
+2020,2803,19,Northeast Conference,NEC
+2020,2815,20,Ohio Valley Conference,OVC
+2020,2856,30,Western Athletic Conference,WAC
+2020,2870,49,Summit League,Summit
+2020,2885,46,ASUN Conference,ASUN
+2020,2908,6,Big South Conference,Big South
+2020,2916,25,Southland Conference,Southland
+2020,2934,30,Western Athletic Conference,WAC
+2020,3084,30,Western Athletic Conference,WAC
+2020,112358,19,Northeast Conference,NEC
+2021,2,23,Southeastern Conference,SEC
+2021,5,11,Conference USA,C-USA
+2021,6,27,Sun Belt Conference,Sun Belt
+2021,8,23,Southeastern Conference,SEC
+2021,9,21,Pac-12 Conference,Pac-12
+2021,12,21,Pac-12 Conference,Pac-12
+2021,13,9,Big West Conference,Big West
+2021,16,5,Big Sky Conference,Big Sky
+2021,21,44,Mountain West Conference,Mountain West
+2021,23,44,Mountain West Conference,Mountain West
+2021,24,21,Pac-12 Conference,Pac-12
+2021,25,21,Pac-12 Conference,Pac-12
+2021,26,21,Pac-12 Conference,Pac-12
+2021,27,9,Big West Conference,Big West
+2021,28,9,Big West Conference,Big West
+2021,30,21,Pac-12 Conference,Pac-12
+2021,36,44,Mountain West Conference,Mountain West
+2021,38,21,Pac-12 Conference,Pac-12
+2021,41,4,Big East Conference,Big East
+2021,42,1,America East Conference,America East
+2021,44,22,Patriot League,Patriot
+2021,45,3,Atlantic 10 Conference,A-10
+2021,46,4,Big East Conference,Big East
+2021,47,16,Mid-Eastern Athletic Conference,MEAC
+2021,48,10,Colonial Athletic Association,CAA
+2021,50,16,Mid-Eastern Athletic Conference,MEAC
+2021,52,2,Atlantic Coast Conference,ACC
+2021,55,20,Ohio Valley Conference,OVC
+2021,56,46,ASUN Conference,ASUN
+2021,57,23,Southeastern Conference,SEC
+2021,58,62,American Athletic Conference,American
+2021,59,2,Atlantic Coast Conference,ACC
+2021,61,23,Southeastern Conference,SEC
+2021,62,9,Big West Conference,Big West
+2021,66,8,Big 12 Conference,Big 12
+2021,68,44,Mountain West Conference,Mountain West
+2021,70,5,Big Sky Conference,Big Sky
+2021,71,18,Missouri Valley Conference,MVC
+2021,77,7,Big Ten Conference,Big Ten
+2021,79,18,Missouri Valley Conference,MVC
+2021,82,45,Horizon League,Horizon
+2021,84,7,Big Ten Conference,Big Ten
+2021,85,45,Horizon League,Horizon
+2021,87,2,Atlantic Coast Conference,ACC
+2021,91,46,ASUN Conference,ASUN
+2021,93,20,Ohio Valley Conference,OVC
+2021,94,45,Horizon League,Horizon
+2021,96,23,Southeastern Conference,SEC
+2021,97,2,Atlantic Coast Conference,ACC
+2021,98,11,Conference USA,C-USA
+2021,99,23,Southeastern Conference,SEC
+2021,103,2,Atlantic Coast Conference,ACC
+2021,104,22,Patriot League,Patriot
+2021,107,22,Patriot League,Patriot
+2021,111,10,Colonial Athletic Association,CAA
+2021,113,3,Atlantic 10 Conference,A-10
+2021,116,19,Northeast Conference,NEC
+2021,119,10,Colonial Athletic Association,CAA
+2021,120,7,Big Ten Conference,Big Ten
+2021,127,7,Big Ten Conference,Big Ten
+2021,130,7,Big Ten Conference,Big Ten
+2021,135,7,Big Ten Conference,Big Ten
+2021,139,3,Atlantic 10 Conference,A-10
+2021,140,49,Summit League,Summit
+2021,142,23,Southeastern Conference,SEC
+2021,145,23,Southeastern Conference,SEC
+2021,147,5,Big Sky Conference,Big Sky
+2021,149,5,Big Sky Conference,Big Sky
+2021,150,2,Atlantic Coast Conference,ACC
+2021,151,62,American Athletic Conference,American
+2021,152,2,Atlantic Coast Conference,ACC
+2021,153,2,Atlantic Coast Conference,ACC
+2021,154,2,Atlantic Coast Conference,ACC
+2021,155,49,Summit League,Summit
+2021,156,4,Big East Conference,Big East
+2021,158,7,Big Ten Conference,Big Ten
+2021,160,1,America East Conference,America East
+2021,161,19,Northeast Conference,NEC
+2021,164,7,Big Ten Conference,Big Ten
+2021,166,30,Western Athletic Conference,WAC
+2021,167,44,Mountain West Conference,Mountain West
+2021,179,3,Atlantic 10 Conference,A-10
+2021,183,2,Atlantic Coast Conference,ACC
+2021,189,14,Mid-American Conference,MAC
+2021,193,14,Mid-American Conference,MAC
+2021,194,7,Big Ten Conference,Big Ten
+2021,195,14,Mid-American Conference,MAC
+2021,197,8,Big 12 Conference,Big 12
+2021,198,49,Summit League,Summit
+2021,201,8,Big 12 Conference,Big 12
+2021,202,62,American Athletic Conference,American
+2021,204,21,Pac-12 Conference,Pac-12
+2021,213,7,Big Ten Conference,Big Ten
+2021,218,62,American Athletic Conference,American
+2021,221,2,Atlantic Coast Conference,ACC
+2021,222,4,Big East Conference,Big East
+2021,227,3,Atlantic 10 Conference,A-10
+2021,228,2,Atlantic Coast Conference,ACC
+2021,231,24,Southern Conference,Southern
+2021,232,10,Colonial Athletic Association,CAA
+2021,233,49,Summit League,Summit
+2021,235,62,American Athletic Conference,American
+2021,236,24,Southern Conference,Southern
+2021,238,23,Southeastern Conference,SEC
+2021,239,8,Big 12 Conference,Big 12
+2021,242,11,Conference USA,C-USA
+2021,245,23,Southeastern Conference,SEC
+2021,248,62,American Athletic Conference,American
+2021,249,11,Conference USA,C-USA
+2021,250,27,Sun Belt Conference,Sun Belt
+2021,251,8,Big 12 Conference,Big 12
+2021,252,29,West Coast Conference,WCC
+2021,253,5,Big Sky Conference,Big Sky
+2021,254,21,Pac-12 Conference,Pac-12
+2021,256,10,Colonial Athletic Association,CAA
+2021,257,3,Atlantic 10 Conference,A-10
+2021,258,2,Atlantic Coast Conference,ACC
+2021,259,2,Atlantic Coast Conference,ACC
+2021,261,1,America East Conference,America East
+2021,264,21,Pac-12 Conference,Pac-12
+2021,265,21,Pac-12 Conference,Pac-12
+2021,269,4,Big East Conference,Big East
+2021,270,45,Horizon League,Horizon
+2021,275,7,Big Ten Conference,Big Ten
+2021,276,11,Conference USA,C-USA
+2021,277,8,Big 12 Conference,Big 12
+2021,278,44,Mountain West Conference,Mountain West
+2021,279,29,West Coast Conference,WCC
+2021,282,18,Missouri Valley Conference,MVC
+2021,288,46,ASUN Conference,ASUN
+2021,290,27,Sun Belt Conference,Sun Belt
+2021,292,30,Western Athletic Conference,WAC
+2021,294,46,ASUN Conference,ASUN
+2021,295,11,Conference USA,C-USA
+2021,299,9,Big West Conference,Big West
+2021,300,9,Big West Conference,Big West
+2021,301,29,West Coast Conference,WCC
+2021,302,9,Big West Conference,Big West
+2021,304,5,Big Sky Conference,Big Sky
+2021,305,4,Big East Conference,Big East
+2021,309,27,Sun Belt Conference,Sun Belt
+2021,311,1,America East Conference,America East
+2021,314,13,Metro Atlantic Athletic Conference,MAAC
+2021,315,13,Metro Atlantic Athletic Conference,MAAC
+2021,322,22,Patriot League,Patriot
+2021,324,27,Sun Belt Conference,Sun Belt
+2021,325,45,Horizon League,Horizon
+2021,326,27,Sun Belt Conference,Sun Belt
+2021,328,44,Mountain West Conference,Mountain West
+2021,331,5,Big Sky Conference,Big Sky
+2021,333,23,Southeastern Conference,SEC
+2021,338,46,ASUN Conference,ASUN
+2021,339,18,Missouri Valley Conference,MVC
+2021,344,23,Southeastern Conference,SEC
+2021,349,22,Patriot League,Patriot
+2021,350,10,Colonial Athletic Association,CAA
+2021,356,7,Big Ten Conference,Big Ten
+2021,357,25,Southland Conference,Southland
+2021,399,1,America East Conference,America East
+2021,526,46,ASUN Conference,ASUN
+2021,2000,25,Southland Conference,Southland
+2021,2005,44,Mountain West Conference,Mountain West
+2021,2006,14,Mid-American Conference,MAC
+2021,2010,26,Southwestern Athletic Conference,SWAC
+2021,2011,26,Southwestern Athletic Conference,SWAC
+2021,2016,26,Southwestern Athletic Conference,SWAC
+2021,2026,27,Sun Belt Conference,Sun Belt
+2021,2029,26,Southwestern Athletic Conference,SWAC
+2021,2031,27,Sun Belt Conference,Sun Belt
+2021,2032,27,Sun Belt Conference,Sun Belt
+2021,2046,20,Ohio Valley Conference,OVC
+2021,2050,14,Mid-American Conference,MAC
+2021,2057,20,Ohio Valley Conference,OVC
+2021,2066,1,America East Conference,America East
+2021,2083,22,Patriot League,Patriot
+2021,2084,14,Mid-American Conference,MAC
+2021,2086,4,Big East Conference,Big East
+2021,2097,6,Big South Conference,Big South
+2021,2099,13,Metro Atlantic Athletic Conference,MAAC
+2021,2110,25,Southland Conference,Southland
+2021,2115,19,Northeast Conference,NEC
+2021,2116,62,American Athletic Conference,American
+2021,2117,14,Mid-American Conference,MAC
+2021,2127,6,Big South Conference,Big South
+2021,2130,30,Western Athletic Conference,WAC
+2021,2132,62,American Athletic Conference,American
+2021,2142,22,Patriot League,Patriot
+2021,2154,16,Mid-Eastern Athletic Conference,MEAC
+2021,2166,3,Atlantic 10 Conference,A-10
+2021,2168,3,Atlantic 10 Conference,A-10
+2021,2169,16,Mid-Eastern Athletic Conference,MEAC
+2021,2172,49,Summit League,Summit
+2021,2174,45,Horizon League,Horizon
+2021,2181,18,Missouri Valley Conference,MVC
+2021,2182,10,Colonial Athletic Association,CAA
+2021,2184,3,Atlantic 10 Conference,A-10
+2021,2193,24,Southern Conference,Southern
+2021,2197,20,Ohio Valley Conference,OVC
+2021,2198,20,Ohio Valley Conference,OVC
+2021,2199,14,Mid-American Conference,MAC
+2021,2210,10,Colonial Athletic Association,CAA
+2021,2217,13,Metro Atlantic Athletic Conference,MAAC
+2021,2226,11,Conference USA,C-USA
+2021,2229,11,Conference USA,C-USA
+2021,2230,3,Atlantic 10 Conference,A-10
+2021,2239,9,Big West Conference,Big West
+2021,2241,6,Big South Conference,Big South
+2021,2244,3,Atlantic 10 Conference,A-10
+2021,2247,27,Sun Belt Conference,Sun Belt
+2021,2250,29,West Coast Conference,WCC
+2021,2253,30,Western Athletic Conference,WAC
+2021,2261,6,Big South Conference,Big South
+2021,2272,6,Big South Conference,Big South
+2021,2275,10,Colonial Athletic Association,CAA
+2021,2277,25,Southland Conference,Southland
+2021,2287,18,Missouri Valley Conference,MVC
+2021,2294,7,Big Ten Conference,Big Ten
+2021,2296,26,Southwestern Athletic Conference,SWAC
+2021,2305,8,Big 12 Conference,Big 12
+2021,2306,8,Big 12 Conference,Big 12
+2021,2309,14,Mid-American Conference,MAC
+2021,2320,25,Southland Conference,Southland
+2021,2325,3,Atlantic 10 Conference,A-10
+2021,2329,22,Patriot League,Patriot
+2021,2335,46,ASUN Conference,ASUN
+2021,2344,6,Big South Conference,Big South
+2021,2348,11,Conference USA,C-USA
+2021,2349,1,America East Conference,America East
+2021,2350,18,Missouri Valley Conference,MVC
+2021,2351,29,West Coast Conference,WCC
+2021,2352,22,Patriot League,Patriot
+2021,2363,13,Metro Atlantic Athletic Conference,MAAC
+2021,2368,13,Metro Atlantic Athletic Conference,MAAC
+2021,2377,25,Southland Conference,Southland
+2021,2378,1,America East Conference,America East
+2021,2382,24,Southern Conference,Southern
+2021,2390,2,Atlantic Coast Conference,ACC
+2021,2393,11,Conference USA,C-USA
+2021,2400,26,Southwestern Athletic Conference,SWAC
+2021,2405,13,Metro Atlantic Athletic Conference,MAAC
+2021,2413,20,Ohio Valley Conference,OVC
+2021,2415,16,Mid-Eastern Athletic Conference,MEAC
+2021,2426,22,Patriot League,Patriot
+2021,2427,6,Big South Conference,Big South
+2021,2428,16,Mid-Eastern Athletic Conference,MEAC
+2021,2429,11,Conference USA,C-USA
+2021,2430,24,Southern Conference,Southern
+2021,2433,27,Sun Belt Conference,Sun Belt
+2021,2437,49,Summit League,Summit
+2021,2439,44,Mountain West Conference,Mountain West
+2021,2440,44,Mountain West Conference,Mountain West
+2021,2443,25,Southland Conference,Southland
+2021,2447,25,Southland Conference,Southland
+2021,2448,16,Mid-Eastern Athletic Conference,MEAC
+2021,2449,49,Summit League,Summit
+2021,2450,16,Mid-Eastern Athletic Conference,MEAC
+2021,2453,46,ASUN Conference,ASUN
+2021,2454,46,ASUN Conference,ASUN
+2021,2458,5,Big Sky Conference,Big Sky
+2021,2459,14,Mid-American Conference,MAC
+2021,2460,18,Missouri Valley Conference,MVC
+2021,2463,9,Big West Conference,Big West
+2021,2464,5,Big Sky Conference,Big Sky
+2021,2466,25,Southland Conference,Southland
+2021,2473,45,Horizon League,Horizon
+2021,2483,21,Pac-12 Conference,Pac-12
+2021,2492,29,West Coast Conference,WCC
+2021,2501,29,West Coast Conference,WCC
+2021,2502,5,Big Sky Conference,Big Sky
+2021,2504,26,Southwestern Athletic Conference,SWAC
+2021,2506,6,Big South Conference,Big South
+2021,2507,4,Big East Conference,Big East
+2021,2509,7,Big Ten Conference,Big Ten
+2021,2511,46,ASUN Conference,ASUN
+2021,2514,13,Metro Atlantic Athletic Conference,MAAC
+2021,2515,6,Big South Conference,Big South
+2021,2520,13,Metro Atlantic Athletic Conference,MAAC
+2021,2523,45,Horizon League,Horizon
+2021,2529,19,Northeast Conference,NEC
+2021,2534,25,Southland Conference,Southland
+2021,2535,24,Southern Conference,Southern
+2021,2539,29,West Coast Conference,WCC
+2021,2540,9,Big West Conference,Big West
+2021,2541,29,West Coast Conference,WCC
+2021,2545,25,Southland Conference,Southland
+2021,2546,20,Ohio Valley Conference,OVC
+2021,2547,30,Western Athletic Conference,WAC
+2021,2550,4,Big East Conference,Big East
+2021,2561,13,Metro Atlantic Athletic Conference,MAAC
+2021,2565,20,Ohio Valley Conference,OVC
+2021,2567,62,American Athletic Conference,American
+2021,2569,16,Mid-Eastern Athletic Conference,MEAC
+2021,2571,49,Summit League,Summit
+2021,2572,11,Conference USA,C-USA
+2021,2579,23,Southeastern Conference,SEC
+2021,2582,26,Southwestern Athletic Conference,SWAC
+2021,2597,19,Northeast Conference,NEC
+2021,2598,19,Northeast Conference,NEC
+2021,2599,4,Big East Conference,Big East
+2021,2603,3,Atlantic 10 Conference,A-10
+2021,2608,29,West Coast Conference,WCC
+2021,2612,13,Metro Atlantic Athletic Conference,MAAC
+2021,2617,25,Southland Conference,Southland
+2021,2619,1,America East Conference,America East
+2021,2623,18,Missouri Valley Conference,MVC
+2021,2627,30,Western Athletic Conference,WAC
+2021,2628,8,Big 12 Conference,Big 12
+2021,2630,20,Ohio Valley Conference,OVC
+2021,2633,23,Southeastern Conference,SEC
+2021,2634,20,Ohio Valley Conference,OVC
+2021,2635,20,Ohio Valley Conference,OVC
+2021,2636,11,Conference USA,C-USA
+2021,2638,11,Conference USA,C-USA
+2021,2640,26,Southwestern Athletic Conference,SWAC
+2021,2641,8,Big 12 Conference,Big 12
+2021,2643,24,Southern Conference,Southern
+2021,2649,14,Mid-American Conference,MAC
+2021,2653,27,Sun Belt Conference,Sun Belt
+2021,2655,62,American Athletic Conference,American
+2021,2670,3,Atlantic 10 Conference,A-10
+2021,2674,18,Missouri Valley Conference,MVC
+2021,2678,24,Southern Conference,Southern
+2021,2681,19,Northeast Conference,NEC
+2021,2692,5,Big Sky Conference,Big Sky
+2021,2710,49,Summit League,Summit
+2021,2711,14,Mid-American Conference,MAC
+2021,2717,24,Southern Conference,Southern
+2021,2724,62,American Athletic Conference,American
+2021,2729,10,Colonial Athletic Association,CAA
+2021,2737,6,Big South Conference,Big South
+2021,2739,45,Horizon League,Horizon
+2021,2747,24,Southern Conference,Southern
+2021,2750,45,Horizon League,Horizon
+2021,2751,44,Mountain West Conference,Mountain West
+2021,2752,4,Big East Conference,Big East
+2021,2754,45,Horizon League,Horizon
+2021,2755,26,Southwestern Athletic Conference,SWAC
+2021,2771,19,Northeast Conference,NEC
+2021,2803,19,Northeast Conference,NEC
+2021,2856,30,Western Athletic Conference,WAC
+2021,2870,45,Horizon League,Horizon
+2021,2885,1,America East Conference,America East
+2021,2908,6,Big South Conference,Big South
+2021,2916,25,Southland Conference,Southland
+2021,2934,9,Big West Conference,Big West
+2021,3084,30,Western Athletic Conference,WAC
+2021,3101,30,Western Athletic Conference,WAC
+2021,112358,19,Northeast Conference,NEC
 2022,2,23,Southeastern Conference,SEC
 2022,5,11,Conference USA,C-USA
 2022,6,27,Sun Belt Conference,Sun Belt
