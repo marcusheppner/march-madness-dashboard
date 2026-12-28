@@ -43,11 +43,17 @@ jobs:
       - name: Build shot-location zones
         run: python scripts/shot_zones.py source data/processed || echo "Shot zones skipped (no play-by-play yet)"
 
+      - name: Build player shot data (newest season)
+        run: python scripts/player_shots.py source data/processed || echo "Player shots skipped (no play-by-play yet)"
+
       - name: Update adjusted ratings and percentiles
         run: python scripts/historical_analysis.py data/processed
 
       - name: Export website data
         run: python scripts/export_site.py data/processed site
+
+      - name: Export Players tab data
+        run: python scripts/export_players.py data/processed site
 
       - name: Commit if the data changed
         run: |

@@ -93,6 +93,10 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg>
       Matchups
     </button>
+    <button class="tab-btn" type="button" data-tab="players">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg>
+      Players
+    </button>
   </nav>
   <div class="filter-bar" id="filter-bar">
     <div class="filter-group" role="group" aria-label="Which teams to show">
@@ -166,7 +170,7 @@
   <div class="title-content">
     <div class="title-badge" id="hero-badge">Men's college basketball · updated daily</div>
     <h1 class="title-heading" id="hero-title">Find the next <span>national champion</span><br>before March does</h1>
-    <p class="title-sub">Every NCAA champion leaves a trail in its regular-season numbers. This dashboard measures every Division I team against what the last five champions and twenty Final Four teams looked like before the bracket came out, and flags who fits that profile today.</p>
+    <p class="title-sub">Every NCAA champion leaves a trail in its regular-season numbers. This dashboard measures every Division I team against what the last nine champions and 36 Final Four teams looked like before the bracket came out, and flags who fits that profile today.</p>
     <div class="title-stats">
       <div class="title-stat"><div class="title-stat-num num" id="h-teams">–</div><div class="title-stat-label">D1 teams tracked</div></div>
       <div class="title-stat"><div class="title-stat-num num" id="h-games">–</div><div class="title-stat-label">Games this season</div></div>
@@ -540,8 +544,9 @@
     document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; p.classList.toggle('active', p.dataset.panel === tab); });
     document.querySelectorAll('.tab-btn').forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
     $('#filter-bar').hidden = tab !== 'contenders';
-    if (push) history.replaceState(null, '', tab === 'scatterplots' ? '#scatterplots' : tab === 'matchups' ? '#matchups' : location.pathname + location.search);
+    if (push) history.replaceState(null, '', tab === 'scatterplots' ? '#scatterplots' : tab === 'matchups' ? '#matchups' : tab === 'players' ? '#players' : location.pathname + location.search);
     if (tab === 'matchups' && window.loadMatchups) window.loadMatchups(location.hash);
+    if (tab === 'players' && window.loadPlayers) window.loadPlayers(location.hash);
     if (tab === 'scatterplots') {
       if (S) requestAnimationFrame(drawAll);
       else fetch('data/scatter.json').then((r) => r.json()).then((d) => { S = d; requestAnimationFrame(drawAll); })
@@ -556,7 +561,8 @@
   });
   const route = () => { const h = location.hash;
     if (h === '#scatterplots') show('scatterplots', false);
-    else if (h === '#matchups' || h.startsWith('#matchup-')) show('matchups', false); };
+    else if (h === '#matchups' || h.startsWith('#matchup-')) show('matchups', false);
+    else if (h === '#players' || h.startsWith('#player-')) show('players', false); };
   // wait until the whole page (every tab's markup and script) has been read
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', route); else route();
   window.addEventListener('hashchange', route);
@@ -1025,6 +1031,359 @@
 }
 </script>
 
+<style>
+  .pl-search { position: relative; max-width: 560px; }
+  .pl-search input { font: inherit; font-size: 16px; width: 100%; padding: 11px 14px 11px 40px; border-radius: 10px; border: 1.5px solid var(--ice-line); background: #fff; color: #0f172a; }
+  .pl-search input:focus-visible { outline: 2px solid #0f172a; outline-offset: 1px; }
+  .pl-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748b; pointer-events: none; }
+  .pl-results { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 1px solid var(--ice-line); border-radius: 10px; box-shadow: 0 10px 28px rgba(15,23,42,.18); max-height: 360px; overflow-y: auto; padding: 4px; margin: 0; list-style: none; }
+  .pl-results li { padding: 8px 10px; border-radius: 7px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; color: #0f172a; }
+  .pl-results li small { color: #64748b; font-size: .78rem; white-space: nowrap; }
+  .pl-results li[aria-selected="true"], .pl-results li:hover { background: var(--ice-hover); }
+  .pl-results .none { color: #64748b; cursor: default; }
+  .pl-hint { font-size: .8rem; color: #64748b; margin-top: 8px; }
+  .pl-hint button { font: inherit; color: #155a9c; background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .pl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+  .pl-name { font-size: 1.55rem; font-weight: 800; color: #0f172a; line-height: 1.1; }
+  .pl-sub { font-size: .9rem; color: #475569; margin-top: 4px; }
+  .pl-filter label { display: block; font-size: .72rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 5px; }
+  .pl-filter select { font: inherit; font-size: 15px; padding: 8px 34px 8px 12px; border-radius: 9px; border: 1.5px solid var(--ice-line); background: #fff; color: #0f172a; min-width: 230px; }
+  .pl-line { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin-top: 18px; }
+  .pl-line div { background: #fff; border: 1px solid var(--ice-line); border-radius: 10px; padding: 9px 10px; text-align: center; }
+  .pl-line b { display: block; font-size: 1.25rem; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .pl-line span { font-size: .7rem; color: #64748b; text-transform: uppercase; letter-spacing: .4px; font-weight: 700; }
+  .pl-note { font-size: .82rem; color: #64748b; margin-top: 12px; }
+  .pl-note.warn { color: #9a4509; }
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 8px 36px; }
+  .pl-group h4 { font-size: .78rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 4px; }
+  .pl-group .pbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 58px; }
+  .pl-group .pbar .def { cursor: help; border-bottom: 1px dotted #94a3b8; width: fit-content; }
+  .pbar-dot.na { background: #e2e8f0 !important; color: #94a3b8 !important; }
+  .pl-key { display: flex; align-items: center; gap: 8px; font-size: .76rem; color: #64748b; flex-wrap: wrap; }
+  .pl-key i { display: inline-block; width: 110px; height: 9px; border-radius: 99px; background: linear-gradient(90deg, var(--pct-lo), var(--pct-mid), var(--pct-hi)); }
+  .pl-key i.grey { width: 14px; height: 14px; background: #CBD5E1; }
+  .pl-shots { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 820px) { .pl-shots { grid-template-columns: 1fr; } }
+  .pl-court-wrap { position: relative; }
+  .pl-court svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pl-seg { display: inline-flex; border: 1px solid var(--ice-line); border-radius: 99px; overflow: hidden; background: #fff; margin-bottom: 10px; }
+  .pl-seg button { font: inherit; font-size: .82rem; padding: 6px 14px; min-height: 36px; border: 0; background: transparent; color: #334155; cursor: pointer; }
+  .pl-seg button.active { background: var(--mm-blue); color: #fff; font-weight: 600; }
+  .pl-legend { display: flex; align-items: center; gap: 8px; font-size: .76rem; color: #64748b; margin-top: 8px; flex-wrap: wrap; }
+  .pl-legend i { display: inline-block; width: 120px; height: 9px; border-radius: 99px; }
+  .pl-tip { position: absolute; z-index: 30; background: #0f172a; color: #e2e8f0; font-size: .78rem; padding: 8px 10px; border-radius: 8px; pointer-events: none; max-width: 260px; box-shadow: 0 6px 18px rgba(0,0,0,.25); line-height: 1.4; }
+  .pl-tip b { color: #fff; }
+  .pl-types { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  .pl-types th { text-align: right; font-size: .7rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .4px; padding: 6px 8px; border-bottom: 1px solid var(--ice-line); }
+  .pl-types th:first-child, .pl-types td:first-child { text-align: left; }
+  .pl-types td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--ice-line); font-variant-numeric: tabular-nums; color: #0f172a; }
+  .pl-types td small { display: block; color: #64748b; font-size: .74rem; }
+  .pl-diff { font-weight: 700; } .pl-diff.hot { color: #a3122c; } .pl-diff.cold { color: #234a8a; } .pl-diff.even { color: #64748b; }
+  .pl-empty { padding: 30px 10px; text-align: center; color: #64748b; font-size: .92rem; background: #fff; border: 1px dashed var(--ice-line); border-radius: 10px; }
+  #pl-def-tip { position: fixed; z-index: 60; }
+</style>
+<section class="tab-panel" id="players" data-panel="players" hidden>
+  <section class="card" id="pl-search-card">
+    <div class="ov-header">
+      <div class="ov-icon" style="background:#fde4e8;color:#a3122c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Player lookup</div><div class="ov-sub">Any D1 player since 2016-17: per-game numbers, Savant-style percentiles, and a shot profile, by season or for a whole career.</div></div>
+    </div>
+    <div class="pl-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="pl-q" type="search" placeholder="Loading players…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pl-results" aria-autocomplete="list" aria-label="Search for a player" disabled>
+      <ul class="pl-results" id="pl-results" role="listbox" hidden></ul>
+    </div>
+    <div class="pl-hint" id="pl-hint"></div>
+  </section>
+
+  <div id="pl-body" hidden>
+    <section class="card">
+      <div class="pl-head">
+        <div><div class="pl-name" id="pl-name"></div><div class="pl-sub" id="pl-sub"></div></div>
+        <div class="pl-filter"><label for="pl-season">Stats for</label><select id="pl-season"></select></div>
+      </div>
+      <div class="pl-line" id="pl-line"></div>
+      <p class="pl-note" id="pl-qnote"></p>
+    </section>
+
+    <section class="card">
+      <div class="mu-section">Percentile rankings</div>
+      <div class="pl-key"><span>Poor</span><i></i><span>Great</span><span style="margin-left:12px;display:inline-flex;align-items:center;gap:6px"><i class="grey"></i>Style stat, not good or bad</span></div>
+      <div class="pl-grid" id="pl-pcts"></div>
+      <p class="card-note" id="pl-pnote"></p>
+    </section>
+
+    <section class="card">
+      <div class="mu-section">Shot profile</div>
+      <div class="pl-shots">
+        <div>
+          <div class="pl-seg" role="group" aria-label="Shot chart view"><button type="button" class="active" data-v="heat" aria-pressed="true">Shot heatmap</button><button type="button" data-v="zones" aria-pressed="false">FG% by zone</button></div>
+          <div class="pl-court-wrap"><div class="pl-court" id="pl-court"></div><div class="pl-tip" id="pl-ctip" hidden></div></div>
+          <div class="pl-legend" id="pl-legend"></div>
+        </div>
+        <div>
+          <table class="pl-types" id="pl-types"></table>
+          <p class="card-note" id="pl-snote"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="pl-tip" id="pl-def-tip" hidden></div>
+</section>
+
+<script>
+{
+  const $ = (q) => document.querySelector(q);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ord = (n) => { const v = Math.round(n), t = ['th','st','nd','rd'], m = v % 100; return v + (t[(m - 20) % 10] || t[m] || t[0]); };
+  const LO = [47, 90, 168], MID = [230, 230, 230], HI = [210, 45, 73];
+  const shade = (p) => { const t = Math.abs(p - 50) / 50, end = p >= 50 ? HI : LO, c = MID.map((m, i) => Math.round(m + (end[i] - m) * t));
+    return {bg: `rgb(${c})`, fg: (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 < 0.58 ? '#fff' : '#1e293b'}; };
+  const SN = (s) => `${s - 1}-${String(s).slice(2)}`;              // 2026 -> "2025-26"
+  const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  let IDX = null, META = null, TEAMS = {}, cur = null, view = 'heat';
+  const cache = {};
+  const getJSON = (u) => cache[u] || (cache[u] = fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }));
+
+  // ---------- search ----------
+  const q = $('#pl-q'), list = $('#pl-results');
+  let hits = [], sel = -1;
+  function search(text) {
+    const t = fold(text.trim()); if (t.length < 2) return [];
+    const words = t.split(' ').filter(Boolean), out = [];
+    for (const p of IDX) {
+      const n = p.f; if (!words.every((w) => n.includes(w))) continue;
+      out.push([n.startsWith(t) ? 0 : n.split(' ').some((w) => w.startsWith(words[0])) ? 1 : 2, p]);
+      if (out.length > 400) break;
+    }
+    return out.sort((a, b) => a[0] - b[0]).slice(0, 10).map((x) => x[1]);
+  }
+  const span = (p) => { const s = p[3]; const a = s[0][0], b = s[s.length - 1][0]; return a === b ? SN(a) : `${SN(a).slice(0, 4)}–${String(b).slice(2)}`; };
+  const lastTeam = (p) => TEAMS[p[3][p[3].length - 1][1]] || '';
+  function renderList() {
+    list.innerHTML = hits.length ? hits.map((p, i) => `<li role="option" id="pl-opt-${i}" data-i="${i}" aria-selected="${i === sel}"><span>${esc(p[1])}</span><small>${esc(lastTeam(p))} · ${span(p)}</small></li>`).join('')
+      : `<li class="none" role="option" aria-disabled="true">No D1 player since 2016-17 matches that name.</li>`;
+    list.hidden = !q.value.trim() || q.value.trim().length < 2; q.setAttribute('aria-expanded', String(!list.hidden));
+    if (sel >= 0) q.setAttribute('aria-activedescendant', `pl-opt-${sel}`); else q.removeAttribute('aria-activedescendant');
+  }
+  q.addEventListener('input', () => { hits = search(q.value); sel = hits.length ? 0 : -1; renderList(); });
+  q.addEventListener('keydown', (e) => {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown') { sel = Math.min(hits.length - 1, sel + 1); renderList(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); renderList(); e.preventDefault(); }
+    else if (e.key === 'Enter' && sel >= 0) { pick(hits[sel]); e.preventDefault(); }
+    else if (e.key === 'Escape') { list.hidden = true; q.setAttribute('aria-expanded', 'false'); }
+  });
+  list.addEventListener('mousedown', (e) => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(hits[+li.dataset.i]); } });
+  q.addEventListener('blur', () => setTimeout(() => { list.hidden = true; q.setAttribute('aria-expanded', 'false'); }, 120));
+  function pick(p) { list.hidden = true; q.value = p[1]; q.blur(); history.replaceState(null, '', `#player-${p[0]}`); openPlayer(p[0], null); }
+
+  // ---------- data for one player ----------
+  async function loadRows(p) {
+    const seasons = [...new Set(p[3].map((x) => x[0]))];
+    const files = await Promise.all(seasons.map((s) => getJSON(`data/players/s${s}/${p[0] % META.shards}.json`).catch(() => ({}))));
+    const rows = [];
+    files.forEach((f, i) => (f[p[0]] || []).forEach((r) => rows.push({...r, season: seasons[i]})));
+    return rows.sort((a, b) => b.season - a.season || b.tot.min - a.tot.min);
+  }
+  async function loadShots(p, seasons) {
+    const ok = seasons.filter((s) => META.shot_seasons.includes(s));
+    const files = await Promise.all(ok.map((s) => getJSON(`data/players/shots/s${s}/${p[0] % META.shards}.json`).catch(() => ({}))));
+    const cells = new Map(), zones = {}, used = [];
+    files.forEach((f, i) => { const d = f[p[0]]; if (!d) return; used.push(ok[i]);
+      d.cells.forEach(([x, y, a, m]) => { const k = x + ',' + y, c = cells.get(k) || [x, y, 0, 0]; c[2] += a; c[3] += m; cells.set(k, c); });
+      Object.entries(d.zones).forEach(([z, [a, m]]) => { zones[z] = zones[z] || [0, 0]; zones[z][0] += a; zones[z][1] += m; }); });
+    return {cells: [...cells.values()], zones, used};
+  }
+
+  // Career = totals summed over seasons, rates recomputed the same way as the export, percentiles vs. every qualified season
+  function career(rows) {
+    const t = {}, ty = {rim: [0, 0], j2: [0, 0], three: [0, 0]}; let gp = 0, gs = 0;
+    rows.forEach((r) => { gp += r.gp; gs += r.gs; Object.entries(r.tot).forEach(([k, v]) => (t[k] = (t[k] || 0) + v));
+      Object.entries(r.types).forEach(([k, [a, m]]) => { ty[k][0] += a; ty[k][1] += m; }); });
+    const wavg = (k) => { let s = 0, w = 0; rows.forEach((r) => { if (r.v[k] != null) { s += r.v[k] * r.tot.min; w += r.tot.min; } }); return w ? s / w : null; };
+    const pmin = (() => { let s = 0, w = 0; rows.forEach((r) => { s += r.pct_min * r.tot.min; w += r.tot.min; }); return w ? s / w : 0; })();
+    const d = (a, b, k = 100) => (b ? k * a / b : null), typed = ty.rim[0] + ty.j2[0] + ty.three[0];
+    const v = {ppg: t.pts / gp, rpg: t.reb / gp, apg: t.ast / gp, spg: t.stl / gp, bpg: t.blk / gp, topg: t.tov / gp,
+      fg_pct: d(t.fgm, t.fga), fg3_pct: d(t.fg3m, t.fg3a), ft_pct: d(t.ftm, t.fta), efg_pct: d(t.fgm + 0.5 * t.fg3m, t.fga),
+      ts_pct: d(t.pts, 2 * (t.fga + 0.44 * t.fta)), tov_pct: d(t.tov, t.fga + 0.44 * t.fta + t.tov), fg3_rate: d(t.fg3a, t.fga), ft_rate: d(t.fta, t.fga),
+      rim_share: d(ty.rim[0], typed), rim_fg: d(ty.rim[1], ty.rim[0]), j2_fg: d(ty.j2[1], ty.j2[0]),
+      usg: wavg('usg'), ast_pct: wavg('ast_pct'), orb_pct: wavg('orb_pct'), drb_pct: wavg('drb_pct')};
+    const qd = pmin >= META.qualify, need = {fg3_pct: t.fg3a >= gp, ft_pct: t.fta >= gp, rim_fg: ty.rim[0] >= gp, j2_fg: ty.j2[0] >= gp, rim_share: typed >= 1};
+    const p = {};
+    META.groups.forEach((g) => g.stats.forEach((s) => {
+      const x = v[s.key]; if (!qd || x == null || need[s.key] === false) { p[s.key] = null; return; }
+      const pool = META.pool[s.key]; let i = 0; while (i < 100 && pool[i + 1] <= x) i++;
+      const lo = pool[i], hi = pool[Math.min(100, i + 1)], frac = hi > lo ? Math.min(1, Math.max(0, (x - lo) / (hi - lo))) : 0;
+      const pc = Math.min(100, Math.max(0, i + frac)); p[s.key] = Math.round(s.hib ? pc : 100 - pc);
+    }));
+    return {gp, gs, mpg: t.min / gp, pct_min: pmin, q: qd, tot: t, types: ty, v, p, career: true};
+  }
+
+  // ---------- render ----------
+  const fmt = (v, f) => v == null ? '—' : f === '%' ? v.toFixed(1) + '%' : v.toFixed(1);
+  async function openPlayer(id, season) {
+    const p = IDX.find((x) => x[0] === id); if (!p) { $('#pl-hint').textContent = 'That player link is no longer valid. Search for a name instead.'; return; }
+    $('#pl-body').hidden = false; $('#pl-name').textContent = p[1]; q.value = p[1];
+    const rows = await loadRows(p);
+    cur = {p, rows, season};
+    const sel = $('#pl-season'), teamsUsed = [...new Set(rows.map((r) => TEAMS[r.team_id]))];
+    $('#pl-sub').textContent = [p[2], teamsUsed.join(' → '), `${rows.length} season${rows.length > 1 ? 's' : ''} (${span(p)})`].filter(Boolean).join(' · ');
+    sel.innerHTML = (rows.length > 1 ? `<option value="career">Career (${rows.length} seasons)</option>` : '') +
+      rows.map((r, i) => `<option value="${i}">${SN(r.season)} · ${esc(TEAMS[r.team_id] || '')}</option>`).join('');
+    const want = season == null ? (rows.length > 1 ? 'career' : '0') : (season === 'career' ? 'career' : String(Math.max(0, rows.findIndex((r) => r.season === season))));
+    sel.value = [...sel.options].some((o) => o.value === want) ? want : sel.options[0].value;
+    await draw();
+    document.title = `${p[1]} · Players · March Madness Dashboard`;
+  }
+  $('#pl-season').addEventListener('change', () => { draw(); const v = $('#pl-season').value;
+    history.replaceState(null, '', `#player-${cur.p[0]}` + (v === 'career' ? '' : `-${cur.rows[+v].season}`)); });
+
+  async function draw() {
+    const v = $('#pl-season').value, isCar = v === 'career';
+    const r = isCar ? career(cur.rows) : cur.rows[+v], seasons = isCar ? cur.rows.map((x) => x.season) : [r.season];
+    const line = [['GP', r.gp], ['MPG', r.mpg.toFixed(1)], ['PPG', r.v.ppg.toFixed(1)], ['RPG', r.v.rpg.toFixed(1)], ['APG', r.v.apg.toFixed(1)],
+      ['FG%', fmt(r.v.fg_pct, '%')], ['3P%', fmt(r.v.fg3_pct, '%')], ['FT%', fmt(r.v.ft_pct, '%')]];
+    $('#pl-line').innerHTML = line.map(([k, x]) => `<div><b>${x}</b><span>${k}</span></div>`).join('');
+    const qn = $('#pl-qnote');
+    qn.classList.toggle('warn', !r.q);
+    qn.textContent = r.q ? (isCar ? `Played ${r.pct_min.toFixed(0)}% of team minutes over his career (${r.gs} starts). Career percentiles compare these averages with every qualified season since 2016-17.`
+        : `Played ${r.pct_min.toFixed(0)}% of ${esc(TEAMS[r.team_id] || 'his team')}'s minutes (${r.gs} starts). Percentiles rank him among ${META.qualified_counts[r.season].toLocaleString()} qualified players that season.`)
+      : `Played ${r.pct_min.toFixed(0)}% of team minutes, under the ${META.qualify}% needed for a percentile, so the bars are grey. The numbers are still his.`;
+    // percentile bars
+    $('#pl-pcts').innerHTML = META.groups.map((g) => `<div class="pl-group"><h4>${esc(g.name)}</h4>${g.stats.map((s) => {
+      const pc = r.p[s.key], val = r.v[s.key], c = pc == null ? null : s.style ? {bg: '#CBD5E1', fg: '#1e293b'} : shade(pc);
+      return `<div class="pbar"><span class="def" tabindex="0" data-def="${esc(s.label)}|${esc(s.def)}">${esc(s.label)}</span>
+        <span class="pbar-track">${pc == null ? '' : `<span class="pbar-fill" style="width:${pc}%;background:${c.bg}"></span>`}<span class="pbar-dot num ${pc == null ? 'na' : ''}" style="left:${pc == null ? 50 : pc}%;${c ? `background:${c.bg};color:${c.fg}` : ''}" aria-label="${pc == null ? 'No percentile' : ord(pc) + ' percentile'}">${pc == null ? '–' : pc}</span></span>
+        <span class="pbar-val num">${fmt(val, s.fmt)}</span></div>`; }).join('')}</div>`).join('');
+    $('#pl-pnote').textContent = 'Hover or tap a stat name for its definition. 100 is best in D1; for turnover rate a low rate ranks high. Shooting percentiles need a minimum number of attempts, noted in each definition.';
+    // shot profile
+    const shots = await loadShots(cur.p, seasons);
+    drawTypes(r, seasons); drawCourt(shots, seasons);
+  }
+
+  function drawTypes(r, seasons) {
+    const avg = (k) => { const vals = seasons.map((s) => META.type_avg[s] && META.type_avg[s][k]).filter((x) => x != null); return vals.length ? vals.reduce((a, b) => a + b) / vals.length : null; };
+    const typed = r.types.rim[0] + r.types.j2[0] + r.types.three[0];
+    const rowsH = [['rim', 'At the rim', 'Layups, dunks, tip-ins'], ['j2', 'Other twos', 'Jumpers, hooks, floaters'], ['three', 'Threes', '']].map(([k, lab, sub]) => {
+      const [a, m] = r.types[k], fg = a ? 100 * m / a : null, d1 = avg(k), diff = fg == null || d1 == null ? null : fg - d1;
+      const cls = diff == null || a < 20 ? 'even' : diff >= 3 ? 'hot' : diff <= -3 ? 'cold' : 'even';
+      return `<tr><td><b>${lab}</b>${sub ? `<small>${sub}</small>` : ''}</td><td>${typed ? (100 * a / typed).toFixed(0) + '%' : '—'}<small>D1 ${avg(k + '_share')?.toFixed(0) ?? '—'}%</small></td>
+        <td>${fg == null ? '—' : fg.toFixed(1) + '%'}<small>${m}/${a}</small></td><td><span class="pl-diff ${cls}">${diff == null ? '—' : (diff > 0 ? '+' : '') + diff.toFixed(1)}</span><small>D1 ${d1?.toFixed(1) ?? '—'}%</small></td></tr>`; }).join('');
+    $('#pl-types').innerHTML = `<thead><tr><th>Shot type</th><th>Share</th><th>FG%</th><th>vs. D1</th></tr></thead><tbody>${rowsH}</tbody>`;
+    const early = seasons.some((s) => s <= 2021);
+    $('#pl-snote').textContent = 'Shot types come from ESPN play-by-play. "vs. D1" compares his FG% with every D1 shot of that type' + (seasons.length > 1 ? ' in the same seasons' : ' that season') +
+      '; under 20 attempts the comparison is shown in grey.' + (early ? ' Before 2021-22 the play-by-play misses about 1 in 10 shots, so these counts run a little below his box-score totals.' : '');
+  }
+
+  // half court, 50 ft wide x 35 ft deep (basket 4.75 ft from the baseline at the bottom); 10 px per foot
+  const W = 500, H = 350, K = 10, BX = 250, BY = H - 47.5;
+  const ZLAB = {rim: 'At the rim (0–6 ft)', short: 'Short two (6–15 ft)', long: 'Long two (15+ ft)', corner3: 'Corner three', above3: 'Above-the-break three'};
+  function lines() {
+    const cx = 3.35 * K, cy = BY - 4.7 * K, r3 = 22.15 * K;
+    return `<g fill="none" stroke="#94a3b8" stroke-width="2" pointer-events="none">
+      <path d="M${cx},${H} L${cx},${cy} A${r3},${r3} 0 0 1 ${W - cx},${cy} L${W - cx},${H}"/>
+      <rect x="${BX - 60}" y="${H - 190}" width="120" height="190"/><path d="M${BX - 60},${H - 190} A60,60 0 0 1 ${BX + 60},${H - 190}"/>
+      <line x1="${BX - 30}" y1="${H - 40}" x2="${BX + 30}" y2="${H - 40}" stroke-width="4" stroke="#475569"/><circle cx="${BX}" cy="${BY}" r="7.5" stroke="#F47B20" stroke-width="3"/>
+      <path d="M${BX - 40},${BY} A40,40 0 0 1 ${BX + 40},${BY}" stroke-dasharray="4 4"/>
+      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" stroke="#94a3b8"/></g>`;
+  }
+  function zonePaths() {
+    const cx = 3.35 * K, cy = BY - 4.7 * K, r3 = 22.15 * K;
+    const arc = `M${cx},${H} L${cx},${cy} A${r3},${r3} 0 0 1 ${W - cx},${cy} L${W - cx},${H} Z`;
+    return {arc, cx, cy};
+  }
+  function drawCourt(shots, seasons) {
+    const el = $('#pl-court'), tip = $('#pl-ctip'), legend = $('#pl-legend'); tip.hidden = true;
+    const segBtns = document.querySelectorAll('.pl-seg button');
+    if (!shots.used.length) {
+      segBtns.forEach((b) => (b.disabled = true));
+      el.innerHTML = `<div class="pl-empty">ESPN logged shot locations for nearly every shot only from 2025-26 on${seasons.some((s) => META.shot_seasons.includes(s)) ? ', and none were found for him' : ''}. Before that, about 1 in 6 shots had a location, too few for a fair chart. The shot-type table covers every season.</div>`;
+      legend.innerHTML = ''; return;
+    }
+    segBtns.forEach((b) => (b.disabled = false));
+    const tot = shots.cells.reduce((s, c) => s + c[2], 0);
+    const seasonsNote = shots.used.length < seasons.length ? ` Chart covers ${shots.used.map(SN).join(' and ')} only (shot locations start in 2025-26).` : '';
+    if (view === 'heat') {
+      const maxA = Math.max(...shots.cells.map((c) => c[2]));
+      const cells = shots.cells.filter((c) => c[1] * 2 < 35 - 4.75 + 0.01).map(([x, y, a, m]) => {
+        const t = Math.sqrt(a / maxA), px = x * 2 * K, py = BY - (y * 2 + 2) * K;
+        return {px, py, a, m, t};
+      });
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Heatmap of ${tot} shots">
+        <defs><filter id="pl-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+          <clipPath id="pl-clip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>
+        <rect width="${W}" height="${H}" fill="#F8FAFD"/>
+        <g clip-path="url(#pl-clip)"><g filter="url(#pl-blur)">${cells.map((c) => `<rect x="${c.px - 4}" y="${c.py - 4}" width="28" height="28" fill="#D22D49" opacity="${Math.min(1, 1.15 * c.t ** 1.15).toFixed(3)}"/>`).join('')}</g></g>
+        ${lines()}
+        <g>${cells.map((c, i) => `<rect class="hc" data-i="${i}" x="${c.px}" y="${c.py}" width="20" height="20" fill="transparent"/>`).join('')}</g></svg>`;
+      legend.innerHTML = `<span>Fewer shots</span><i style="background:linear-gradient(90deg,rgba(210,45,73,.1),#D22D49)"></i><span>More shots</span><span style="margin-left:8px">${tot.toLocaleString()} shots with a location.${seasonsNote}</span>`;
+      el.querySelectorAll('.hc').forEach((n) => { const c = cells[+n.dataset.i];
+        const show = () => tipAt(n, `<b>${c.a} shot${c.a > 1 ? 's' : ''}</b>, ${c.m} made (${(100 * c.m / c.a).toFixed(0)}%)<br>From this 2 ft × 2 ft spot`);
+        n.addEventListener('mouseenter', show); n.addEventListener('click', show); n.addEventListener('mouseleave', () => (tip.hidden = true)); });
+    } else {
+      const {arc, cx, cy} = zonePaths(), za = META.zone_avg, z = shots.zones;
+      const d1 = (k) => { let a = 0, m = 0; shots.used.forEach((s) => { if (za[s] && za[s][k]) { a += za[s][k][0]; m += za[s][k][1]; } }); return a ? 100 * m / a : null; };
+      const info = {}; Object.keys(ZLAB).forEach((k) => { const [a, m] = z[k] || [0, 0]; info[k] = {a, m, fg: a ? 100 * m / a : null, d1: d1(k)}; });
+      const col = (k) => { const s = info[k]; if (!s.a || s.a < 10 || s.d1 == null) return '#E2E8F0'; const d = Math.max(-12, Math.min(12, s.fg - s.d1)); return shade(50 + d / 12 * 50).bg; };
+      const ink = (k) => { const s = info[k]; if (!s.a || s.a < 10) return '#475569'; return shade(50 + Math.max(-12, Math.min(12, s.fg - s.d1)) / 12 * 50).fg; };
+      const lab = (k, x, y, small) => { const s = info[k]; const f1 = small ? 13 : 19;
+        return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${f1}" font-weight="800" fill="${ink(k)}">${s.fg == null ? '—' : s.fg.toFixed(0) + '%'}</text>
+          <text x="${x}" y="${y + (small ? 13 : 16)}" text-anchor="middle" font-size="${small ? 10 : 12}" font-weight="600" fill="${ink(k)}" opacity=".9">${s.m}/${s.a}</text>`; };
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="FG% by zone compared with D1 average">
+        <defs><clipPath id="pl-arc"><path d="${arc}"/></clipPath></defs>
+        <rect class="zn" data-z="above3" width="${W}" height="${H}" fill="${col('above3')}"/>
+        <rect class="zn" data-z="corner3" x="0" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/><rect class="zn" data-z="corner3" x="${W - cx}" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/>
+        <path class="zn" data-z="long" d="${arc}" fill="${col('long')}"/>
+        <circle class="zn" data-z="short" cx="${BX}" cy="${BY}" r="150" fill="${col('short')}" clip-path="url(#pl-arc)"/>
+        <circle class="zn" data-z="rim" cx="${BX}" cy="${BY}" r="60" fill="${col('rim')}"/>
+        <g fill="none" stroke="#fff" stroke-width="2.5" pointer-events="none"><path d="${arc.replace(' Z', '')}"/><circle cx="${BX}" cy="${BY}" r="150" clip-path="url(#pl-arc)" stroke-dasharray="6 5" stroke-width="1.5"/><circle cx="${BX}" cy="${BY}" r="60" stroke-dasharray="6 5" stroke-width="1.5"/>
+          <line x1="${BX - 30}" y1="${H - 40}" x2="${BX + 30}" y2="${H - 40}" stroke-width="4"/><circle cx="${BX}" cy="${BY}" r="7.5" stroke="#F47B20" stroke-width="3"/><rect x="1" y="1" width="${W - 2}" height="${H - 2}" stroke="#94a3b8" stroke-width="2"/></g>
+        <g pointer-events="none">${lab('above3', BX, 40)}${lab('corner3', cx / 2, H - 26, true)}${lab('corner3', W - cx / 2, H - 26, true)}${lab('long', BX - 175, BY - 70)}${lab('short', BX, BY - 100)}${lab('rim', BX, BY - 30)}</g></svg>`;
+      legend.innerHTML = `<span>Colder than D1</span><i style="background:linear-gradient(90deg,var(--pct-lo),var(--pct-mid),var(--pct-hi))"></i><span>Hotter than D1</span><span style="margin-left:8px">Full color at 12 points off the D1 average; grey under 10 attempts.${seasonsNote}</span>`;
+      el.querySelectorAll('.zn').forEach((n) => { const k = n.dataset.z, s = info[k];
+        const show = (e) => tipAt(n, `<b>${ZLAB[k]}</b><br>${s.a ? `${s.m} of ${s.a} made (${s.fg.toFixed(1)}%)` : 'No attempts'}<br>D1 average: ${s.d1 == null ? '—' : s.d1.toFixed(1) + '%'}${s.a && s.a < 10 ? '<br>Under 10 attempts, too few to judge' : ''}`, e);
+        n.addEventListener('mousemove', show); n.addEventListener('click', show); n.addEventListener('mouseleave', () => (tip.hidden = true)); });
+    }
+  }
+  function tipAt(node, html, e) {
+    const tip = $('#pl-ctip'), wrap = $('.pl-court-wrap').getBoundingClientRect(); tip.innerHTML = html; tip.hidden = false;
+    const r = node.getBoundingClientRect(), x = e && e.clientX ? e.clientX : r.left + r.width / 2, y = e && e.clientY ? e.clientY : r.top;
+    tip.style.left = Math.max(4, Math.min(wrap.width - tip.offsetWidth - 4, x - wrap.left - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = Math.max(4, y - wrap.top - tip.offsetHeight - 12) + 'px';
+  }
+  document.querySelectorAll('.pl-seg button').forEach((b) => b.addEventListener('click', () => {
+    view = b.dataset.v; document.querySelectorAll('.pl-seg button').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    if (cur) draw();
+  }));
+
+  // stat definitions
+  const dtip = $('#pl-def-tip');
+  const showDef = (el) => { const [t, d] = el.dataset.def.split('|'); dtip.innerHTML = `<b>${t}</b><br>${d}`; dtip.hidden = false;
+    const r = el.getBoundingClientRect(); dtip.style.left = Math.min(innerWidth - dtip.offsetWidth - 8, r.left) + 'px'; dtip.style.top = (r.bottom + 6) + 'px'; };
+  $('#pl-pcts').addEventListener('mouseover', (e) => { const d = e.target.closest('.def'); if (d) showDef(d); });
+  $('#pl-pcts').addEventListener('mouseout', (e) => { if (e.target.closest('.def')) dtip.hidden = true; });
+  $('#pl-pcts').addEventListener('focusin', (e) => { const d = e.target.closest('.def'); if (d) showDef(d); });
+  $('#pl-pcts').addEventListener('focusout', () => (dtip.hidden = true));
+  $('#pl-pcts').addEventListener('click', (e) => { const d = e.target.closest('.def'); if (d) showDef(d); });
+  addEventListener('scroll', () => (dtip.hidden = true), {passive: true});
+
+  // ---------- entry ----------
+  let loading = null;
+  window.loadPlayers = (hash) => {
+    loading = loading || Promise.all([getJSON('data/players/index.json'), getJSON('data/players/meta.json')]).then(([ix, m]) => {
+      META = m; TEAMS = ix.teams; IDX = ix.players.map((p) => Object.assign(p, {f: fold(p[1])}));
+      q.disabled = false; q.placeholder = `Search ${IDX.length.toLocaleString()} players by name`;
+      const last = Math.max(...META.seasons), ex = IDX.filter((p) => p[3][p[3].length - 1][0] === last).slice(0, 3);
+      $('#pl-hint').innerHTML = `Try ${ex.map((p) => `<button type="button" data-id="${p[0]}">${esc(p[1])}</button>`).join(', ')}.`;
+      $('#pl-hint').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => pick(IDX.find((p) => p[0] === +b.dataset.id))));
+    }).catch(() => { q.placeholder = 'Player data could not be loaded'; });
+    loading.then(() => { const m = /^#player-(\d+)(?:-(\d{4}))?$/.exec(hash || ''); if (m && IDX) openPlayer(+m[1], m[2] ? +m[2] : null); });
+  };
+}
+</script>
+
+
 
 <style>
   .about { max-width: 1400px; margin: 0 auto; padding: 8px 32px 48px; }
@@ -1061,6 +1420,7 @@
           <li>Shot locations: ESPN play-by-play from the same project, charted to the nearest foot. Shot totals match the box scores in more than 98% of games.</li>
           <li>Ratings were checked against Barttorvik's for 2022 and 2023: they correlate at 0.99, with 23 of the same top 25 teams.</li>
           <li>The 2017–2021 seasons were checked against Barttorvik's Selection Sunday ratings the same way and agree as closely as 2022 and 2023 do. Two 2017 First Four games missing from ESPN's data were added by hand.</li>
+          <li>Players tab: every D1 player since 2016-17 from ESPN box scores; shot types from play-by-play, and shot heatmaps from 2025-26 on, the first season ESPN logged a location for nearly every shot.</li>
           <li>Updated automatically every morning; the date at the top shows the latest games included.</li>
         </ul>
       </div>
@@ -1069,7 +1429,7 @@
         <ul>
           <li>Injuries, suspensions and lineup changes aren't in the numbers until they show up in games.</li>
           <li>Early in the season, teams have played about a dozen games, so ratings move a lot.</li>
-          <li>Five tournaments is a small sample. The checks describe what recent champions looked like; they are not predictions, and upsets still happen.</li>
+          <li>Nine tournaments is still a small sample. The checks describe what recent champions looked like; they are not predictions, and upsets still happen.</li>
         </ul>
       </div>
     </div>
