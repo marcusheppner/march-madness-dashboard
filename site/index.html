@@ -242,28 +242,31 @@
   .empty-state { text-align: center; padding: 40px; color: #64748b; font-size: .95rem; }
   .scale-key { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: #64748b; margin-left: auto; }
   .scale-key span { display: block; width: 110px; height: 9px; border-radius: 99px; background: linear-gradient(90deg, var(--pct-lo), var(--pct-mid), var(--pct-hi)); }
-  .tip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: .8rem; line-height: 1.45; display: none; z-index: 5; max-width: 260px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .hdef { text-decoration: underline dotted #94a3b8; text-underline-offset: 3px; cursor: help; }
+  .tip .bench { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.18); font-size: .76rem; color: #cbd5e1; }
+  .tip .bench b { color: #fff; }
+  .tip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: .8rem; line-height: 1.45; display: none; z-index: 5; max-width: 310px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
   @media (max-width: 640px) { .data-table td.team { position: sticky; left: 0; background: #fff; z-index: 1; } .scale-key { margin-left: 0; } }
 </style>
   <section class="card" id="table-card" style="position:relative">
     <div class="ov-header" style="flex-wrap:wrap">
       <div class="ov-icon" style="background:#e8f2fc;color:var(--mm-blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-      <div><div class="ov-title">Team rankings</div><div class="ov-sub">Opponent-adjusted ratings with each team's percentile among D1 this season. Click a team for its full profile, a column to sort, or hover a cell for details.</div></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Team rankings</div><div class="ov-sub">Opponent-adjusted ratings with each team's percentile among D1 this season. Click a team for its full profile or a column to sort. Hover a column name for what it means, or a cell for its exact percentile.</div></div>
       <div class="scale-key" aria-hidden="true">Poor<span></span>Great</div>
     </div>
     <div class="table-wrap">
       <table class="data-table">
         <thead><tr>
-          <th data-k="rank" class="sorted" aria-sort="ascending" tabindex="0">Rk</th>
-          <th data-k="team" tabindex="0">Team</th>
-          <th data-k="w" tabindex="0">Record</th>
-          <th data-k="net_p" tabindex="0" title="Points scored minus allowed per 100 possessions, adjusted for opponents and venue">Adj. net</th>
-          <th data-k="off_p" tabindex="0" title="Points scored per 100 possessions, adjusted">Offense</th>
-          <th data-k="def_p" tabindex="0" title="Points allowed per 100 possessions, adjusted (lower is better)">Defense</th>
-          <th data-k="sos_p" tabindex="0" title="Average adjusted net rating of opponents">Schedule</th>
-          <th data-k="form_p" tabindex="0" title="Opponent-adjusted margin per 100 possessions, last 10 games">Last 10</th>
-          <th data-k="nchk" tabindex="0">Checks</th>
-          <th data-k="like_sim" tabindex="0" title="The most statistically similar tournament team from 2022-2026, compared on quality and style">Looks like</th>
+          <th data-k="rank" class="sorted" aria-sort="ascending" tabindex="0"><span class="hdef" data-hdef="rank">Rk</span></th>
+          <th data-k="team" tabindex="0"><span class="hdef" data-hdef="team">Team</span></th>
+          <th data-k="w" tabindex="0"><span class="hdef" data-hdef="w">Record</span></th>
+          <th data-k="net_p" tabindex="0"><span class="hdef" data-hdef="net_p">Adj. net</span></th>
+          <th data-k="off_p" tabindex="0"><span class="hdef" data-hdef="off_p">Offense</span></th>
+          <th data-k="def_p" tabindex="0"><span class="hdef" data-hdef="def_p">Defense</span></th>
+          <th data-k="sos_p" tabindex="0"><span class="hdef" data-hdef="sos_p">Schedule</span></th>
+          <th data-k="form_p" tabindex="0"><span class="hdef" data-hdef="form_p">Last 10</span></th>
+          <th data-k="nchk" tabindex="0"><span class="hdef" data-hdef="nchk">Checks</span></th>
+          <th data-k="like_sim" tabindex="0"><span class="hdef" data-hdef="like_sim">Looks like</span></th>
         </tr></thead>
         <tbody id="rows"><tr><td colspan="10" class="empty-state">Loading teams…</td></tr></tbody>
       </table>
@@ -594,7 +597,47 @@
   });
 
   const tip = $('#tip'), card = $('#table-card');
+  const HDEF = {
+    rank: ['Rank', 'Position among all D1 teams by adjusted net efficiency. 1 is the best team in the country by this measure.'],
+    team: ['Team', 'Click any team for its full profile: percentile bars, game-by-game form, schedule, roster and closest past matches.'],
+    w: ['Record', 'Wins and losses this season, all games including non-D1 opponents.'],
+    net_p: ['Adjusted net efficiency', 'How many more points a team scores than it allows per 100 possessions, adjusted for the strength of every opponent and for home court. Read it as: against an average D1 team on a neutral floor, this team would win by about this many points per 100 possessions. A typical game has about 70 possessions, so +30 is roughly a 20-point win.', 'net', true],
+    off_p: ['Adjusted offense', 'Points scored per 100 possessions, adjusted for the quality of defenses faced and venue. Higher is better.', 'off', false],
+    def_p: ['Adjusted defense', 'Points allowed per 100 possessions, adjusted for the quality of offenses faced. Lower is better, so the shading is flipped: red means a stingy defense.', 'def', false, true],
+    sos_p: ['Schedule strength', "The average adjusted net efficiency of every opponent played. +10 means the average opponent was 10 points per 100 possessions better than a typical D1 team.", 'sos', true],
+    form_p: ['Last 10 games', "Opponent-adjusted margin per 100 possessions over the team's last 10 games. Compare it to Adj. net: higher means the team is playing above its season level lately.", 'form', true],
+    nchk: ['Contender checks', 'How many of the five champion traits the team passes right now: elite overall, balanced, battle-tested, in form, and inside the trapezoid. See the five checks above.'],
+    like_sim: ['Looks like', 'The 2022–2026 tournament team whose pre-tournament numbers were closest to this team, weighing overall quality most, then offense, defense, schedule and style. Orange means that team reached the Final Four. Sort to group teams by how far their match went.'],
+  };
+  function headerTip(th) {
+    const d = HDEF[th.dataset.hdef]; if (!d || !D) return;
+    let html = `<b>${d[0]}</b><br>${d[1]}`;
+    if (d[2]) {
+      const k = d[2], sign = d[3], low = d[4];
+      const vals = D.teams.map((t) => t[k]).filter((v) => v != null).sort((a, b) => a - b);
+      const q = (f) => vals[Math.min(vals.length - 1, Math.floor(f * vals.length))];
+      const f = (v) => (sign && v > 0 ? '+' : '') + v.toFixed(1);
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const top10 = low ? q(0.1) : q(0.9), best = low ? vals[0] : vals[vals.length - 1];
+      html += `<span class="bench"><span>D1 average <b>${f(avg)}</b></span><span>Top 10% <b>${low ? 'under ' : 'over '}${f(top10)}</b></span><span>Best <b>${f(best)}</b></span></span>`;
+    }
+    tip.innerHTML = html;
+    const r = th.getBoundingClientRect(), s = card.getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.max(0, Math.min(s.width - tip.offsetWidth, r.left - s.left + r.width / 2 - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (r.bottom - s.top + 8) + 'px';
+  }
+  document.querySelectorAll('.hdef').forEach((h) => {
+    const th = h.closest('th');
+    th.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') headerTip(h); });
+    th.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+    th.addEventListener('focus', () => headerTip(h));
+    th.addEventListener('blur', () => (tip.style.display = 'none'));
+    th.addEventListener('touchend', () => setTimeout(() => headerTip(h), 0));
+  });
+
   card.addEventListener('pointerover', (e) => {
+    if (e.target.closest('thead')) return;
     const el = e.target.closest('[data-tip]'); if (!el || !D) { tip.style.display = 'none'; return; }
     const t = D.teams.find((x) => x.team === el.closest('tr').dataset.team); if (!t) return;
     const k = el.dataset.tip;
