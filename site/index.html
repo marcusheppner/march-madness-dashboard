@@ -606,6 +606,8 @@
   .clash-row .det { grid-column: 1 / -1; font-size: .78rem; color: #475569; }
   .edge { font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
   .edge.a { background: #fdeedd; color: #9a4509; } .edge.b { background: #e8f2fc; color: #155a9c; } .edge.even { background: #e2e8f0; color: #475569; }
+  .edge.a.t1 { background: #fef6ee; color: #b4530f; border: 1px dashed #f5b67f; } .edge.b.t1 { background: #f3f8fd; color: #1f6fbf; border: 1px dashed #93c1ec; }
+  .edge.a.t3 { background: #F47B20; color: #fff; } .edge.b.t3 { background: #2F8FE0; color: #fff; }
   .mu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .mu-card { border: 1px solid var(--ice-line); border-top: 4px solid; border-radius: 0 0 12px 12px; padding: 12px 14px; background: var(--ice-2); }
   .mu-card.a { border-top-color: #F47B20; } .mu-card.b { border-top-color: #2F8FE0; }
@@ -627,6 +629,10 @@
   .sm-tip-z { font-size: .7rem; text-transform: uppercase; letter-spacing: .5px; color: #94a3b8; font-weight: 700; margin-bottom: 4px; }
   .sm-tip-v { border-left: 3px solid; padding-left: 8px; margin-bottom: 6px; }
   .sm-tip-v b { font-size: .92rem; }
+  .sm-meter { position: relative; height: 6px; border-radius: 99px; background: linear-gradient(90deg, #F47B20, #475569 50%, #2F8FE0); margin: 8px 0 18px; }
+  .sm-meter i { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; border: 2px solid #0f172a; }
+  .sm-meter span { position: absolute; top: 9px; font-size: .64rem; color: #94a3b8; white-space: nowrap; }
+  .sm-meter span:nth-of-type(1) { left: 0; } .sm-meter span:nth-of-type(2) { left: 50%; transform: translateX(-50%); } .sm-meter span:nth-of-type(3) { right: 0; }
   .sm-tip-n { display: grid; gap: 2px; font-size: .76rem; color: #cbd5e1; } .sm-tip-n em { font-style: normal; color: #94a3b8; }
   .sm-scale { display: flex; align-items: center; gap: 8px; font-size: .74rem; color: #64748b; margin-top: 6px; }
   .sm-scale i { display: block; width: 110px; height: 8px; border-radius: 99px; }
@@ -687,14 +693,14 @@
   <section class="card" id="mu-clash-card">
     <div class="mu-section">Where the game could be decided</div>
     <div class="clash-grid" id="mu-clash"></div>
-    <p class="card-note">Each row pits one team's offense against the other's defense in the same area, using D1 percentiles. An edge needs a gap of at least 15 percentile points; smaller gaps are marked even. Offensive rebounding and forced turnovers together decide the possession battle: in the 2022–2026 test, each extra chance per 100 possessions was worth about 0.08 points, a small nudge already included in the projection.</p>
+    <p class="card-note">Each row pits one team's offense against the other's defense in the same area, using D1 percentiles. Edges are graded by the percentile gap: under 7 points is even, 7–15 a slight edge, 15–30 an edge, and 30+ a clear edge. Offensive rebounding and forced turnovers together decide the possession battle: in the 2022–2026 test, each extra chance per 100 possessions was worth about 0.08 points, a small nudge already included in the projection.</p>
   </section>
 
 
   <section class="card" id="mu-shot-card">
     <div class="ov-header" style="flex-wrap:wrap">
       <div class="ov-icon" style="background:#fde2e7;color:#D22D49"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M5 20V9a7 7 0 0 1 14 0v11M9 20v-6h6v6"/></svg></div>
-      <div style="flex:1 1 320px"><div class="ov-title">Shot map: where the points come from</div><div class="ov-sub" id="sm-sub">Where one team's offense takes its shots, next to where the other team's defense lets opponents shoot. Darker zones mean more shots there than most of D1. Hover or tap any zone to see who has the edge.</div></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Shot map: where the points come from</div><div class="ov-sub" id="sm-sub">Where one team's offense takes its shots, next to where the other team's defense lets opponents shoot. Darker zones mean more shots there than most of D1. Hover or tap any zone to see who has the edge and by how much.</div></div>
       <button class="mu-swap" type="button" id="sm-flip" style="margin:0">⇄ Flip to the other offense</button>
     </div>
     <div class="sm-courts" style="position:relative"><div class="sm-tip" id="sm-tip" role="tooltip"></div>
@@ -754,12 +760,14 @@
       ['fg3_pct', 'opp_fg3_pct', 'Three-point shooting', '3P%', 'opp. 3P% allowed']];
     const side = (off, def) => `<div class="clash"><h4>When ${esc(off.team)} has the ball</h4>` + F.map(([o, d, what, ol, dl]) => {
       const po = off[o + '_p'] ?? 50, pd = def[d + '_p'] ?? 50, gap = po - pd;
-      const e = gap >= 15 ? [off === A ? 'a' : 'b', `Edge: ${off.team}`] : gap <= -15 ? [def === A ? 'a' : 'b', `Edge: ${def.team}`] : ['even', 'Even'];
+      const t = Math.abs(gap) < 7 ? 0 : Math.abs(gap) < 15 ? 1 : Math.abs(gap) < 30 ? 2 : 3, w = gap > 0 ? off : def;
+      const e = t === 0 ? ['even t0', 'Even'] : [(w === A ? 'a' : 'b') + ' t' + t, `${['', 'Slight edge', 'Edge', 'Clear edge'][t]}: ${w.team}`];
       return `<div class="clash-row"><span class="what">${what}</span><span class="edge ${e[0]}">${esc(e[1])}</span>
         <span class="det num">${esc(off.team)} ${ol} ${off[o].toFixed(1)}% (${ord(po)}) vs. ${esc(def.team)} ${dl} ${def[d].toFixed(1)}% (${ord(pd)})</span></div>`;
     }).join('') + '</div>';
     const poss = `<div class="clash"><h4>Possession battle</h4><div class="clash-row"><span class="what">Extra chances per 100 possessions</span>
-      <span class="edge ${Math.abs(A.extra100 - B.extra100) < 2 ? 'even' : A.extra100 > B.extra100 ? 'a' : 'b'}">${Math.abs(A.extra100 - B.extra100) < 2 ? 'Even' : 'Edge: ' + esc(A.extra100 > B.extra100 ? A.team : B.team)}</span>
+      ${(() => { const g = Math.abs(A.extra100 - B.extra100), t = g < 1.5 ? 0 : g < 4 ? 1 : g < 8 ? 2 : 3, w = A.extra100 > B.extra100 ? A : B;
+        return `<span class="edge ${t === 0 ? 'even' : (w === A ? 'a' : 'b')} t${t}">${t === 0 ? 'Even' : ['', 'Slight edge', 'Edge', 'Clear edge'][t] + ': ' + esc(w.team)}</span>`; })()}
       <span class="det num">Created (off. rebounds + forced turnovers): ${esc(A.team)} ${A.extra100.toFixed(1)}, ${esc(B.team)} ${B.extra100.toFixed(1)}. Given up: ${esc(A.team)} ${A.given100.toFixed(1)}, ${esc(B.team)} ${B.given100.toFixed(1)}.</span></div></div>`;
     $('#mu-clash').innerHTML = side(A, B) + side(B, A) + poss;
   }
@@ -847,28 +855,31 @@
       <g pointer-events="none">${lab('above3', bx, 27)}${lab('corner3', cx / 2, H - 22, true)}${lab('corner3', W - cx / 2, H - 22, true)}${lab('long', bx - R(17.5), by - R(8))}${lab('short', bx, by - R(10.5))}${lab('rim', bx, by - 34)}</g>
     </svg>`;
   }
-  // Who has the edge in a zone. High-value zones (rim, threes): the offense gains when it shoots there a lot AND
-  // the defense allows a lot; the defense gains when it takes away a zone the offense relies on. At the rim,
-  // finishing vs. rim protection (the one stable FG% signal) decides strength-vs-strength.
+  // Who has the edge in a zone, graded instead of yes/no.
+  // score > 0 favors the offense, < 0 the defense, on roughly a -50..+50 scale:
+  //   how often this defense gives up the shot (vs. a typical D1 defense), weighted by how much the offense relies on it;
+  //   at the rim, finishing vs. rim protection (the one FG% signal that is stable this early) is added on top.
+  const TIER = (x) => { const a = Math.abs(x); return a < 5 ? 0 : a < 12 ? 1 : a < 22 ? 2 : 3; };
+  const TIER_WORD = ['Even', 'Slight edge', 'Edge', 'Clear edge'];
   function zoneEdge(z, o, d, offT, defT) {
-    const lean = o.share_off_p >= 60, allows = d.share_def_p >= 60, limits = d.share_def_p <= 40;
-    if (ZVAL[z] !== 'high') return {who: null, label: 'Lower-value shot', why: d.share_def_p >= 70 ? `${defT.team} lets opponents take these, usually by design: they are among the least efficient shots.` : 'Twos away from the rim are among the least efficient shots, so neither side gains much here.'};
-    if (z === 'rim' && lean) {
-      const gap = o.fg_off_p - d.fg_def_p, fin = `finishing ${ord(o.fg_off_p)} pct vs. rim protection ${ord(d.fg_def_p)} pct`;
-      if (limits) {   // the offense wants the rim and the defense takes it away: strength vs. strength
-        const base = `${offT.team} lives at the rim, but ${defT.team} allows fewer rim shots than most defenses (${ord(d.share_def_p)} pct).`;
-        if (gap >= 15) return {who: offT, label: `Strength vs. strength, edge ${offT.team}`, why: `${base} When ${offT.team} gets there, it should finish (${fin}).`};
-        if (gap <= -15) return {who: defT, label: `Strength vs. strength, edge ${defT.team}`, why: `${base} And it contests well at the rim too (${fin}).`};
-        return {who: null, label: 'Strength vs. strength', why: `${base} Finishing and rim protection are close (${fin}).`};
-      }
-      if (gap >= 15) return {who: offT, label: `Advantage ${offT.team}`, why: `${offT.team} finishes at the rim better than ${defT.team} protects it (${fin}).`};
-      if (gap <= -15) return {who: defT, label: `Advantage ${defT.team}`, why: `${defT.team}'s rim protection outclasses ${offT.team}'s finishing (${fin}).`};
-    }
-    if (lean && allows) return {who: offT, label: `Advantage ${offT.team}`, why: `${offT.team} gets a lot of its shots here, and ${defT.team} gives this shot up more than most defenses.`};
-    if (lean && limits) return {who: defT, label: `Advantage ${defT.team}`, why: `${offT.team} relies on this shot, but ${defT.team} is good at taking it away.`};
-    if (lean) return {who: null, label: 'Even', why: `A big part of ${offT.team}'s offense; ${defT.team} defends it about like an average team.`};
-    if (allows) return {who: null, label: 'Even', why: `${defT.team} gives these up, but ${offT.team} takes fewer of them than most teams (${ord(o.share_off_p)} pct).`};
-    return {who: null, label: 'Even', why: `${offT.team} takes fewer of these than most teams (${ord(o.share_off_p)} pct), so this zone matters less here.`};
+    const rely = 0.4 + 0.6 * (o.share_off_p / 100);
+    const give = d.share_def_p - 50;
+    const fin = z === 'rim' ? (o.fg_off_p - d.fg_def_p) / 2 : 0;
+    const score = (give + 0.6 * fin) * rely * (ZVAL[z] === 'high' ? 1 : 0.5);
+    const t = TIER(score), who = t === 0 ? null : score > 0 ? offT : defT;
+    const usesIt = o.share_off_p >= 60 ? `${offT.team} takes more of these than most teams (${ord(o.share_off_p)} pct)`
+      : o.share_off_p <= 40 ? `${offT.team} takes fewer of these than most teams (${ord(o.share_off_p)} pct)`
+      : `${offT.team} takes a typical share of these (${ord(o.share_off_p)} pct)`;
+    const allows = d.share_def_p >= 60 ? `${defT.team} gives this shot up more than most defenses (${ord(d.share_def_p)} pct)`
+      : d.share_def_p <= 40 ? `${defT.team} allows fewer of these than most defenses (${ord(d.share_def_p)} pct)`
+      : `${defT.team} allows about an average share (${ord(d.share_def_p)} pct)`;
+    let why = `${usesIt}; ${allows}.`;
+    if (z === 'rim') why += ` Finishing ${ord(o.fg_off_p)} pct vs. rim protection ${ord(d.fg_def_p)} pct.`;
+    const svs = ZVAL[z] === 'high' && o.share_off_p >= 60 && d.share_def_p <= 40;   // offense wants it, defense takes it away
+    let label = t === 0 ? 'Even' : `${TIER_WORD[t]}: ${who.team}`;
+    if (svs) label = 'Strength vs. strength' + (t === 0 ? '' : ` · ${TIER_WORD[t].toLowerCase()} ${who.team}`);
+    if (ZVAL[z] !== 'high') { label = 'Lower-value shot' + (t === 0 ? '' : ` · ${TIER_WORD[t].toLowerCase()} ${who.team}`); why += ' These are among the least efficient shots, so the stakes are smaller.'; }
+    return {who, tier: t, score, label, why};
   }
 
   function shotMap() {
@@ -885,7 +896,8 @@
     const showZone = (target, zEl) => {
       const z = zEl.dataset.zone, o = offT.zones[z], d = defT.zones[z]; if (!o || !d) return;
       const e = zoneEdge(z, o, d, offT, defT), color = e.who ? (e.who === A ? '#F47B20' : '#2F8FE0') : '#94a3b8';
-      tipEl.innerHTML = `<div class="sm-tip-z">${ZN[z]}</div><div class="sm-tip-v" style="border-color:${color}"><b style="color:${color === '#94a3b8' ? '#e2e8f0' : color}">${esc(e.label)}</b><br>${esc(e.why)}</div>
+      const meter = `<div class="sm-meter" aria-hidden="true"><i style="left:${50 - Math.max(-48, Math.min(48, (offT === A ? e.score : -e.score)))}%"></i><span>${esc(A.team)}</span><span>Even</span><span>${esc(B.team)}</span></div>`;
+      tipEl.innerHTML = `<div class="sm-tip-z">${ZN[z]}</div><div class="sm-tip-v" style="border-color:${color}"><b style="color:${color === '#94a3b8' ? '#e2e8f0' : color}">${esc(e.label)}</b><br>${esc(e.why)}</div>${meter}
         <div class="sm-tip-n"><span>${esc(offT.team)} shoots ${o.share_off.toFixed(0)}% of shots here <em>(${ord(o.share_off_p)} pct)</em></span>
         <span>${esc(defT.team)} allows ${d.share_def.toFixed(0)}% here <em>(${ord(d.share_def_p)} pct)</em></span>
         ${z === 'rim' ? `<span>FG% ${o.fg_off.toFixed(1)} vs. ${d.fg_def.toFixed(1)} allowed</span>` : ''}</div>`;
@@ -910,7 +922,7 @@
     $('#sm-thead').innerHTML = `<tr><th>Zone</th><th>${esc(offT.team)} shot share</th><th>${esc(offT.team)} FG%</th><th>${esc(defT.team)} share allowed</th><th>${esc(defT.team)} FG% allowed</th><th>Who has the edge</th></tr>`;
     $('#sm-body').innerHTML = meta.zones.map((z) => {
       const o = offT.zones[z], d = defT.zones[z]; if (!o || !d) return '';
-      const ed = zoneEdge(z, o, d, offT, defT), edc = ed.who ? (ed.who === A ? 'a' : 'b') : 'even';
+      const ed = zoneEdge(z, o, d, offT, defT), edc = (ed.who ? (ed.who === A ? 'a' : 'b') : 'even') + ' t' + ed.tier;
       const lean = o.share_off_p >= 70, avoid = o.share_off_p <= 30, allows = d.share_def_p >= 70, limits = d.share_def_p <= 30;
       let read;
       if (ZVAL[z] === 'high') {
