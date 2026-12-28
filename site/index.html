@@ -89,6 +89,10 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.6"/><circle cx="12" cy="10" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="16" cy="14" r="1.6"/></svg>
       Team scatterplots
     </button>
+    <button class="tab-btn" type="button" data-tab="matchups">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg>
+      Matchups
+    </button>
   </nav>
   <div class="filter-bar" id="filter-bar">
     <div class="filter-group" role="group" aria-label="Which teams to show">
@@ -361,8 +365,7 @@
         <option value="adj_sos">Strength of schedule</option>
         <option value="last10_form">Last-10-game form</option>
         <option value="adj_efg">Adjusted eFG% (shot quality)</option>
-        <option value="extra100">Extra chances created (OREB + forced TO)</option>
-        <option value="shots100">Net shot volume (shots per 100 possessions)</option>
+        <option value="shots100">Shots per 100 possessions (shot volume)</option>
       </select>
       <div class="sc-key"><span><i style="background:#2F8FE0"></i>Tournament team</span><span><i style="background:#F47B20"></i>Champion</span></div>
     </div>
@@ -373,17 +376,14 @@
   <section class="card" id="sc-shots-card">
     <div class="ov-header">
       <div class="ov-icon" style="background:#e8f2fc;color:var(--mm-blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div>
-      <div style="flex:1 1 320px"><div class="ov-title">Shot quality vs. extra chances</div><div class="ov-sub">Up is how well a team converts its shots (eFG%, adjusted for the defenses it faced). Right is how many extra chances it gets. Top-right teams make the most of their opportunities and get the most of them. Switch the right axis between extra chances created (offensive rebounds plus turnovers forced) and net shot volume (offensive rebounds minus its own turnovers).</div></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Shot quality vs. shot volume</div><div class="ov-sub">Up is how well a team converts its shots (eFG%, adjusted for the defenses it faced). Right is how many shots it gets per 100 possessions: offensive rebounds add chances and turnovers throw them away. The top-right teams make the most of their chances and get the most of them.</div></div>
     </div>
     <div class="sc-tools">
       <div class="seg2" role="group" aria-label="Which teams to plot">
         <button type="button" class="active" data-view="cur" aria-pressed="true">This season</button>
         <button type="button" data-view="hist" aria-pressed="false">2022–26 tournament teams</button>
       </div>
-      <div class="seg2" role="group" aria-label="Right axis">
-        <button type="button" class="active" data-x="extra100" aria-pressed="true">Extra chances created</button>
-        <button type="button" data-x="shots100" aria-pressed="false">Net shot volume</button>
-      </div>
+
       <div class="sc-key" id="sc-shots-key"></div>
     </div>
     <div class="sc-wrap" id="sc-shots"></div>
@@ -410,11 +410,10 @@
   const ord = (n) => { const v = Math.round(n), t = ['th','st','nd','rd'], m = v % 100; return v + (t[(m - 20) % 10] || t[m] || t[0]); };
   const yy = (y) => "'" + String(y).slice(2);
   const sgn = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
-  let S = null, view = 'cur', xk = 'extra100';
+  let S = null, view = 'cur', xk = 'shots100';
   const ROUND = ['Out in first game', 'Round of 32', 'Sweet 16', 'Elite 8', 'Final Four', 'Title game', 'Champion'];
   const METRIC = {adj_net: ['Adjusted net efficiency', sgn], adj_off: ['Adjusted offense', (v) => v.toFixed(1)], adj_def: ['Adjusted defense', (v) => v.toFixed(1)],
-    adj_sos: ['Strength of schedule', sgn], last10_form: ['Last-10-game form', sgn], adj_efg: ['Adjusted eFG%', (v) => v.toFixed(1) + '%'], shots100: ['Net shot volume (shots per 100 poss.)', (v) => v.toFixed(1)],
-    extra100: ['Extra chances created per 100 poss.', (v) => v.toFixed(1)]};
+    adj_sos: ['Strength of schedule', sgn], last10_form: ['Last-10-game form', sgn], adj_efg: ['Adjusted eFG%', (v) => v.toFixed(1) + '%'], shots100: ['Shots per 100 possessions', (v) => v.toFixed(1)]};
 
   // Generic scatter: pts [{x, y, color, tri, r, label, tip, id}], with optional zone polygon, reference lines and quadrant text.
   function plot(el, o) {
@@ -489,12 +488,12 @@
     const key = $('#sc-shots-key');
     key.innerHTML = cur ? '<span><i style="background:#2F8FE0"></i>Top 25 in adjusted net</span><span><i style="background:#cbd5e1"></i>Rest of D1</span>'
       : '<span><i style="background:#F47B20"></i>Reached the Elite 8</span><span><i style="background:#94a3b8"></i>Out earlier</span>';
-    const XL = xk === 'extra100' ? ['Extra chances created', 'OREB + forced TO per 100 poss.'] : ['Net shot volume', 'shots per 100 poss. (OREB minus own TO)'];
+    const XL = ['Shot volume', 'shots per 100 possessions'];
     const pts = rows.filter((r) => r.adj_efg_p != null && r[xk + '_p'] != null).map((r) => {
       const hi = cur ? r.rank <= 25 : r.wins >= 3;
       return {x: r[xk + '_p'], y: r.adj_efg_p, color: hi ? (cur ? '#2F8FE0' : '#F47B20') : (cur ? '#cbd5e1' : '#94a3b8'), front: hi, op: hi ? .95 : .6, r: hi ? 5 : 3.6,
         id: cur ? r.id : null, label: (cur ? r.rank <= 12 : r.wins >= 5) ? (cur ? r.team : `${r.team} ${yy(r.season)}`) : null, lp: cur ? 30 - r.rank : r.wins,
-        tip: `<b>${esc(r.team)}${cur ? '' : ' (' + r.season + ')'}</b><br>${cur ? '#' + r.rank + ' · ' + r.w + '-' + r.l : (r.seed ? r.seed + ' seed · ' : '') + esc(r.finish)}<br>Adj. eFG% ${r.adj_efg.toFixed(1)}% · ${ord(r.adj_efg_p)} pct<br>${XL[0]}: ${r[xk].toFixed(1)} ${XL[1].split(' (')[0]} · ${ord(r[xk + '_p'])} pct${cur ? '<br>Click for the team profile' : ''}`};
+        tip: `<b>${esc(r.team)}${cur ? '' : ' (' + r.season + ')'}</b><br>${cur ? '#' + r.rank + ' · ' + r.w + '-' + r.l : (r.seed ? r.seed + ' seed · ' : '') + esc(r.finish)}<br>Adj. eFG% ${r.adj_efg.toFixed(1)}% · ${ord(r.adj_efg_p)} pct<br>Shots per 100 poss. ${r[xk].toFixed(1)} · ${ord(r[xk + '_p'])} pct${cur ? '<br>Click for the team profile' : ''}`};
     });
     const sp = S.quad_split, qx = cur ? 50 : sp[xk + '_p'], qy = cur ? 50 : sp.quality_p;
     plot($('#sc-shots'), {pts, xd: [0, 100], yd: [0, 100], xlab: `${XL[0]}: ${XL[1]}, percentile among D1`, xlabShort: `${XL[0]} (percentile)`, ylab: 'Shot quality: adjusted eFG% percentile', ylabShort: 'Shot quality (percentile)',
@@ -507,9 +506,7 @@
     $('#sc-shots-note').textContent = cur
       ? 'Lines mark the D1 average on each axis. The boxes above show how 2022–2026 tournament teams in each corner fared, splitting the tournament field at its own middle; switch to the tournament view to see them.'
       : 'Lines split the 340 tournament teams at their own middle on each axis, so each corner holds a similar number of teams.';
-    $('#sc-shots-note').textContent += xk === 'extra100'
-      ? ' In 2022–2026, offensive rebounding helped tournament teams, but forcing lots of turnovers did not: compare with Net shot volume, which separates teams more sharply.'
-      : ' Net shot volume rises with offensive rebounds and falls with a team\'s own turnovers; in 2022–2026 it separated tournament teams more sharply than extra chances created.';
+    $('#sc-shots-note').textContent += ' Shot volume rises with offensive rebounds and falls with a team\'s own turnovers.';
   }
 
   function drawTrap() {
@@ -543,7 +540,8 @@
     document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; p.classList.toggle('active', p.dataset.panel === tab); });
     document.querySelectorAll('.tab-btn').forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
     $('#filter-bar').hidden = tab !== 'contenders';
-    if (push) history.replaceState(null, '', tab === 'scatterplots' ? '#scatterplots' : location.pathname + location.search);
+    if (push) history.replaceState(null, '', tab === 'scatterplots' ? '#scatterplots' : tab === 'matchups' ? '#matchups' : location.pathname + location.search);
+    if (tab === 'matchups' && window.loadMatchups) window.loadMatchups(location.hash);
     if (tab === 'scatterplots') {
       if (S) requestAnimationFrame(drawAll);
       else fetch('data/scatter.json').then((r) => r.json()).then((d) => { S = d; requestAnimationFrame(drawAll); })
@@ -556,10 +554,241 @@
     const t = document.querySelector(a.getAttribute('href'));
     if (t && t.closest('[data-panel="contenders"]') && $('#contender-watch').hidden) show('contenders', false);
   });
-  if (location.hash === '#scatterplots') show('scatterplots', false);
-  window.addEventListener('hashchange', () => { if (location.hash === '#scatterplots') show('scatterplots', false); });
+  const route = () => { const h = location.hash;
+    if (h === '#scatterplots') show('scatterplots', false);
+    else if (h === '#matchups' || h.startsWith('#matchup-')) show('matchups', false); };
+  // wait until the whole page (every tab's markup and script) has been read
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', route); else route();
+  window.addEventListener('hashchange', route);
 }
 </script>
+
+<style>
+  .mu-pick { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px 16px; align-items: end; }
+  .mu-field label { display: block; font-size: .74rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 5px; }
+  .mu-field input { font: inherit; font-size: 16px; width: 100%; padding: 9px 12px; border-radius: 9px; border: 1.5px solid var(--ice-line); background: #fff; color: #0f172a; }
+  .mu-field.a input { border-color: #F47B20; } .mu-field.b input { border-color: #2F8FE0; }
+  .mu-field input:focus-visible { outline: 2px solid #0f172a; outline-offset: 1px; }
+  .mu-err { font-size: .78rem; color: #b91c1c; min-height: 1.1em; margin-top: 4px; }
+  .mu-swap { font: inherit; height: 42px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--ice-line); background: #fff; color: #0f172a; cursor: pointer; margin-bottom: 22px; }
+  .mu-swap:hover { border-color: var(--mm-blue); }
+  .mu-site { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .mu-site span { font-size: .74rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .4px; }
+  .mu-score { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; text-align: center; }
+  .mu-team { min-width: 0; }
+  .mu-team .nm { font-family: var(--mm-font-serif); font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 700; color: #0f172a; line-height: 1.15; }
+  .mu-team .sub { font-size: .8rem; color: #64748b; margin-top: 3px; }
+  .mu-team .pts { font-size: clamp(2.6rem, 7vw, 3.8rem); font-weight: 800; line-height: 1; margin-top: 8px; }
+  .mu-team.a .pts { color: #d0610f; } .mu-team.b .pts { color: #1f6fbf; }
+  .mu-vs { font-size: .8rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+  .mu-prob { margin-top: 18px; }
+  .mu-prob-bar { display: flex; height: 30px; border-radius: 99px; overflow: hidden; font-size: .82rem; font-weight: 700; color: #fff; }
+  .mu-prob-bar div { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; }
+  .mu-prob-bar .a { background: #F47B20; } .mu-prob-bar .b { background: #2F8FE0; justify-content: flex-end; }
+  .mu-line { text-align: center; font-size: .92rem; color: #334155; margin-top: 10px; }
+  .mu-line b { color: #0f172a; }
+  .mu-section { font-size: .78rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 10px; }
+  .bfly { display: grid; gap: 6px; }
+  .bfly-row { display: grid; grid-template-columns: 56px minmax(0,1fr) minmax(110px, 170px) minmax(0,1fr) 56px; align-items: center; gap: 8px; font-size: .84rem; }
+  .bfly-row .lab { text-align: center; color: #334155; font-weight: 600; font-size: .8rem; line-height: 1.2; }
+  .bfly-row .v { font-weight: 700; color: #0f172a; font-size: .82rem; }
+  .bfly-row .v.l { text-align: right; } .bfly-row .v.r { text-align: left; }
+  .bfly-track { height: 12px; background: #D3DFEE; border-radius: 99px; position: relative; overflow: hidden; }
+  .bfly-track i { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+  .bfly-track.l i { right: 0; } .bfly-track.r i { left: 0; }
+  .bfly-row.win-a .v.l, .bfly-row.win-b .v.r { color: #15803d; }
+  .bfly-head { display: grid; grid-template-columns: 56px minmax(0,1fr) minmax(110px, 170px) minmax(0,1fr) 56px; gap: 8px; font-size: .74rem; font-weight: 700; color: #64748b; margin-bottom: 2px; }
+  .bfly-head .ha { text-align: right; grid-column: 1 / span 2; color: #d0610f; } .bfly-head .hb { grid-column: 4 / span 2; color: #1f6fbf; }
+  .clash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px 24px; }
+  .clash h4 { font-size: .9rem; margin: 0 0 8px; color: #0f172a; }
+  .clash-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--ice-line); background: var(--ice-2); border-radius: 10px; margin-bottom: 6px; }
+  .clash-row .what { font-size: .84rem; font-weight: 600; color: #0f172a; }
+  .clash-row .det { grid-column: 1 / -1; font-size: .78rem; color: #475569; }
+  .edge { font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .edge.a { background: #fdeedd; color: #9a4509; } .edge.b { background: #e8f2fc; color: #155a9c; } .edge.even { background: #e2e8f0; color: #475569; }
+  .mu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .mu-card { border: 1px solid var(--ice-line); border-top: 4px solid; border-radius: 0 0 12px 12px; padding: 12px 14px; background: var(--ice-2); }
+  .mu-card.a { border-top-color: #F47B20; } .mu-card.b { border-top-color: #2F8FE0; }
+  .mu-card .nm { font-weight: 700; color: #0f172a; }
+  .mu-card .ln { font-size: .82rem; color: #475569; margin-top: 4px; }
+  .mu-card .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .mu-card .bd { font-size: .72rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #e2e8f0; color: #64748b; }
+  .mu-card .bd.on { background: #fdeedd; color: #9a4509; }
+  .mu-card button { font: inherit; font-size: .8rem; margin-top: 10px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--ice-line); background: #fff; cursor: pointer; color: #155a9c; font-weight: 600; }
+  @media (max-width: 640px) {
+    .mu-pick { grid-template-columns: 1fr; } .mu-swap { margin: 0; justify-self: start; }
+    .bfly-row, .bfly-head { grid-template-columns: 44px minmax(0,1fr) 92px minmax(0,1fr) 44px; gap: 5px; }
+    .bfly-row .lab { font-size: .72rem; }
+  }
+</style>
+<section class="tab-panel" id="matchups" data-panel="matchups" hidden>
+  <section class="card" id="mu-pick-card">
+    <div class="ov-header">
+      <div class="ov-icon" style="background:#fdeedd;color:var(--mm-orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Build a matchup</div><div class="ov-sub">Pick any two D1 teams to see a projected score, each team's chance to win, and where the game could be decided. Rough draft: projections use this season's ratings only.</div></div>
+    </div>
+    <form class="mu-pick" id="mu-form" novalidate>
+      <div class="mu-field a"><label for="mu-a">Team A</label><input id="mu-a" list="mu-list" autocomplete="off" placeholder="Type a team" aria-describedby="mu-a-err"><div class="mu-err" id="mu-a-err" aria-live="polite"></div></div>
+      <button class="mu-swap" type="button" id="mu-swap" aria-label="Swap teams">⇄ Swap</button>
+      <div class="mu-field b"><label for="mu-b">Team B</label><input id="mu-b" list="mu-list" autocomplete="off" placeholder="Type a team" aria-describedby="mu-b-err"><div class="mu-err" id="mu-b-err" aria-live="polite"></div></div>
+      <datalist id="mu-list"></datalist>
+    </form>
+    <div class="mu-site"><span>Site</span><div class="seg2" role="group" aria-label="Where the game is played" id="mu-site">
+      <button type="button" class="active" data-site="0" aria-pressed="true">Neutral</button>
+      <button type="button" data-site="1" aria-pressed="false" id="mu-site-a">Team A home</button>
+      <button type="button" data-site="-1" aria-pressed="false" id="mu-site-b">Team B home</button>
+    </div></div>
+  </section>
+
+  <section class="card" id="mu-result-card">
+    <div class="mu-score">
+      <div class="mu-team a"><div class="nm" id="mu-na">–</div><div class="sub num" id="mu-sa"></div><div class="pts num" id="mu-pa">–</div></div>
+      <div class="mu-vs">projected</div>
+      <div class="mu-team b"><div class="nm" id="mu-nb">–</div><div class="sub num" id="mu-sb"></div><div class="pts num" id="mu-pb">–</div></div>
+    </div>
+    <div class="mu-prob">
+      <div class="mu-prob-bar" id="mu-bar" role="img" aria-label=""><div class="a" id="mu-bar-a"></div><div class="b" id="mu-bar-b"></div></div>
+      <p class="mu-line" id="mu-line" aria-live="polite"></p>
+    </div>
+    <p class="card-note">How it's projected: each team's adjusted offense is matched against the other's adjusted defense at the pace both teams play, with home court worth about 1.4% per possession. Tested on 9,813 February and March games from 2022–2026 predicted from earlier ratings, it picked the winner 70% of the time, and its win chances matched real results: teams given about 70% won about 70% of the time. Single games are noisy; the final margin typically lands within about 11 points of the projection.</p>
+  </section>
+
+  <section class="card" id="mu-compare-card">
+    <div class="mu-section">Side by side</div>
+    <div class="bfly-head"><span class="ha" id="mu-ha"></span><span></span><span class="hb" id="mu-hb"></span></div>
+    <div class="bfly" id="mu-bfly"></div>
+    <p class="card-note">Bars show each team's percentile among D1 this season (longer is better; defense and turnover rate are flipped so longer is always good). The better value in each row is green.</p>
+  </section>
+
+  <section class="card" id="mu-clash-card">
+    <div class="mu-section">Where the game could be decided</div>
+    <div class="clash-grid" id="mu-clash"></div>
+    <p class="card-note">Each row pits one team's offense against the other's defense in the same area, using D1 percentiles. An edge needs a gap of at least 15 percentile points; smaller gaps are marked even. Offensive rebounding and forced turnovers together decide the possession battle: in the 2022–2026 test, each extra chance per 100 possessions was worth about 0.08 points, a small nudge already included in the projection.</p>
+  </section>
+
+  <section class="card" id="mu-teams-card">
+    <div class="mu-section">Contender profile</div>
+    <div class="mu-cards" id="mu-cards"></div>
+  </section>
+</section>
+
+<script>
+{
+  const $ = (q) => document.querySelector(q);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ord = (n) => { const v = Math.round(n), t = ['th','st','nd','rd'], m = v % 100; return v + (t[(m - 20) % 10] || t[m] || t[0]); };
+  const sgn = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
+  const Phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+    const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const CHK = {elite: 'Elite overall', balanced: 'Balanced', tested: 'Battle-tested', form: 'In form', trapezoid: 'In the trapezoid'};
+  let M = null, A = null, B = null, site = 0;
+
+  function project(a, b, loc) {
+    const m = M.model, h = 1 + m.home_edge * loc;
+    const tempo = a.tempo * b.tempo / M.avg_tempo;
+    const pa = a.adj_off * b.adj_def / M.avg_eff * h * tempo / 100, pb = b.adj_off * a.adj_def / M.avg_eff / h * tempo / 100;
+    const margin = m.margin_shrink * (pa - pb) + m.extra_coef * ((a.extra100 ?? 0) - (b.extra100 ?? 0));
+    const total = pa + pb;
+    return {tempo, margin, sa: total / 2 + margin / 2, sb: total / 2 - margin / 2, pwin: Phi(margin / m.sigma)};
+  }
+
+  const ROWS = [
+    ['Overall', [['adj_net', 'Adj. net', sgn], ['adj_off', 'Offense', (v) => v.toFixed(1)], ['adj_def', 'Defense', (v) => v.toFixed(1)], ['adj_sos', 'Schedule', sgn], ['last10_form', 'Last 10', sgn]]],
+    ['Shooting', [['efg_pct', 'eFG%', (v) => v.toFixed(1) + '%'], ['fg3_pct', '3P%', (v) => v.toFixed(1) + '%'], ['ft_pct', 'FT%', (v) => v.toFixed(1) + '%']]],
+    ['Possessions', [['tov_pct', 'Turnover rate', (v) => v.toFixed(1) + '%'], ['opp_tov_pct', 'Forced TO rate', (v) => v.toFixed(1) + '%'], ['oreb_pct', 'Off. rebound %', (v) => v.toFixed(1) + '%'], ['dreb_pct', 'Def. rebound %', (v) => v.toFixed(1) + '%']]],
+    ['Defense', [['opp_efg_pct', 'Opp. eFG%', (v) => v.toFixed(1) + '%'], ['opp_fg3_pct', 'Opp. 3P%', (v) => v.toFixed(1) + '%']]],
+  ];
+  function butterfly() {
+    $('#mu-ha').textContent = A.team; $('#mu-hb').textContent = B.team;
+    $('#mu-bfly').innerHTML = ROWS.map(([g, rows]) => `<div class="mu-section" style="margin:10px 0 2px;text-transform:none;letter-spacing:0;color:#0f172a">${g}</div>` + rows.map(([k, lab, f]) => {
+      const pa = A[k + '_p'] ?? 0, pb = B[k + '_p'] ?? 0, cls = pa > pb + 0.5 ? 'win-a' : pb > pa + 0.5 ? 'win-b' : '';
+      return `<div class="bfly-row ${cls}"><span class="v l num" title="${ord(pa)} percentile">${A[k] == null ? '–' : f(A[k])}</span>
+        <span class="bfly-track l"><i style="width:${pa}%;background:#F47B20"></i></span><span class="lab">${lab}</span>
+        <span class="bfly-track r"><i style="width:${pb}%;background:#2F8FE0"></i></span><span class="v r num" title="${ord(pb)} percentile">${B[k] == null ? '–' : f(B[k])}</span></div>`;
+    }).join('')).join('');
+  }
+
+  function clashes() {
+    const F = [['efg_pct', 'opp_efg_pct', 'Shooting', 'eFG%', 'opp. eFG% allowed'], ['tov_pct', 'opp_tov_pct', 'Ball security', 'turnover rate', 'forced TO rate'],
+      ['oreb_pct', 'dreb_pct', 'Offensive glass', 'off. rebound %', 'def. rebound %'], ['ft_rate', 'opp_ft_rate', 'Getting to the line', 'FT rate', 'opp. FT rate'],
+      ['fg3_pct', 'opp_fg3_pct', 'Three-point shooting', '3P%', 'opp. 3P% allowed']];
+    const side = (off, def) => `<div class="clash"><h4>When ${esc(off.team)} has the ball</h4>` + F.map(([o, d, what, ol, dl]) => {
+      const po = off[o + '_p'] ?? 50, pd = def[d + '_p'] ?? 50, gap = po - pd;
+      const e = gap >= 15 ? [off === A ? 'a' : 'b', `Edge: ${off.team}`] : gap <= -15 ? [def === A ? 'a' : 'b', `Edge: ${def.team}`] : ['even', 'Even'];
+      return `<div class="clash-row"><span class="what">${what}</span><span class="edge ${e[0]}">${esc(e[1])}</span>
+        <span class="det num">${esc(off.team)} ${ol} ${off[o].toFixed(1)}% (${ord(po)}) vs. ${esc(def.team)} ${dl} ${def[d].toFixed(1)}% (${ord(pd)})</span></div>`;
+    }).join('') + '</div>';
+    const poss = `<div class="clash"><h4>Possession battle</h4><div class="clash-row"><span class="what">Extra chances per 100 possessions</span>
+      <span class="edge ${Math.abs(A.extra100 - B.extra100) < 2 ? 'even' : A.extra100 > B.extra100 ? 'a' : 'b'}">${Math.abs(A.extra100 - B.extra100) < 2 ? 'Even' : 'Edge: ' + esc(A.extra100 > B.extra100 ? A.team : B.team)}</span>
+      <span class="det num">Created (off. rebounds + forced turnovers): ${esc(A.team)} ${A.extra100.toFixed(1)}, ${esc(B.team)} ${B.extra100.toFixed(1)}. Given up: ${esc(A.team)} ${A.given100.toFixed(1)}, ${esc(B.team)} ${B.given100.toFixed(1)}.</span></div></div>`;
+    $('#mu-clash').innerHTML = side(A, B) + side(B, A) + poss;
+  }
+
+  function cards() {
+    const yy = (y) => "'" + String(y).slice(2);
+    $('#mu-cards').innerHTML = [[A, 'a'], [B, 'b']].map(([t, c]) => `<div class="mu-card ${c}"><div class="nm">${esc(t.team)}</div>
+      <div class="ln num">#${t.rank} · ${t.w}-${t.l}${t.conf ? ' · ' + esc(t.conf) : ''} · passes ${t.checks.length} of 5 checks</div>
+      <div class="badges">${Object.entries(CHK).map(([k, l]) => `<span class="bd ${t.checks.includes(k) ? 'on' : ''}">${t.checks.includes(k) ? '✓ ' : ''}${l}</span>`).join('')}</div>
+      <div class="ln">Looks most like <b>${esc(t.like.team)} ${yy(t.like.season)}</b>: ${t.like.seed ? t.like.seed + ' seed, ' : ''}${esc(t.like.finish).toLowerCase()}</div>
+      <button type="button" data-open="${t.id}">Open full profile</button></div>`).join('');
+  }
+
+  function render(push) {
+    if (!M || !A || !B) return;
+    $('#mu-site-a').textContent = `${A.team} home`; $('#mu-site-b').textContent = `${B.team} home`;
+    const p = project(A, B, site);
+    $('#mu-na').textContent = A.team; $('#mu-nb').textContent = B.team;
+    $('#mu-sa').textContent = `#${A.rank} · ${A.w}-${A.l}`; $('#mu-sb').textContent = `#${B.rank} · ${B.w}-${B.l}`;
+    $('#mu-pa').textContent = Math.round(p.sa); $('#mu-pb').textContent = Math.round(p.sb);
+    const pa = Math.round(p.pwin * 100), pb = 100 - pa;
+    $('#mu-bar-a').style.width = Math.max(pa, 8) + '%'; $('#mu-bar-b').style.width = Math.max(pb, 8) + '%';
+    $('#mu-bar-a').textContent = pa + '%'; $('#mu-bar-b').textContent = pb + '%';
+    $('#mu-bar').setAttribute('aria-label', `${A.team} ${pa}% to win, ${B.team} ${pb}%`);
+    const fav = p.margin >= 0 ? A : B, where = site === 0 ? 'on a neutral floor' : site === 1 ? `at ${A.team}` : `at ${B.team}`;
+    $('#mu-line').innerHTML = Math.abs(p.margin) < 0.5 ? `A true toss-up ${esc(where)}, at about ${Math.round(p.tempo)} possessions.`
+      : `<b>${esc(fav.team)}</b> by about <b>${Math.abs(p.margin).toFixed(1)}</b> ${esc(where)}, at about ${Math.round(p.tempo)} possessions.`;
+    butterfly(); clashes(); cards();
+    if (push) history.replaceState(null, '', `#matchup-${A.id}-${B.id}-${site === 0 ? 'n' : site === 1 ? 'a' : 'b'}`);
+  }
+
+  const find = (v) => { const q = v.trim().toLowerCase(); return M.teams.find((t) => t.team.toLowerCase() === q) || null; };
+  function pick(which) {
+    const inp = $(which === 'a' ? '#mu-a' : '#mu-b'), err = $(which === 'a' ? '#mu-a-err' : '#mu-b-err'), t = find(inp.value);
+    if (!inp.value.trim()) { err.textContent = 'Enter a team.'; return; }
+    if (!t) { err.textContent = 'Pick a team from the list.'; return; }
+    const other = which === 'a' ? B : A;
+    if (other && other.id === t.id) { err.textContent = 'Pick two different teams.'; return; }
+    err.textContent = ''; if (which === 'a') A = t; else B = t; render(true);
+  }
+  ['a', 'b'].forEach((w) => {
+    const inp = $(w === 'a' ? '#mu-a' : '#mu-b');
+    inp.addEventListener('change', () => pick(w));
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pick(w); } });
+    inp.addEventListener('input', () => { $(w === 'a' ? '#mu-a-err' : '#mu-b-err').textContent = ''; if (find(inp.value)) pick(w); });
+  });
+  $('#mu-form').addEventListener('submit', (e) => e.preventDefault());
+  $('#mu-swap').addEventListener('click', () => { [A, B] = [B, A]; site = -site; $('#mu-a').value = A.team; $('#mu-b').value = B.team; setSite(); render(true); });
+  function setSite() { document.querySelectorAll('#mu-site button').forEach((b) => { const on = +b.dataset.site === site; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }); }
+  document.querySelectorAll('#mu-site button').forEach((b) => b.addEventListener('click', () => { site = +b.dataset.site; setSite(); render(true); }));
+  $('#mu-cards').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b && window.openTeam) window.openTeam(+b.dataset.open); });
+
+  window.loadMatchups = (hash) => {
+    const go = () => {
+      const m = (hash || '').match(/^#matchup-(\d+)-(\d+)(?:-([nab]))?$/);
+      const byId = (id) => M.teams.find((t) => t.id === id);
+      if (m && byId(+m[1]) && byId(+m[2]) && +m[1] !== +m[2]) { A = byId(+m[1]); B = byId(+m[2]); site = m[3] === 'a' ? 1 : m[3] === 'b' ? -1 : 0; }
+      if (!A || !B) { A = M.teams[0]; B = M.teams[1]; }
+      $('#mu-a').value = A.team; $('#mu-b').value = B.team; setSite(); render(false);
+    };
+    if (M) return go();
+    fetch('data/matchup.json').then((r) => r.json()).then((d) => {
+      M = d; $('#mu-list').innerHTML = [...d.teams].sort((a, b) => a.team.localeCompare(b.team)).map((t) => `<option value="${esc(t.team)}"></option>`).join('');
+      go();
+    }).catch(() => { $('#mu-line').textContent = 'The matchup data could not be loaded.'; });
+  };
+}
+</script>
+
 
 <style>
   .about { max-width: 1400px; margin: 0 auto; padding: 8px 32px 48px; }

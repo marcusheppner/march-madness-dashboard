@@ -296,3 +296,35 @@ trap_hist = {"champions": int(champs.trapezoid.sum()), "final_four": int(f4.trap
      "zone": zone, "quadrants": quad, "quad_split": quad_split,
      "trap_hist": trap_hist}, separators=(",", ":")))
 print("scatter.json:", len(hist_rows), "tournament teams,", len(cur_rows), "current teams | quadrants", quad, "| trapezoid", trap_hist)
+
+
+# ---------- matchups tab: site/data/matchup.json ----------
+# Projection calibrated on 9,813 Feb-March games (2022-2026) predicted from ratings built before Feb 1:
+# win probabilities matched actual results within a few points in every 10% band.
+MATCHUP_MODEL = {"margin_shrink": 0.83, "extra_coef": 0.083, "sigma": 11.3, "home_edge": 0.014}
+season = stamp["current_season"]
+reg_now = d1_regular_games(tg_all[tg_all.season == season], cur[["season", "team_id"]])
+avg_eff = float(reg_now.pts.sum() / reg_now.poss.sum() * 100)
+avg_tempo = float(((reg_now.poss + reg_now.opp_poss) / 2).mean())
+gv = reg_now.groupby("team_id")[["opp_oreb", "tov", "poss", "opp_poss"]].sum()
+given100 = 100 * (gv.opp_oreb + gv.tov) / ((gv.poss + gv.opp_poss) / 2)
+MSTATS = ["adj_net", "adj_off", "adj_def", "adj_sos", "last10_form", "tempo", "efg_pct", "fg3_pct", "fg3_rate", "tov_pct",
+          "oreb_pct", "dreb_pct", "opp_efg_pct", "opp_tov_pct", "opp_fg3_pct", "ft_pct", "ft_rate", "opp_ft_rate"]
+PCT_STATS = {"efg_pct", "fg3_pct", "fg3_rate", "tov_pct", "oreb_pct", "dreb_pct", "opp_efg_pct", "opp_tov_pct", "opp_fg3_pct", "ft_pct", "ft_rate", "opp_ft_rate"}
+sq_now = c2.set_index("team_id")
+mrows = []
+for _, r in cur.iterrows():
+    tid = int(r.team_id)
+    row = {"id": tid, "team": r["name"], "conf": None if pd.isna(r.get("conf")) else r.conf, "rank": int(r["rank"]),
+           "w": int(r.wins), "l": int(r.losses), "checks": [c["id"] for c in CHECKS if r["chk_" + c["id"]]],
+           "like": cur_matches[tid][0],
+           "extra100": f1(sq_now.extra100.get(tid)), "extra100_p": f1(sq_now.extra100_p.get(tid)), "given100": f1(given100.get(tid))}
+    for k in MSTATS:
+        v = r.get(k)
+        row[k] = None if pd.isna(v) else round(float(v) * (100 if k in PCT_STATS else 1), 1)
+        row[k + "_p"] = f1(r.get(k + "_pctl"))
+    mrows.append(row)
+(SITE / "data" / "matchup.json").write_text(json.dumps(
+    {"updated": stamp["latest_game_date"], "season": season, "avg_eff": round(avg_eff, 2), "avg_tempo": round(avg_tempo, 2),
+     "model": MATCHUP_MODEL, "teams": mrows}, separators=(",", ":")))
+print("matchup.json:", len(mrows), "teams | avg eff %.1f, avg tempo %.1f" % (avg_eff, avg_tempo))
