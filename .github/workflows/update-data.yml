@@ -33,9 +33,15 @@ jobs:
           files=$(git ls-tree -r --name-only HEAD | grep -E \
             '^mbb/(schedules/parquet/mbb_schedule|team_box/parquet/team_box|player_box/parquet/player_box)_20(2[2-9]|[3-9][0-9])\.parquet$')
           git checkout HEAD -- $files
+          # play-by-play (shot locations) for the newest season only, about 45 MB
+          latest=$(echo "$files" | grep -oE 'mbb_schedule_[0-9]{4}' | grep -oE '[0-9]{4}' | sort -n | tail -1)
+          git checkout HEAD -- "mbb/pbp/parquet/play_by_play_${latest}.parquet" || echo "no play-by-play for ${latest} yet"
 
       - name: Build dataset
         run: python scripts/build_dataset.py source data/processed
+
+      - name: Build shot-location zones
+        run: python scripts/shot_zones.py source data/processed || echo "Shot zones skipped (no play-by-play yet)"
 
       - name: Update adjusted ratings and percentiles
         run: python scripts/historical_analysis.py data/processed

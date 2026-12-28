@@ -324,7 +324,36 @@ for _, r in cur.iterrows():
         row[k] = None if pd.isna(v) else round(float(v) * (100 if k in PCT_STATS else 1), 1)
         row[k + "_p"] = f1(r.get(k + "_pctl"))
     mrows.append(row)
+# shot zones: where each team shoots / lets opponents shoot, and how well (current season)
+ZONES = ["rim", "short", "long", "corner3", "above3"]
+FG_RELIABLE = {"off": {"rim"}, "def": {"rim"}}   # split-half test: only rim FG% (both sides) is a stable trait this early
+SHRINK = 60                                      # pull FG% toward the D1 average by this many league-average attempts
+zf = D / "shot_zones.csv"
+if zf.exists():
+    z = pd.read_csv(zf)
+    z = z[z.team_id.isin(cur.team_id)]
+    tot_o = z.groupby("team_id").att_off.transform("sum"); tot_d = z.groupby("team_id").att_def.transform("sum")
+    z["share_off"], z["share_def"] = 100 * z.att_off / tot_o, 100 * z.att_def / tot_d
+    lg = z.groupby("zone")[["made_off", "att_off"]].sum().pipe(lambda x: x.made_off / x.att_off)
+    z["fg_off"] = 100 * (z.made_off + SHRINK * z.zone.map(lg)) / (z.att_off + SHRINK)
+    z["fg_def"] = 100 * (z.made_def + SHRINK * z.zone.map(lg)) / (z.att_def + SHRINK)
+    for c in ("share_off", "share_def", "fg_off"):
+        z[c + "_p"] = z.groupby("zone")[c].rank(pct=True).mul(100)
+    z["fg_def_p"] = z.groupby("zone").fg_def.rank(pct=True, ascending=False).mul(100)   # lower FG% allowed = better
+    zone_by_team = {int(tid): {r.zone: {"att_off": int(r.att_off), "share_off": f1(r.share_off), "share_off_p": f1(r.share_off_p),
+                                        "fg_off": f1(r.fg_off), "fg_off_p": f1(r.fg_off_p),
+                                        "att_def": int(r.att_def), "share_def": f1(r.share_def), "share_def_p": f1(r.share_def_p),
+                                        "fg_def": f1(r.fg_def), "fg_def_p": f1(r.fg_def_p)} for r in grp.itertuples()}
+                    for tid, grp in z.groupby("team_id")}
+    zone_meta = {"zones": ZONES, "lg_fg": {k: f1(100 * v) for k, v in lg.items()},
+                 "lg_share": {k: f1(v) for k, v in (100 * z.groupby("zone").att_off.sum() / z.att_off.sum()).items()},
+                 "fg_reliable": {k: sorted(v) for k, v in FG_RELIABLE.items()}, "shrink": SHRINK}
+    for row in mrows:
+        row["zones"] = zone_by_team.get(row["id"])
+else:
+    zone_meta = None
+
 (SITE / "data" / "matchup.json").write_text(json.dumps(
     {"updated": stamp["latest_game_date"], "season": season, "avg_eff": round(avg_eff, 2), "avg_tempo": round(avg_tempo, 2),
-     "model": MATCHUP_MODEL, "teams": mrows}, separators=(",", ":")))
+     "model": MATCHUP_MODEL, "zone_meta": zone_meta, "teams": mrows}, separators=(",", ":")))
 print("matchup.json:", len(mrows), "teams | avg eff %.1f, avg tempo %.1f" % (avg_eff, avg_tempo))

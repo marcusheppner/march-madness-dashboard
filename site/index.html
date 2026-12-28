@@ -615,6 +615,23 @@
   .mu-card .bd { font-size: .72rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #e2e8f0; color: #64748b; }
   .mu-card .bd.on { background: #fdeedd; color: #9a4509; }
   .mu-card button { font: inherit; font-size: .8rem; margin-top: 10px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--ice-line); background: #fff; cursor: pointer; color: #155a9c; font-weight: 600; }
+
+  .sm-courts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 22px; }
+  .sm-court h4 { font-size: .88rem; margin: 0 0 6px; color: #0f172a; }
+  .sm-court h4 small { display: block; font-weight: 500; color: #64748b; font-size: .76rem; margin-top: 2px; }
+  .sm-court svg { display: block; width: 100%; height: auto; }
+  .sm-court svg text { font-family: var(--mm-font-sans); }
+  .sm-scale { display: flex; align-items: center; gap: 8px; font-size: .74rem; color: #64748b; margin-top: 6px; }
+  .sm-scale i { display: block; width: 110px; height: 8px; border-radius: 99px; }
+  .sm-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 760px; }
+  .sm-table th { text-align: left; padding: 8px 10px; background: var(--ice-2); color: #475569; font-size: .7rem; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--ice-line); white-space: nowrap; }
+  .sm-table td { padding: 8px 10px; border-bottom: 1px solid var(--ice-line); vertical-align: top; color: #1e293b; }
+  .sm-table td.z { font-weight: 700; white-space: nowrap; }
+  .sm-table .pc { display: inline-block; min-width: 50px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 600; }
+  .sm-table .noisy { font-size: .68rem; color: #94a3b8; display: block; margin-top: 2px; white-space: nowrap; }
+  .sm-table .read { color: #334155; min-width: 220px; }
+  .sm-table small { color: #64748b; }
+  .sm-wrap { overflow-x: auto; border: 1px solid var(--ice-line); border-radius: 10px; margin-top: 14px; }
   @media (max-width: 640px) {
     .mu-pick { grid-template-columns: 1fr; } .mu-swap { margin: 0; justify-self: start; }
     .bfly-row, .bfly-head { grid-template-columns: 44px minmax(0,1fr) 92px minmax(0,1fr) 44px; gap: 5px; }
@@ -666,6 +683,22 @@
     <p class="card-note">Each row pits one team's offense against the other's defense in the same area, using D1 percentiles. An edge needs a gap of at least 15 percentile points; smaller gaps are marked even. Offensive rebounding and forced turnovers together decide the possession battle: in the 2022–2026 test, each extra chance per 100 possessions was worth about 0.08 points, a small nudge already included in the projection.</p>
   </section>
 
+
+  <section class="card" id="mu-shot-card">
+    <div class="ov-header" style="flex-wrap:wrap">
+      <div class="ov-icon" style="background:#fde2e7;color:#D22D49"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M5 20V9a7 7 0 0 1 14 0v11M9 20v-6h6v6"/></svg></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Shot map: where the points come from</div><div class="ov-sub" id="sm-sub">Where one team's offense takes its shots, next to where the other team's defense lets opponents shoot. Darker zones mean more shots there than most of D1.</div></div>
+      <button class="mu-swap" type="button" id="sm-flip" style="margin:0">⇄ Flip to the other offense</button>
+    </div>
+    <div class="sm-courts">
+      <div class="sm-court"><h4 id="sm-h-off"></h4><div id="sm-off"></div>
+        <div class="sm-scale"><span>Fewer shots</span><i style="background:linear-gradient(90deg,#fdf0e4,#F47B20)" id="sm-scale-off"></i><span>More than most of D1</span></div></div>
+      <div class="sm-court"><h4 id="sm-h-def"></h4><div id="sm-def"></div>
+        <div class="sm-scale"><span>Fewer allowed</span><i style="background:linear-gradient(90deg,#e8f2fc,#2F8FE0)" id="sm-scale-def"></i><span>More than most of D1</span></div></div>
+    </div>
+    <div class="sm-wrap"><table class="sm-table"><thead id="sm-thead"></thead><tbody id="sm-body"></tbody></table></div>
+    <p class="card-note" id="sm-note">Zone shares are each zone's slice of all shots (the two corners are counted together), ranked against D1 (100th = shoots there or allows shots there the most). FG% is pulled toward the D1 average until a team has enough attempts. Only finishing at the rim, and protecting it, have proven to be stable traits this early; FG% in the other zones is marked "mostly luck" because it barely carried over from one half of teams' games to the other. Shot locations come from ESPN's play-by-play, charted to the nearest foot.</p>
+  </section>
   <section class="card" id="mu-teams-card">
     <div class="mu-section">Contender profile</div>
     <div class="mu-cards" id="mu-cards"></div>
@@ -747,7 +780,7 @@
     const fav = p.margin >= 0 ? A : B, where = site === 0 ? 'on a neutral floor' : site === 1 ? `at ${A.team}` : `at ${B.team}`;
     $('#mu-line').innerHTML = Math.abs(p.margin) < 0.5 ? `A true toss-up ${esc(where)}, at about ${Math.round(p.tempo)} possessions.`
       : `<b>${esc(fav.team)}</b> by about <b>${Math.abs(p.margin).toFixed(1)}</b> ${esc(where)}, at about ${Math.round(p.tempo)} possessions.`;
-    butterfly(); clashes(); cards();
+    butterfly(); clashes(); shotMap(); cards();
     if (push) history.replaceState(null, '', `#matchup-${A.id}-${B.id}-${site === 0 ? 'n' : site === 1 ? 'a' : 'b'}`);
   }
 
@@ -772,6 +805,81 @@
   document.querySelectorAll('#mu-site button').forEach((b) => b.addEventListener('click', () => { site = +b.dataset.site; setSite(); render(true); }));
   $('#mu-cards').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b && window.openTeam) window.openTeam(+b.dataset.open); });
 
+
+  // ---------- shot map ----------
+  const ZN = {rim: 'At the rim', short: 'Short two (6–15 ft)', long: 'Long two (15+ ft)', corner3: 'Corner three', above3: 'Above-the-break three'};
+  const ZVAL = {rim: 'high', corner3: 'high', above3: 'high', short: 'low', long: 'low'};
+  let smDir = 'a';
+  const mix = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b);
+    return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  function court(el, zones, side, light, dark) {
+    // half court, 50 ft wide x 32 ft deep; basket 4.75 ft from the baseline (bottom)
+    const W = 500, H = 320, k = 10, bx = 250, by = H - 47.5;
+    const X = (ft) => ft * k, R = (ft) => ft * k;
+    const col = (z) => { const v = zones && zones[z] ? zones[z][side + '_p'] : 50; return mix(light, dark, Math.max(0, Math.min(1, v / 100))); };
+    const ink = (z) => { const v = zones && zones[z] ? zones[z][side + '_p'] : 50; return v > 62 ? '#fff' : '#0f172a'; };
+    const lab = (z, x, y, small) => { const d = zones && zones[z]; if (!d) return ''; const f1 = small ? 12 : 19, f2 = small ? 10 : 12;
+      return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${f1}" font-weight="800" fill="${ink(z)}">${d[side].toFixed(0)}%</text>
+              <text x="${x}" y="${y + f2 + 3}" text-anchor="middle" font-size="${f2}" font-weight="600" fill="${ink(z)}" opacity=".9">${ord(d[side + '_p'])}</text>`; };
+    const cx = X(3.35), cy = by - R(4.7);           // where the straight corner line meets the arc
+    const arc = `M${cx},${H} L${cx},${cy} A${R(22.15)},${R(22.15)} 0 0 1 ${W - cx},${cy} L${W - cx},${H} Z`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Half-court shot map">
+      <defs><clipPath id="clip-${el.id}"><path d="${arc}"/></clipPath></defs>
+      <rect x="0" y="0" width="${W}" height="${H}" fill="${col('above3')}"/>
+      <rect x="0" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/><rect x="${W - cx}" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/>
+      <path d="${arc}" fill="${col('long')}"/>
+      <circle cx="${bx}" cy="${by}" r="${R(15)}" fill="${col('short')}" clip-path="url(#clip-${el.id})"/>
+      <circle cx="${bx}" cy="${by}" r="${R(6)}" fill="${col('rim')}"/>
+      <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".95">
+        <path d="${arc.replace(' Z', '')}"/><circle cx="${bx}" cy="${by}" r="${R(15)}" clip-path="url(#clip-${el.id})" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <circle cx="${bx}" cy="${by}" r="${R(6)}" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <rect x="${bx - R(6)}" y="${H - R(19)}" width="${R(12)}" height="${R(19)}" stroke-width="1.5" opacity=".6"/>
+        <line x1="${bx - 30}" y1="${H - 40}" x2="${bx + 30}" y2="${H - 40}" stroke-width="4"/><circle cx="${bx}" cy="${by}" r="7.5" stroke="#F47B20" stroke-width="3"/>
+        <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" stroke="#94a3b8" stroke-width="2"/>
+      </g>
+      ${lab('above3', bx, 27)}${lab('corner3', cx / 2, H - 22, true)}${lab('corner3', W - cx / 2, H - 22, true)}${lab('long', bx - R(17.5), by - R(8))}${lab('short', bx, by - R(10.5))}${lab('rim', bx, by - 34)}
+    </svg>`;
+  }
+  function shotMap() {
+    const meta = M.zone_meta, offT = smDir === 'a' ? A : B, defT = smDir === 'a' ? B : A;
+    const card = $('#mu-shot-card'); if (!meta || !offT.zones || !defT.zones) { card.hidden = true; return; } card.hidden = false;
+    const oc = offT === A ? ['#fdf0e4', '#F47B20'] : ['#e8f2fc', '#2F8FE0'], dc = defT === A ? ['#fdf0e4', '#F47B20'] : ['#e8f2fc', '#2F8FE0'];
+    $('#sm-h-off').innerHTML = `${esc(offT.team)} offense<small>Share of its shots from each zone, and percentile among D1</small>`;
+    $('#sm-h-def').innerHTML = `${esc(defT.team)} defense<small>Share of opponents' shots it allows from each zone, and percentile</small>`;
+    $('#sm-scale-off').style.background = `linear-gradient(90deg,${oc[0]},${oc[1]})`; $('#sm-scale-def').style.background = `linear-gradient(90deg,${dc[0]},${dc[1]})`;
+    court($('#sm-off'), offT.zones, 'share_off', ...oc); court($('#sm-def'), defT.zones, 'share_def', ...dc);
+    $('#sm-flip').textContent = `⇄ Show ${defT.team} on offense`;
+    const shade = window.MM.shade, rel = meta.fg_reliable;
+    const pc = (v, p, ok) => { const c = shade(p); return `<span class="pc num" style="background:${c.bg};color:${c.fg}" title="${ord(p)} percentile">${v.toFixed(1)}%</span>${ok ? '' : '<span class="noisy">mostly luck so far</span>'}`; };
+    $('#sm-thead').innerHTML = `<tr><th>Zone</th><th>${esc(offT.team)} shot share</th><th>${esc(offT.team)} FG%</th><th>${esc(defT.team)} share allowed</th><th>${esc(defT.team)} FG% allowed</th><th>What it means</th></tr>`;
+    $('#sm-body').innerHTML = meta.zones.map((z) => {
+      const o = offT.zones[z], d = defT.zones[z]; if (!o || !d) return '';
+      const lean = o.share_off_p >= 70, avoid = o.share_off_p <= 30, allows = d.share_def_p >= 70, limits = d.share_def_p <= 30;
+      let read;
+      if (ZVAL[z] === 'high') {
+        if (lean && limits) read = `<b>Strength vs. strength.</b> ${esc(offT.team)} leans on this zone, and ${esc(defT.team)} is among the best at taking it away.`;
+        else if (lean && allows) read = `<b>Advantage ${esc(offT.team)}.</b> Its go-to zone is one ${esc(defT.team)} gives up often.`;
+        else if (avoid && allows) read = `${esc(defT.team)} concedes these, but ${esc(offT.team)} rarely takes them.`;
+        else if (limits) read = `${esc(defT.team)} limits these shots well.`;
+        else if (lean) read = `A big part of ${esc(offT.team)}'s offense.`;
+        else read = 'No clear edge.';
+        if (z === 'rim' && o.fg_off_p >= 70 && d.fg_def_p >= 70) read += ` Elite finishing (${ord(o.fg_off_p)}) meets elite rim protection (${ord(d.fg_def_p)}).`;
+        else if (z === 'rim' && o.fg_off_p >= 70 && d.fg_def_p <= 30) read += ` Strong finishers against a soft interior: watch this one.`;
+        else if (z === 'rim' && o.fg_off_p <= 30 && d.fg_def_p >= 70) read += ` Shaky finishing against a strong rim-protecting defense.`;
+      } else {
+        if (lean) read = `${esc(offT.team)} takes a lot of these lower-value twos, which most defenses are happy to allow.`;
+        else if (allows) read = `${esc(defT.team)} funnels opponents into these lower-value shots, usually by design.`;
+        else read = 'Lower-value shot; not a big part of this matchup.';
+      }
+      return `<tr><td class="z">${ZN[z]}<br><small>D1: ${meta.lg_share[z].toFixed(0)}% of shots, ${meta.lg_fg[z].toFixed(0)}% FG</small></td>
+        <td class="num">${o.share_off.toFixed(1)}% <small>(${ord(o.share_off_p)})</small></td>
+        <td>${pc(o.fg_off, o.fg_off_p, rel.off.includes(z))}<small> ${o.att_off} att.</small></td>
+        <td class="num">${d.share_def.toFixed(1)}% <small>(${ord(d.share_def_p)})</small></td>
+        <td>${pc(d.fg_def, d.fg_def_p, rel.def.includes(z))}<small> ${d.att_def} att.</small></td>
+        <td class="read">${read}</td></tr>`;
+    }).join('');
+  }
+  $('#sm-flip').addEventListener('click', () => { smDir = smDir === 'a' ? 'b' : 'a'; shotMap(); });
   window.loadMatchups = (hash) => {
     const go = () => {
       const m = (hash || '').match(/^#matchup-(\d+)-(\d+)(?:-([nab]))?$/);
@@ -822,6 +930,7 @@
         <h3>Data and checks</h3>
         <ul>
           <li>Games, box scores and rosters: ESPN, collected by the open-source <a href="https://github.com/sportsdataverse/hoopR-mbb-data" rel="noopener">SportsDataverse project</a>.</li>
+          <li>Shot locations: ESPN play-by-play from the same project, charted to the nearest foot. Shot totals match the box scores in more than 98% of games.</li>
           <li>Ratings were checked against Barttorvik's for 2022 and 2023: they correlate at 0.99, with 23 of the same top 25 teams.</li>
           <li>Updated automatically every morning; the date at the top shows the latest games included.</li>
         </ul>
