@@ -40,13 +40,16 @@ jobs:
       - name: Update adjusted ratings and percentiles
         run: python scripts/historical_analysis.py data/processed
 
+      - name: Export website data
+        run: python scripts/export_site.py data/processed site
+
       - name: Commit if the data changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/processed
+          git add data/processed site/data
           # skip the commit when nothing but the build timestamp changed (off days, offseason)
-          if git diff --cached --quiet -- . ':!data/processed/last_updated.json'; then
+          if git diff --cached --quiet -- . ':!data/processed/last_updated.json' ':!site/data/contenders.json'; then
             echo "No new games - nothing to commit."
           else
             git commit -m "Data update: games through $(python -c "import json;print(json.load(open('data/processed/last_updated.json'))['latest_game_date'])")"
