@@ -621,6 +621,13 @@
   .sm-court h4 small { display: block; font-weight: 500; color: #64748b; font-size: .76rem; margin-top: 2px; }
   .sm-court svg { display: block; width: 100%; height: auto; }
   .sm-court svg text { font-family: var(--mm-font-sans); }
+  .sm-court .zn { cursor: pointer; transition: filter .12s; } .sm-court .zn:hover, .sm-court .zn.hot { filter: brightness(.88) saturate(1.15); }
+  .sm-court .zn:focus-visible { outline: none; stroke: #0f172a; stroke-width: 3; }
+  .sm-tip { position: absolute; z-index: 5; display: none; pointer-events: none; width: min(300px, 100%); background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: .8rem; line-height: 1.45; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .sm-tip-z { font-size: .7rem; text-transform: uppercase; letter-spacing: .5px; color: #94a3b8; font-weight: 700; margin-bottom: 4px; }
+  .sm-tip-v { border-left: 3px solid; padding-left: 8px; margin-bottom: 6px; }
+  .sm-tip-v b { font-size: .92rem; }
+  .sm-tip-n { display: grid; gap: 2px; font-size: .76rem; color: #cbd5e1; } .sm-tip-n em { font-style: normal; color: #94a3b8; }
   .sm-scale { display: flex; align-items: center; gap: 8px; font-size: .74rem; color: #64748b; margin-top: 6px; }
   .sm-scale i { display: block; width: 110px; height: 8px; border-radius: 99px; }
   .sm-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 760px; }
@@ -687,10 +694,10 @@
   <section class="card" id="mu-shot-card">
     <div class="ov-header" style="flex-wrap:wrap">
       <div class="ov-icon" style="background:#fde2e7;color:#D22D49"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M5 20V9a7 7 0 0 1 14 0v11M9 20v-6h6v6"/></svg></div>
-      <div style="flex:1 1 320px"><div class="ov-title">Shot map: where the points come from</div><div class="ov-sub" id="sm-sub">Where one team's offense takes its shots, next to where the other team's defense lets opponents shoot. Darker zones mean more shots there than most of D1.</div></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Shot map: where the points come from</div><div class="ov-sub" id="sm-sub">Where one team's offense takes its shots, next to where the other team's defense lets opponents shoot. Darker zones mean more shots there than most of D1. Hover or tap any zone to see who has the edge.</div></div>
       <button class="mu-swap" type="button" id="sm-flip" style="margin:0">⇄ Flip to the other offense</button>
     </div>
-    <div class="sm-courts">
+    <div class="sm-courts" style="position:relative"><div class="sm-tip" id="sm-tip" role="tooltip"></div>
       <div class="sm-court"><h4 id="sm-h-off"></h4><div id="sm-off"></div>
         <div class="sm-scale"><span>Fewer shots</span><i style="background:linear-gradient(90deg,#fdf0e4,#F47B20)" id="sm-scale-off"></i><span>More than most of D1</span></div></div>
       <div class="sm-court"><h4 id="sm-h-def"></h4><div id="sm-def"></div>
@@ -825,21 +832,45 @@
     const arc = `M${cx},${H} L${cx},${cy} A${R(22.15)},${R(22.15)} 0 0 1 ${W - cx},${cy} L${W - cx},${H} Z`;
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Half-court shot map">
       <defs><clipPath id="clip-${el.id}"><path d="${arc}"/></clipPath></defs>
-      <rect x="0" y="0" width="${W}" height="${H}" fill="${col('above3')}"/>
-      <rect x="0" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/><rect x="${W - cx}" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/>
-      <path d="${arc}" fill="${col('long')}"/>
-      <circle cx="${bx}" cy="${by}" r="${R(15)}" fill="${col('short')}" clip-path="url(#clip-${el.id})"/>
-      <circle cx="${bx}" cy="${by}" r="${R(6)}" fill="${col('rim')}"/>
-      <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".95">
+      <rect class="zn" data-zone="above3" x="0" y="0" width="${W}" height="${H}" fill="${col('above3')}"/>
+      <rect class="zn" data-zone="corner3" x="0" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/><rect class="zn" data-zone="corner3" x="${W - cx}" y="${cy}" width="${cx}" height="${H - cy}" fill="${col('corner3')}"/>
+      <path class="zn" data-zone="long" d="${arc}" fill="${col('long')}"/>
+      <circle class="zn" data-zone="short" cx="${bx}" cy="${by}" r="${R(15)}" fill="${col('short')}" clip-path="url(#clip-${el.id})"/>
+      <circle class="zn" data-zone="rim" cx="${bx}" cy="${by}" r="${R(6)}" fill="${col('rim')}"/>
+      <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".95" pointer-events="none">
         <path d="${arc.replace(' Z', '')}"/><circle cx="${bx}" cy="${by}" r="${R(15)}" clip-path="url(#clip-${el.id})" stroke-dasharray="6 5" stroke-width="1.5"/>
         <circle cx="${bx}" cy="${by}" r="${R(6)}" stroke-dasharray="6 5" stroke-width="1.5"/>
         <rect x="${bx - R(6)}" y="${H - R(19)}" width="${R(12)}" height="${R(19)}" stroke-width="1.5" opacity=".6"/>
         <line x1="${bx - 30}" y1="${H - 40}" x2="${bx + 30}" y2="${H - 40}" stroke-width="4"/><circle cx="${bx}" cy="${by}" r="7.5" stroke="#F47B20" stroke-width="3"/>
         <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" stroke="#94a3b8" stroke-width="2"/>
       </g>
-      ${lab('above3', bx, 27)}${lab('corner3', cx / 2, H - 22, true)}${lab('corner3', W - cx / 2, H - 22, true)}${lab('long', bx - R(17.5), by - R(8))}${lab('short', bx, by - R(10.5))}${lab('rim', bx, by - 34)}
+      <g pointer-events="none">${lab('above3', bx, 27)}${lab('corner3', cx / 2, H - 22, true)}${lab('corner3', W - cx / 2, H - 22, true)}${lab('long', bx - R(17.5), by - R(8))}${lab('short', bx, by - R(10.5))}${lab('rim', bx, by - 34)}</g>
     </svg>`;
   }
+  // Who has the edge in a zone. High-value zones (rim, threes): the offense gains when it shoots there a lot AND
+  // the defense allows a lot; the defense gains when it takes away a zone the offense relies on. At the rim,
+  // finishing vs. rim protection (the one stable FG% signal) decides strength-vs-strength.
+  function zoneEdge(z, o, d, offT, defT) {
+    const lean = o.share_off_p >= 60, allows = d.share_def_p >= 60, limits = d.share_def_p <= 40;
+    if (ZVAL[z] !== 'high') return {who: null, label: 'Lower-value shot', why: d.share_def_p >= 70 ? `${defT.team} lets opponents take these, usually by design: they are among the least efficient shots.` : 'Twos away from the rim are among the least efficient shots, so neither side gains much here.'};
+    if (z === 'rim' && lean) {
+      const gap = o.fg_off_p - d.fg_def_p, fin = `finishing ${ord(o.fg_off_p)} pct vs. rim protection ${ord(d.fg_def_p)} pct`;
+      if (limits) {   // the offense wants the rim and the defense takes it away: strength vs. strength
+        const base = `${offT.team} lives at the rim, but ${defT.team} allows fewer rim shots than most defenses (${ord(d.share_def_p)} pct).`;
+        if (gap >= 15) return {who: offT, label: `Strength vs. strength, edge ${offT.team}`, why: `${base} When ${offT.team} gets there, it should finish (${fin}).`};
+        if (gap <= -15) return {who: defT, label: `Strength vs. strength, edge ${defT.team}`, why: `${base} And it contests well at the rim too (${fin}).`};
+        return {who: null, label: 'Strength vs. strength', why: `${base} Finishing and rim protection are close (${fin}).`};
+      }
+      if (gap >= 15) return {who: offT, label: `Advantage ${offT.team}`, why: `${offT.team} finishes at the rim better than ${defT.team} protects it (${fin}).`};
+      if (gap <= -15) return {who: defT, label: `Advantage ${defT.team}`, why: `${defT.team}'s rim protection outclasses ${offT.team}'s finishing (${fin}).`};
+    }
+    if (lean && allows) return {who: offT, label: `Advantage ${offT.team}`, why: `${offT.team} gets a lot of its shots here, and ${defT.team} gives this shot up more than most defenses.`};
+    if (lean && limits) return {who: defT, label: `Advantage ${defT.team}`, why: `${offT.team} relies on this shot, but ${defT.team} is good at taking it away.`};
+    if (lean) return {who: null, label: 'Even', why: `A big part of ${offT.team}'s offense; ${defT.team} defends it about like an average team.`};
+    if (allows) return {who: null, label: 'Even', why: `${defT.team} gives these up, but ${offT.team} doesn't take many of them.`};
+    return {who: null, label: 'Even', why: `Not a big part of ${offT.team}'s offense.`};
+  }
+
   function shotMap() {
     const meta = M.zone_meta, offT = smDir === 'a' ? A : B, defT = smDir === 'a' ? B : A;
     const card = $('#mu-shot-card'); if (!meta || !offT.zones || !defT.zones) { card.hidden = true; return; } card.hidden = false;
@@ -849,11 +880,37 @@
     $('#sm-scale-off').style.background = `linear-gradient(90deg,${oc[0]},${oc[1]})`; $('#sm-scale-def').style.background = `linear-gradient(90deg,${dc[0]},${dc[1]})`;
     court($('#sm-off'), offT.zones, 'share_off', ...oc); court($('#sm-def'), defT.zones, 'share_def', ...dc);
     $('#sm-flip').textContent = `⇄ Show ${defT.team} on offense`;
+    const tipEl = $('#sm-tip'), wrap = $('#mu-shot-card .sm-courts');
+    tipEl.style.display = 'none';   // clear any pop-up from the previous matchup or direction
+    const showZone = (target, zEl) => {
+      const z = zEl.dataset.zone, o = offT.zones[z], d = defT.zones[z]; if (!o || !d) return;
+      const e = zoneEdge(z, o, d, offT, defT), color = e.who ? (e.who === A ? '#F47B20' : '#2F8FE0') : '#94a3b8';
+      tipEl.innerHTML = `<div class="sm-tip-z">${ZN[z]}</div><div class="sm-tip-v" style="border-color:${color}"><b style="color:${color === '#94a3b8' ? '#e2e8f0' : color}">${esc(e.label)}</b><br>${esc(e.why)}</div>
+        <div class="sm-tip-n"><span>${esc(offT.team)} shoots ${o.share_off.toFixed(0)}% of shots here <em>(${ord(o.share_off_p)} pct)</em></span>
+        <span>${esc(defT.team)} allows ${d.share_def.toFixed(0)}% here <em>(${ord(d.share_def_p)} pct)</em></span>
+        ${z === 'rim' ? `<span>FG% ${o.fg_off.toFixed(1)} vs. ${d.fg_def.toFixed(1)} allowed</span>` : ''}</div>`;
+      tipEl.style.display = 'block';
+      const r = zEl.getBoundingClientRect(), w = wrap.getBoundingClientRect(), bb = target.getBoundingClientRect();
+      const x = (r.width > bb.width * 0.9 ? bb.left + bb.width / 2 : r.left + r.width / 2) - w.left;
+      tipEl.style.left = Math.max(0, Math.min(w.width - tipEl.offsetWidth, x - tipEl.offsetWidth / 2)) + 'px';
+      tipEl.style.top = Math.max(0, (r.top - w.top) + Math.min(r.height, 120) / 2 - tipEl.offsetHeight - 6) + 'px';
+      wrap.querySelectorAll('.zn').forEach((n) => n.classList.toggle('hot', n.dataset.zone === z));
+    };
+    const hide = () => { tipEl.style.display = 'none'; wrap.querySelectorAll('.zn.hot').forEach((n) => n.classList.remove('hot')); };
+    wrap.querySelectorAll('.zn').forEach((n) => {
+      n.setAttribute('tabindex', '0'); n.setAttribute('role', 'button'); n.setAttribute('aria-label', ZN[n.dataset.zone] + ': who has the advantage');
+      n.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') showZone(n.closest('svg'), n); });
+      n.addEventListener('click', (ev) => { ev.stopPropagation(); showZone(n.closest('svg'), n); });
+      n.addEventListener('focus', () => showZone(n.closest('svg'), n));
+      n.addEventListener('blur', hide);
+    });
+    wrap.onpointerleave = hide;
     const shade = window.MM.shade, rel = meta.fg_reliable;
     const pc = (v, p, ok) => { const c = shade(p); return `<span class="pc num" style="background:${c.bg};color:${c.fg}" title="${ord(p)} percentile">${v.toFixed(1)}%</span>${ok ? '' : '<span class="noisy">mostly luck so far</span>'}`; };
-    $('#sm-thead').innerHTML = `<tr><th>Zone</th><th>${esc(offT.team)} shot share</th><th>${esc(offT.team)} FG%</th><th>${esc(defT.team)} share allowed</th><th>${esc(defT.team)} FG% allowed</th><th>What it means</th></tr>`;
+    $('#sm-thead').innerHTML = `<tr><th>Zone</th><th>${esc(offT.team)} shot share</th><th>${esc(offT.team)} FG%</th><th>${esc(defT.team)} share allowed</th><th>${esc(defT.team)} FG% allowed</th><th>Who has the edge</th></tr>`;
     $('#sm-body').innerHTML = meta.zones.map((z) => {
       const o = offT.zones[z], d = defT.zones[z]; if (!o || !d) return '';
+      const ed = zoneEdge(z, o, d, offT, defT), edc = ed.who ? (ed.who === A ? 'a' : 'b') : 'even';
       const lean = o.share_off_p >= 70, avoid = o.share_off_p <= 30, allows = d.share_def_p >= 70, limits = d.share_def_p <= 30;
       let read;
       if (ZVAL[z] === 'high') {
@@ -876,7 +933,7 @@
         <td>${pc(o.fg_off, o.fg_off_p, rel.off.includes(z))}<small> ${o.att_off} att.</small></td>
         <td class="num">${d.share_def.toFixed(1)}% <small>(${ord(d.share_def_p)})</small></td>
         <td>${pc(d.fg_def, d.fg_def_p, rel.def.includes(z))}<small> ${d.att_def} att.</small></td>
-        <td class="read">${read}</td></tr>`;
+        <td class="read"><span class="edge ${edc}">${esc(ed.label)}</span> ${esc(ed.why)}</td></tr>`;
     }).join('');
   }
   $('#sm-flip').addEventListener('click', () => { smDir = smDir === 'a' ? 'b' : 'a'; shotMap(); });
