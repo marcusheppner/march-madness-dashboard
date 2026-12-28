@@ -56,15 +56,17 @@ def ncaa_round(headline):
     return last if last in ROUND_ORDER else None
 
 
-games, team_games, player_games, confs = [], [], [], []
+games, team_games, player_games, confs, conf_names = [], [], [], [], []
 for y in SEASONS:
     s = pd.read_parquet(SRC / f"schedules/parquet/mbb_schedule_{y}.parquet")
     s = s[s.status_type_completed == True].copy()
     s["game_type"] = [game_type(h, t) for h, t in zip(s.notes_headline, s.season_type)]
     s["ncaa_round"] = s.notes_headline.map(ncaa_round)
     for side in ("home", "away"):
-        c = s[s[f"{side}_conference_id"].notna()][["season", f"{side}_id"]]
-        confs.append(c.set_axis(["season", "team_id"], axis=1))
+        c = s[s[f"{side}_conference_id"].notna()][["season", f"{side}_id", f"{side}_conference_id"]]
+        confs.append(c.set_axis(["season", "team_id", "conf_id"], axis=1))
+    named = s[s.groups_is_conference == True][["groups_id", "groups_name", "groups_short_name"]].dropna(subset=["groups_id"])
+    conf_names.append(named)
     games.append(s[["game_id", "season", "game_date", "neutral_site", "conference_competition",
                     "home_id", "home_display_name", "home_score",
                     "away_id", "away_display_name", "away_score",
@@ -79,7 +81,18 @@ for y in SEASONS:
     player_games.append(pb)
 
 games = pd.concat(games, ignore_index=True)
-conf_teams = pd.concat(confs, ignore_index=True).drop_duplicates()
+conf_all = pd.concat(confs, ignore_index=True)
+conf_teams = conf_all[["season", "team_id"]].drop_duplicates()
+
+# ---------- each team's conference, by season ----------
+SHORT_FIX = {13: "MAAC", 1: "America East", 3: "A-10", 43: "Independent"}   # odd or missing ESPN short names
+nm = pd.concat(conf_names, ignore_index=True).drop_duplicates("groups_id").astype({"groups_id": int})
+names = nm.set_index("groups_id")
+team_conf = (conf_all.astype({"conf_id": int}).groupby(["season", "team_id"]).conf_id
+             .agg(lambda x: x.mode().iloc[0]).reset_index())
+team_conf["conference"] = team_conf.conf_id.map(names.groups_name).fillna(team_conf.conf_id.map({43: "Independent"}))
+team_conf["conf"] = [SHORT_FIX.get(i, names.groups_short_name.get(i)) for i in team_conf.conf_id]
+team_conf.to_csv(OUT / "team_conferences.csv", index=False)
 tg = pd.concat(team_games, ignore_index=True)
 pg = pd.concat(player_games, ignore_index=True)
 

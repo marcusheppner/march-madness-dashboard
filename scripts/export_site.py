@@ -69,6 +69,36 @@ all5 = {"champions": int((champs.checks_met == 5).sum()), "final_four": int((f4.
 
 cur = g[g.season == stamp["current_season"]].copy().sort_values("adj_net", ascending=False)
 cur["rank"] = range(1, len(cur) + 1)
+
+# conference
+cf_file = D / "team_conferences.csv"
+if cf_file.exists():
+    cf = pd.read_csv(cf_file)
+    cf = cf[cf.season == stamp["current_season"]].set_index("team_id")
+    cur["conf"] = cur.team_id.map(cf.conf)
+    cur["conference"] = cur.team_id.map(cf.conference)
+else:
+    cur["conf"] = cur["conference"] = None
+
+# 7-day movement: re-rate the season using only games played at least a week before the latest game
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ratings import adjusted_ratings, d1_regular_games  # noqa: E402
+MOVE_DAYS = 7
+latest = pd.Timestamp(stamp["latest_game_date"])
+cutoff = latest - pd.Timedelta(days=MOVE_DAYS)
+tg_cur = pd.read_parquet(D / "team_games" / f"team_games_{stamp['current_season']}.parquet")
+reg_cur = d1_regular_games(tg_cur, cur[["season", "team_id"]])
+before = reg_cur[pd.to_datetime(reg_cur.game_date).dt.tz_localize(None) <= cutoff]
+move_from = None
+if len(before) and before.team_id.nunique() > 0.9 * len(cur):
+    then = adjusted_ratings(before)
+    then = then[then.index.isin(cur.team_id)].sort_values("adj_net", ascending=False)
+    then["rank_then"] = range(1, len(then) + 1)
+    cur["rank_then"] = cur.team_id.map(then.rank_then)
+    cur["net_then"] = cur.team_id.map(then.adj_net)
+    move_from = str(pd.to_datetime(before.game_date).max())[:10]
+else:
+    cur["rank_then"] = cur["net_then"] = np.nan
 r1 = lambda v: None if pd.isna(v) else round(float(v), 1)
 teams = [{
     "id": int(t.team_id), "rank": int(t["rank"]), "team": t["name"], "w": int(t.wins), "l": int(t.losses),
@@ -77,11 +107,13 @@ teams = [{
     "def": r1(t.adj_def), "def_p": r1(t.adj_def_pctl),
     "sos": r1(t.adj_sos), "sos_p": r1(t.adj_sos_pctl),
     "form": r1(t.last10_form), "form_p": r1(t.last10_form_pctl),
-    "tempo": r1(t.tempo),
+    "tempo": r1(t.tempo), "conf": None if pd.isna(t.get("conf")) else t.conf,
+    "move": None if pd.isna(t.rank_then) else int(t.rank_then) - int(t["rank"]),
+    "rank_then": None if pd.isna(t.rank_then) else int(t.rank_then), "net_then": r1(t.net_then),
     "checks": [c["id"] for c in CHECKS if t["chk_" + c["id"]]],
 } for _, t in cur.iterrows()]
 
-out = {"updated": stamp["latest_game_date"], "season": stamp["current_season"],
+out = {"updated": stamp["latest_game_date"], "move_from": move_from, "move_days": MOVE_DAYS, "season": stamp["current_season"],
        "games": stamp["current_season_games"], "history_seasons": sorted(int(s) for s in hist.season.unique()), "history_teams": int(len(hist)),
        "checks": checks_out, "history_all": all5, "teams": teams}
 (SITE / "data" / "contenders.json").write_text(json.dumps(out, separators=(",", ":")))
@@ -201,7 +233,7 @@ for _, r in cur.iterrows():
                        "pct_min": round(pr.pct_min, 1), "mpg": round(pr.mpg, 1), "q": bool(pr.qualified),
                        **{c: (None if pd.isna(pr[c]) else round(float(pr[c]), 1)) for c in PSTATS},
                        **{c + "_p": (None if pd.isna(pr[c + "_p"]) else round(float(pr[c + "_p"]))) for c in PSTATS}})
-    prof = {"id": tid, "team": r["name"], "rank": int(r["rank"]), "w": int(r.wins), "l": int(r.losses),
+    prof = {"id": tid, "team": r["name"], "rank": int(r["rank"]), "conference": None if pd.isna(r.get("conference")) else r.conference, "w": int(r.wins), "l": int(r.losses),
             "checks": [c["id"] for c in CHECKS if r["chk_" + c["id"]]], "groups": groups,
             "games": games, "roster": roster, "qualify": QUALIFY, "like": cur_matches[tid],
             "updated": stamp["latest_game_date"], "season": season}

@@ -24,32 +24,12 @@ g = pd.read_csv(D / "team_season_pre_tournament.csv")
 tg = pd.read_parquet(D / "team_games")
 ps = pd.read_csv(D / "player_season_pre_tournament.csv")
 
-HOME_EDGE = 0.014   # home teams score ~1.4% more per possession; neutral = 0
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ratings import adjusted_ratings, d1_regular_games  # noqa: E402
 
 # ---------- 1. opponent-adjusted efficiency (iterative, KenPom-style) ----------
-def adjusted_ratings(games, n_iter=25):
-    """games: one row per team-game (D1 vs D1, regular season) with ppp/opp ppp and venue."""
-    avg = games.pts.sum() / games.poss.sum() * 100
-    off = games.groupby("team_id").apply(lambda x: x.pts.sum() / x.poss.sum() * 100)
-    dfn = games.groupby("team_id").apply(lambda x: x.opp_pts.sum() / x.opp_poss.sum() * 100)
-    loc = np.select([games.neutral_site == True, games.home_away == "home"], [0, 1], -1)
-    gw = games.assign(loc=loc, oe=games.pts / games.poss * 100, de=games.opp_pts / games.opp_poss * 100)
-    for _ in range(n_iter):
-        o_def = gw.opponent_id.map(dfn)
-        o_off = gw.opponent_id.map(off)
-        venue = 1 + HOME_EDGE * gw["loc"]
-        adj_o = gw.oe / venue * avg / o_def           # scoring vs an average defense, neutral floor
-        adj_d = gw.de * venue * avg / o_off            # allowing vs an average offense, neutral floor
-        new_off = (adj_o * gw.poss).groupby(gw.team_id).sum() / gw.poss.groupby(gw.team_id).sum()
-        new_def = (adj_d * gw.opp_poss).groupby(gw.team_id).sum() / gw.opp_poss.groupby(gw.team_id).sum()
-        off, dfn = new_off, new_def
-    return pd.DataFrame({"adj_off": off, "adj_def": dfn, "adj_net": off - dfn})
-
-
 d1_ids = g[["season", "team_id"]]
-reg = tg[(tg.game_type == "regular_season") & tg.is_d1].merge(
-    d1_ids.rename(columns={"team_id": "opponent_id"}), on=["season", "opponent_id"])
-reg = reg[(reg.poss > 0) & (reg.opp_poss > 0)]
+reg = d1_regular_games(tg, d1_ids)
 
 adj = []
 for y, part in reg.groupby("season"):

@@ -54,6 +54,8 @@
   .toggle-btn.active { background: var(--mm-blue); border-color: var(--mm-blue); color: white; font-weight: 600; }
   .toggle-btn:hover:not(.active) { border-color: rgba(47,143,224,.7); color: #fff; background: rgba(47,143,224,.15); }
   .filter-search { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); font-size: 16px; color: #fff; background: rgba(255,255,255,.09); width: 200px; }
+  .filter-select { font: inherit; font-size: 16px; padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); color: #fff; background: rgba(255,255,255,.09); max-width: 180px; }
+  .filter-select option { color: #0f172a; }
   .filter-search::placeholder { color: rgba(255,255,255,.5); }
   .filter-divider { width: 1px; height: 20px; background: rgba(255,255,255,.15); flex-shrink: 0; }
   .filter-count { font-size: .8rem; color: rgba(255,255,255,.55); white-space: nowrap; margin-left: auto; }
@@ -62,7 +64,7 @@
   .tab-panel { padding: 24px 32px 32px; max-width: 1400px; margin: 0 auto; }
   @keyframes tabFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
   .tab-panel.active { animation: tabFadeUp .4s cubic-bezier(.22,.68,0,1.05) both; }
-  @media (max-width: 640px) { .header, .tab-panel { padding-left: 16px; padding-right: 16px; } .tabs, .filter-bar { padding-left: 12px; padding-right: 12px; } .filter-count { margin-left: 0; } }
+  @media (max-width: 640px) { .header, .tab-panel { padding-left: 16px; padding-right: 16px; } .tabs, .filter-bar { padding-left: 12px; padding-right: 12px; } .filter-count { margin-left: 0; } .filter-divider { display: none; } .filter-bar { gap: 6px 10px; } }
 </style>
 </head>
 <body>
@@ -88,6 +90,11 @@
       <button class="toggle-btn active" type="button" data-f="top50" aria-pressed="true">Top 50</button>
       <button class="toggle-btn" type="button" data-f="c4" aria-pressed="false">4+ checks</button>
       <button class="toggle-btn" type="button" data-f="all" aria-pressed="false">All D1</button>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group">
+      <label class="filter-label" for="conf">Conference</label>
+      <select class="filter-select" id="conf"><option value="">All</option></select>
     </div>
     <div class="filter-divider"></div>
     <div class="filter-group">
@@ -221,6 +228,31 @@
   </section>
 
 <style>
+  .mv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
+  .mv-col h4 { font-size: .85rem; margin: 0 0 8px; }
+  .mv-col h4.up { color: #15803d; } .mv-col h4.down { color: #b91c1c; }
+  .mv-list { list-style: none; display: grid; gap: 6px; }
+  .mv-row { font: inherit; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 52px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; background: var(--ice-2); border: 1px solid var(--ice-line); border-radius: 10px; padding: 8px 12px; cursor: pointer; color: #0f172a; min-height: 44px; }
+  .mv-row:hover { border-color: var(--mm-blue); }
+  .mv-team { font-weight: 700; display: flex; align-items: baseline; gap: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .mv-team small { font-weight: 500; color: #64748b; font-size: .76rem; }
+  .mv-ranks { font-size: .84rem; color: #475569; }
+  .mv-chip { grid-row: 1 / span 2; grid-column: 3; justify-self: end; font-weight: 800; font-size: .95rem; }
+  .mv-net { grid-column: 1 / span 2; font-size: .74rem; color: #64748b; }
+  .mv-none { color: #64748b; font-size: .85rem; padding: 6px 0; }
+</style>
+  <section class="card" id="movers">
+    <div class="ov-header">
+      <div class="ov-icon" style="background:#dcfce7;color:#15803d"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+      <div style="flex:1 1 300px"><div class="ov-title">Risers and fallers this week</div><div class="ov-sub" id="mv-sub">Rank change among the top 100 over the past week.</div></div>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-col"><h4 class="up">Biggest risers</h4><ol class="mv-list" id="mv-up"></ol></div>
+      <div class="mv-col"><h4 class="down">Biggest fallers</h4><ol class="mv-list" id="mv-down"></ol></div>
+    </div>
+  </section>
+
+<style>
   .table-wrap { overflow-x: auto; }
   .data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
   .data-table th { text-align: left; padding: 10px 13px; background: var(--ice-2); color: #475569; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--ice-line); cursor: pointer; user-select: none; white-space: nowrap; }
@@ -238,6 +270,9 @@
   .dots { display: flex; gap: 4px; }
   .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--mm-orange); }
   .dots i.on { background: var(--mm-orange); }
+  .data-table td.mv { font-size: .8rem; font-weight: 700; }
+  .up { color: #15803d; cursor: help; } .down { color: #b91c1c; cursor: help; } .mv0 { color: #94a3b8; }
+  .data-table td.cf { color: #475569; font-size: .84rem; }
   .team-link { font: inherit; font-weight: 700; color: #0f172a; background: none; border: 0; padding: 4px 0; min-height: 32px; cursor: pointer; text-align: left; }
   .team-link:hover { color: var(--mm-blue); text-decoration: underline; }
   .like { display: grid; line-height: 1.25; } .like b { font-weight: 600; font-size: .84rem; color: #0f172a; }
@@ -262,7 +297,9 @@
       <table class="data-table">
         <thead><tr>
           <th data-k="rank" class="sorted" aria-sort="ascending" tabindex="0"><span class="hdef" data-hdef="rank">Rk</span></th>
+          <th data-k="move" tabindex="0"><span class="hdef" data-hdef="move">7-day</span></th>
           <th data-k="team" tabindex="0"><span class="hdef" data-hdef="team">Team</span></th>
+          <th data-k="conf" tabindex="0"><span class="hdef" data-hdef="conf">Conf.</span></th>
           <th data-k="w" tabindex="0"><span class="hdef" data-hdef="w">Record</span></th>
           <th data-k="net_p" tabindex="0"><span class="hdef" data-hdef="net_p">Adj. net</span></th>
           <th data-k="off_p" tabindex="0"><span class="hdef" data-hdef="off_p">Offense</span></th>
@@ -272,13 +309,65 @@
           <th data-k="nchk" tabindex="0"><span class="hdef" data-hdef="nchk">Checks</span></th>
           <th data-k="like_sim" tabindex="0"><span class="hdef" data-hdef="like_sim">Looks like</span></th>
         </tr></thead>
-        <tbody id="rows"><tr><td colspan="10" class="empty-state">Loading teams…</td></tr></tbody>
+        <tbody id="rows"><tr><td colspan="12" class="empty-state">Loading teams…</td></tr></tbody>
       </table>
     </div>
-    <p class="card-note">Ratings use every D1 game this season (ESPN data via the SportsDataverse project) and refresh every morning. Red means better than most of D1, blue worse, gray average; defense is flipped so red always means good. Early in the season, "Last 10" is close to the full season and ratings still move.</p>
+    <p class="card-note">Red means better than most of D1, blue worse, gray average; defense is flipped so red always means good. See <a href="#about">About this dashboard</a> for how the ratings are made.</p>
     <div class="tip" id="tip"></div>
   </section>
 </main>
+
+<style>
+  .about { max-width: 1400px; margin: 0 auto; padding: 8px 32px 48px; }
+  .about-card { background: var(--ice); border-radius: 14px; padding: 26px 28px; border: 1px solid rgba(255,255,255,.06); box-shadow: 0 2px 16px rgba(0,0,0,.22); }
+  .about-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 28px; }
+  .about-grid h3 { font-size: .92rem; color: #0f172a; margin: 0 0 6px; }
+  .about-grid p, .about-grid li { font-size: .86rem; color: #334155; line-height: 1.55; }
+  .about-grid ul { padding-left: 18px; display: grid; gap: 4px; }
+  .about a { color: #155a9c; font-weight: 600; }
+  .about a:hover { color: var(--mm-orange); }
+  .about-foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--ice-line); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; font-size: .8rem; color: #64748b; }
+  @media (max-width: 640px) { .about { padding: 8px 16px 36px; } .about-card { padding: 20px 18px; } }
+</style>
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about-card">
+    <div class="about-head">
+      <div class="ov-icon" style="background:#e8f2fc;color:var(--mm-blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>
+      <div><div class="ov-title" id="about-title">About this dashboard</div><div class="ov-sub">How the numbers are made, where they come from, and what they can't tell you</div></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3>What it measures</h3>
+        <p>Every Division I team is rated on how many points it scores and allows per 100 possessions, adjusted for the strength of each opponent and for home court. That puts a team that beat good opponents on the road ahead of one that ran up its record at home against weak ones. The ratings are recalculated from every game each morning.</p>
+      </div>
+      <div>
+        <h3>Where the five checks come from</h3>
+        <p>The checks come from studying all 340 NCAA tournament teams from 2022 to 2026: what their numbers looked like on Selection Sunday, and how far they went. Seeds were compiled by hand, and "wins vs. seed" uses NCAA.com's average wins for each seed since 1985. The "Looks like" matches compare each team to those same 340.</p>
+      </div>
+      <div>
+        <h3>Data and checks</h3>
+        <ul>
+          <li>Games, box scores and rosters: ESPN, collected by the open-source <a href="https://github.com/sportsdataverse/hoopR-mbb-data" rel="noopener">SportsDataverse project</a>.</li>
+          <li>Ratings were checked against Barttorvik's for 2022 and 2023: they correlate at 0.99, with 23 of the same top 25 teams.</li>
+          <li>Updated automatically every morning; the date at the top shows the latest games included.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it can't tell you</h3>
+        <ul>
+          <li>Injuries, suspensions and lineup changes aren't in the numbers until they show up in games.</li>
+          <li>Early in the season, teams have played about a dozen games, so ratings move a lot.</li>
+          <li>Five tournaments is a small sample. The checks describe what recent champions looked like; they are not predictions, and upsets still happen.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-foot">
+      <span>Built by Marcus Heppner. Code and data pipeline on <a href="https://github.com/marcusheppner/march-madness-dashboard" rel="noopener">GitHub</a>.</span>
+      <span>Visual design adapted from Kevin's <a href="https://kevin13gee.github.io/GSCG-Sports-Analytics-Dashboard/" rel="noopener">GSCG Sports Analytics Dashboard</a>.</span>
+    </div>
+  </div>
+</section>
 
 <style>
   .profile { border: 0; padding: 0; background: transparent; width: min(1000px, 100% - 24px); max-width: 1000px; max-height: calc(100dvh - 24px); margin: 12px auto; overflow: auto; border-radius: 14px; }
@@ -525,7 +614,7 @@
       <div class="profile-hero">
         <button class="profile-close" type="button" aria-label="Close profile">×</button>
         <div class="profile-uni" id="p-name">${esc(p.team)}</div>
-        <div class="profile-prog-name num">#${p.rank} in adjusted net efficiency · ${p.w}-${p.l} · ${p.season - 1}-${String(p.season).slice(2)} season</div>
+        <div class="profile-prog-name num">${p.conference ? esc(p.conference) + ' · ' : ''}#${p.rank} in adjusted net efficiency · ${p.w}-${p.l} · ${p.season - 1}-${String(p.season).slice(2)} season</div>
         <div class="profile-hero-badges">${Object.entries(CHECK_LABELS).map(([k, lab]) => `<span class="profile-badge ${p.checks.includes(k) ? 'accent' : 'off'}">${p.checks.includes(k) ? '✓ ' : ''}${lab}</span>`).join('')}</div>
       </div>
       <div class="profile-body">
@@ -619,31 +708,59 @@
   }
   window.MM = {esc, ord, shade, yy, deep};
 
+  const fmtDay = (iso) => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : '';
+  function drawMovers(d) {
+    const el = $('#movers'); if (!el) return;
+    if (!d.move_from) { el.hidden = true; return; }
+    const pool = d.teams.filter((t) => t.move != null && (t.rank <= 100 || t.rank_then <= 100));
+    const up = [...pool].sort((a, b) => b.move - a.move).filter((t) => t.move > 0).slice(0, 5);
+    const dn = [...pool].sort((a, b) => a.move - b.move).filter((t) => t.move < 0).slice(0, 5);
+    const row = (t, good) => `<li><button class="mv-row" type="button" data-open="${t.id}">
+        <span class="mv-team">${esc(t.team)}<small>${esc(t.conf || '')}</small></span>
+        <span class="mv-ranks num">#${t.rank_then} → <b>#${t.rank}</b></span>
+        <span class="mv-chip num ${good ? 'up' : 'down'}">${good ? '▲' : '▼'}${Math.abs(t.move)}</span>
+        <span class="mv-net num">${(t.net - t.net_then > 0 ? '+' : '') + (t.net - t.net_then).toFixed(1)} adj. net</span></button></li>`;
+    $('#mv-sub').textContent = `Rank change among the top 100 since ${fmtDay(d.move_from)}, after the past week of games.`;
+    $('#mv-up').innerHTML = up.map((t) => row(t, true)).join('') || '<li class="mv-none">No risers this week.</li>';
+    $('#mv-down').innerHTML = dn.map((t) => row(t, false)).join('') || '<li class="mv-none">No fallers this week.</li>';
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b && window.openTeam) window.openTeam(+b.dataset.open); });
+  }
+  function moveCell(t) {
+    if (t.move == null) return '<span class="mv0">–</span>';
+    if (t.move === 0) return '<span class="mv0">–</span>';
+    return t.move > 0 ? `<span class="up" data-tip="move">▲${t.move}</span>` : `<span class="down" data-tip="move">▼${-t.move}</span>`;
+  }
+
   function render() {
     if (!D) return;
     const q = $('#q').value.trim().toLowerCase();
     let rows = D.teams.map((t) => ({...t, nchk: t.checks.length, like_sim: t.like ? t.like.wins : -1}));
+    const cf = $('#conf').value;
+    if (cf) rows = rows.filter((t) => t.conf === cf);
     if (q) rows = rows.filter((t) => t.team.toLowerCase().includes(q));
-    else if (filter === 'top50') rows = rows.filter((t) => t.rank <= 50);
+    else if (filter === 'top50' && !cf) rows = rows.filter((t) => t.rank <= 50);
     else if (filter === 'c4') rows = rows.filter((t) => t.nchk >= 4);
     rows.sort((a, b) => {
       const x = a[sortK], y = b[sortK];
       if (typeof x === 'string') return sortDir * x.localeCompare(y);
+      if (typeof x === 'string' || typeof y === 'string') return sortDir * String(x ?? '').localeCompare(String(y ?? '')) || a.rank - b.rank;
       return sortDir * ((x ?? -1e9) - (y ?? -1e9)) || a.rank - b.rank;
     });
     $('#count').innerHTML = `Showing <strong>${rows.length}</strong> of ${D.teams.length} teams`;
     $('#rows').innerHTML = rows.length ? rows.map((t) => `<tr data-team="${esc(t.team)}">
       <td class="rk num">${t.rank}</td>
+      <td class="mv num">${moveCell(t)}</td>
       <td class="team"><button class="team-link" type="button" data-open="${t.id}">${esc(t.team)}</button></td>
+      <td class="cf">${esc(t.conf || '–')}</td>
       <td class="rec num">${t.w}-${t.l}</td>
       ${COLS.map(([k, , sg]) => cell(t, k, sg)).join('')}
       <td><span class="dots" data-tip="checks" aria-label="${t.nchk} of 5 checks">${D.checks.map((c) => `<i class="${t.checks.includes(c.id) ? 'on' : ''}"></i>`).join('')}</span></td>
       <td>${likeCell(t.like)}</td>
-    </tr>`).join('') : '<tr><td colspan="10" class="empty-state">No teams match.</td></tr>';
+    </tr>`).join('') : '<tr><td colspan="12" class="empty-state">No teams match.</td></tr>';
   }
 
   function sortBy(k) {
-    if (sortK === k) sortDir = -sortDir; else { sortK = k; sortDir = (k === 'rank' || k === 'team') ? 1 : -1; }
+    if (sortK === k) sortDir = -sortDir; else { sortK = k; sortDir = (k === 'rank' || k === 'team' || k === 'conf') ? 1 : -1; }
     document.querySelectorAll('.data-table th').forEach((th) => {
       const on = th.dataset.k === sortK;
       th.classList.toggle('sorted', on);
@@ -661,6 +778,7 @@
     render();
   }));
   $('#q').addEventListener('input', render);
+  $('#conf').addEventListener('change', render);
   $('#rows').addEventListener('click', (e) => {
     const b = e.target.closest('[data-open]') || e.target.closest('tr')?.querySelector('[data-open]');
     if (b && window.openTeam) window.openTeam(+b.dataset.open);
@@ -676,6 +794,8 @@
     def_p: ['Adjusted defense', 'Points allowed per 100 possessions, adjusted for the quality of offenses faced. Lower is better, so the shading is flipped: red means a stingy defense.', 'def', false, true],
     sos_p: ['Schedule strength', "The average adjusted net efficiency of every opponent played. +10 means the average opponent was 10 points per 100 possessions better than a typical D1 team.", 'sos', true],
     form_p: ['Last 10 games', "Opponent-adjusted margin per 100 possessions over the team's last 10 games. Compare it to Adj. net: higher means the team is playing above its season level lately.", 'form', true],
+    move: ['7-day movement', 'How many spots the team has moved in the rankings over the past week of games. ▲ means it climbed, ▼ means it fell. Hover a number for the before-and-after.'],
+    conf: ['Conference', "The team's conference this season. Use the Conference filter above to see one conference at a time."],
     nchk: ['Contender checks', 'How many of the five champion traits the team passes right now: elite overall, balanced, battle-tested, in form, and inside the trapezoid. See the five checks above.'],
     like_sim: ['Looks like', 'The 2022–2026 tournament team whose pre-tournament numbers were closest to this team, weighing overall quality most, then offense, defense, schedule and style. Orange means that team reached the Final Four. Sort to group teams by how far their match went.'],
   };
@@ -711,7 +831,9 @@
     const el = e.target.closest('[data-tip]'); if (!el || !D) { tip.style.display = 'none'; return; }
     const t = D.teams.find((x) => x.team === el.closest('tr').dataset.team); if (!t) return;
     const k = el.dataset.tip;
-    if (k === 'like') {
+    if (k === 'move') {
+      tip.innerHTML = `<b>${esc(t.team)}</b><br>Ranked #${t.rank_then} on ${fmtDay(D.move_from)}, #${t.rank} now<br>Adj. net ${t.net_then > 0 ? '+' : ''}${t.net_then.toFixed(1)} → ${t.net > 0 ? '+' : ''}${t.net.toFixed(1)}`;
+    } else if (k === 'like') {
       const l = t.like;
       tip.innerHTML = `<b>${esc(t.team)} looks most like ${esc(l.team)} (${l.season})</b><br>${l.seed ? l.seed + ' seed, ' : ''}${esc(l.finish).toLowerCase()}<br>Match score ${l.sim} of 100. Click the team for its top 3 matches.`;
     } else if (k === 'checks') {
@@ -742,6 +864,9 @@
     $('#h-hist').textContent = d.history_teams ?? 340;
     $('#h-all5').textContent = all5.length;
     $('#hero-badge').textContent = `Men's college basketball · ${d.season - 1}-${String(d.season).slice(2)} · through ${dt}`;
+    const confs = [...new Set(d.teams.map((t) => t.conf).filter(Boolean))].sort();
+    $('#conf').insertAdjacentHTML('beforeend', confs.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join(''));
+    drawMovers(d);
     $('#checks').innerHTML = d.checks.map((c) => `<div class="check-item">
       <div class="check-key"><i></i>${esc(c.label)}</div>
       <div class="check-rule">${esc(c.rule)}</div>
@@ -750,7 +875,7 @@
     render();
   }).catch(() => {
     $('#meta').textContent = 'The data file could not be loaded.';
-    $('#rows').innerHTML = '<tr><td colspan="10" class="empty-state">The data file could not be loaded.</td></tr>';
+    $('#rows').innerHTML = '<tr><td colspan="12" class="empty-state">The data file could not be loaded.</td></tr>';
   });
 }
 </script>
