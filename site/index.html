@@ -361,7 +361,8 @@
         <option value="adj_sos">Strength of schedule</option>
         <option value="last10_form">Last-10-game form</option>
         <option value="adj_efg">Adjusted eFG% (shot quality)</option>
-        <option value="shots100">Shots per 100 possessions (shot volume)</option>
+        <option value="extra100">Extra chances created (OREB + forced TO)</option>
+        <option value="shots100">Net shot volume (shots per 100 possessions)</option>
       </select>
       <div class="sc-key"><span><i style="background:#2F8FE0"></i>Tournament team</span><span><i style="background:#F47B20"></i>Champion</span></div>
     </div>
@@ -372,12 +373,16 @@
   <section class="card" id="sc-shots-card">
     <div class="ov-header">
       <div class="ov-icon" style="background:#e8f2fc;color:var(--mm-blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div>
-      <div style="flex:1 1 320px"><div class="ov-title">Shot quality vs. shot volume</div><div class="ov-sub">Up is how well a team converts its shots (eFG%, adjusted for the defenses it faced). Right is how many shots it gets per 100 possessions: offensive rebounds add chances and turnovers throw them away. The top-right teams make the most of their chances and get the most of them.</div></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Shot quality vs. extra chances</div><div class="ov-sub">Up is how well a team converts its shots (eFG%, adjusted for the defenses it faced). Right is how many extra chances it gets. Top-right teams make the most of their opportunities and get the most of them. Switch the right axis between extra chances created (offensive rebounds plus turnovers forced) and net shot volume (offensive rebounds minus its own turnovers).</div></div>
     </div>
     <div class="sc-tools">
       <div class="seg2" role="group" aria-label="Which teams to plot">
         <button type="button" class="active" data-view="cur" aria-pressed="true">This season</button>
         <button type="button" data-view="hist" aria-pressed="false">2022–26 tournament teams</button>
+      </div>
+      <div class="seg2" role="group" aria-label="Right axis">
+        <button type="button" class="active" data-x="extra100" aria-pressed="true">Extra chances created</button>
+        <button type="button" data-x="shots100" aria-pressed="false">Net shot volume</button>
       </div>
       <div class="sc-key" id="sc-shots-key"></div>
     </div>
@@ -405,10 +410,11 @@
   const ord = (n) => { const v = Math.round(n), t = ['th','st','nd','rd'], m = v % 100; return v + (t[(m - 20) % 10] || t[m] || t[0]); };
   const yy = (y) => "'" + String(y).slice(2);
   const sgn = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
-  let S = null, view = 'cur';
+  let S = null, view = 'cur', xk = 'extra100';
   const ROUND = ['Out in first game', 'Round of 32', 'Sweet 16', 'Elite 8', 'Final Four', 'Title game', 'Champion'];
   const METRIC = {adj_net: ['Adjusted net efficiency', sgn], adj_off: ['Adjusted offense', (v) => v.toFixed(1)], adj_def: ['Adjusted defense', (v) => v.toFixed(1)],
-    adj_sos: ['Strength of schedule', sgn], last10_form: ['Last-10-game form', sgn], adj_efg: ['Adjusted eFG%', (v) => v.toFixed(1) + '%'], shots100: ['Shots per 100 possessions', (v) => v.toFixed(1)]};
+    adj_sos: ['Strength of schedule', sgn], last10_form: ['Last-10-game form', sgn], adj_efg: ['Adjusted eFG%', (v) => v.toFixed(1) + '%'], shots100: ['Net shot volume (shots per 100 poss.)', (v) => v.toFixed(1)],
+    extra100: ['Extra chances created per 100 poss.', (v) => v.toFixed(1)]};
 
   // Generic scatter: pts [{x, y, color, tri, r, label, tip, id}], with optional zone polygon, reference lines and quadrant text.
   function plot(el, o) {
@@ -483,23 +489,27 @@
     const key = $('#sc-shots-key');
     key.innerHTML = cur ? '<span><i style="background:#2F8FE0"></i>Top 25 in adjusted net</span><span><i style="background:#cbd5e1"></i>Rest of D1</span>'
       : '<span><i style="background:#F47B20"></i>Reached the Elite 8</span><span><i style="background:#94a3b8"></i>Out earlier</span>';
-    const pts = rows.filter((r) => r.adj_efg_p != null).map((r) => {
+    const XL = xk === 'extra100' ? ['Extra chances created', 'OREB + forced TO per 100 poss.'] : ['Net shot volume', 'shots per 100 poss. (OREB minus own TO)'];
+    const pts = rows.filter((r) => r.adj_efg_p != null && r[xk + '_p'] != null).map((r) => {
       const hi = cur ? r.rank <= 25 : r.wins >= 3;
-      return {x: r.shots100_p, y: r.adj_efg_p, color: hi ? (cur ? '#2F8FE0' : '#F47B20') : (cur ? '#cbd5e1' : '#94a3b8'), front: hi, op: hi ? .95 : .6, r: hi ? 5 : 3.6,
+      return {x: r[xk + '_p'], y: r.adj_efg_p, color: hi ? (cur ? '#2F8FE0' : '#F47B20') : (cur ? '#cbd5e1' : '#94a3b8'), front: hi, op: hi ? .95 : .6, r: hi ? 5 : 3.6,
         id: cur ? r.id : null, label: (cur ? r.rank <= 12 : r.wins >= 5) ? (cur ? r.team : `${r.team} ${yy(r.season)}`) : null, lp: cur ? 30 - r.rank : r.wins,
-        tip: `<b>${esc(r.team)}${cur ? '' : ' (' + r.season + ')'}</b><br>${cur ? '#' + r.rank + ' · ' + r.w + '-' + r.l : (r.seed ? r.seed + ' seed · ' : '') + esc(r.finish)}<br>Adj. eFG% ${r.adj_efg.toFixed(1)}% · ${ord(r.adj_efg_p)} pct<br>Shots per 100 poss. ${r.shots100.toFixed(1)} · ${ord(r.shots100_p)} pct${cur ? '<br>Click for the team profile' : ''}`};
+        tip: `<b>${esc(r.team)}${cur ? '' : ' (' + r.season + ')'}</b><br>${cur ? '#' + r.rank + ' · ' + r.w + '-' + r.l : (r.seed ? r.seed + ' seed · ' : '') + esc(r.finish)}<br>Adj. eFG% ${r.adj_efg.toFixed(1)}% · ${ord(r.adj_efg_p)} pct<br>${XL[0]}: ${r[xk].toFixed(1)} ${XL[1].split(' (')[0]} · ${ord(r[xk + '_p'])} pct${cur ? '<br>Click for the team profile' : ''}`};
     });
-    const sp = S.quad_split, qx = cur ? 50 : sp.volume_p, qy = cur ? 50 : sp.quality_p;
-    plot($('#sc-shots'), {pts, xd: [0, 100], yd: [0, 100], xlab: 'Shot volume: shots per 100 possessions, percentile among D1', xlabShort: 'Shot volume (percentile)', ylab: 'Shot quality: adjusted eFG% percentile', ylabShort: 'Shot quality (percentile)',
+    const sp = S.quad_split, qx = cur ? 50 : sp[xk + '_p'], qy = cur ? 50 : sp.quality_p;
+    plot($('#sc-shots'), {pts, xd: [0, 100], yd: [0, 100], xlab: `${XL[0]}: ${XL[1]}, percentile among D1`, xlabShort: `${XL[0]} (percentile)`, ylab: 'Shot quality: adjusted eFG% percentile', ylabShort: 'Shot quality (percentile)',
       refX: [{v: qx}], refY: [{v: qy}], quads: [{top: true, right: true, text: 'Efficient + extra chances', short: 'Both'}, {top: true, right: false, text: 'Efficient, few extra chances', short: 'Quality'},
         {top: false, right: true, text: 'Extra chances, inefficient', short: 'Volume'}, {top: false, right: false, text: 'Neither', short: 'Neither'}],
-      aria: `Scatterplot of shot quality against shot volume for ${pts.length} teams`});
-    const q = S.quadrants;
-    $('#sc-shots-facts').innerHTML = [['both', 'Top half of the field in both'], ['quality', 'Shot quality only'], ['volume', 'Shot volume only'], ['neither', 'Neither']]
+      aria: `Scatterplot of shot quality against ${XL[0].toLowerCase()} for ${pts.length} teams`});
+    const q = S.quadrants[xk];
+    $('#sc-shots-facts').innerHTML = [['both', 'Top half of the field in both'], ['quality', 'Shot quality only'], ['volume', XL[0] + ' only'], ['neither', 'Neither']]
       .map(([k, t]) => `<div class="sc-fact"><b class="num">${q[k].elite8_pct}%</b><span>${t}: reached the Elite 8 (${q[k].teams} teams)</span></div>`).join('');
     $('#sc-shots-note').textContent = cur
       ? 'Lines mark the D1 average on each axis. The boxes above show how 2022–2026 tournament teams in each corner fared, splitting the tournament field at its own middle; switch to the tournament view to see them.'
-      : 'Lines split the 340 tournament teams at their own middle on each axis, so each corner holds a similar number of teams. Shot volume adds almost exactly offensive rebounds minus turnovers per 100 possessions.';
+      : 'Lines split the 340 tournament teams at their own middle on each axis, so each corner holds a similar number of teams.';
+    $('#sc-shots-note').textContent += xk === 'extra100'
+      ? ' In 2022–2026, offensive rebounding helped tournament teams, but forcing lots of turnovers did not: compare with Net shot volume, which separates teams more sharply.'
+      : ' Net shot volume rises with offensive rebounds and falls with a team\'s own turnovers; in 2022–2026 it separated tournament teams more sharply than extra chances created.';
   }
 
   function drawTrap() {
@@ -521,8 +531,8 @@
   const drawAll = () => { if (!S || $('#scatterplots').hidden) return; drawWins(); drawShots(); drawTrap(); };
   $('#sc-metric').addEventListener('change', drawWins);
   document.querySelectorAll('.seg2 button').forEach((b) => b.addEventListener('click', () => {
-    view = b.dataset.view;
-    document.querySelectorAll('.seg2 button').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    if (b.dataset.view) view = b.dataset.view; else xk = b.dataset.x;
+    b.parentElement.querySelectorAll('button').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
     drawShots();
   }));
   let lastW = 0; const ro = new ResizeObserver(() => { const w = $('#scatterplots').clientWidth; if (w && Math.abs(w - lastW) > 4) { lastW = w; drawAll(); } });
