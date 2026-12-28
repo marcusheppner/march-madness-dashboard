@@ -71,7 +71,7 @@ cur = g[g.season == stamp["current_season"]].copy().sort_values("adj_net", ascen
 cur["rank"] = range(1, len(cur) + 1)
 r1 = lambda v: None if pd.isna(v) else round(float(v), 1)
 teams = [{
-    "rank": int(t["rank"]), "team": t["name"], "w": int(t.wins), "l": int(t.losses),
+    "id": int(t.team_id), "rank": int(t["rank"]), "team": t["name"], "w": int(t.wins), "l": int(t.losses),
     "net": r1(t.adj_net), "net_p": r1(t.adj_net_pctl),
     "off": r1(t.adj_off), "off_p": r1(t.adj_off_pctl),
     "def": r1(t.adj_def), "def_p": r1(t.adj_def_pctl),
@@ -86,3 +86,120 @@ out = {"updated": stamp["latest_game_date"], "season": stamp["current_season"],
        "checks": checks_out, "history_all": all5, "teams": teams}
 (SITE / "data" / "contenders.json").write_text(json.dumps(out, separators=(",", ":")))
 print(f"{len(teams)} teams; checks:", [(c["label"], c["champions"], c["final_four"]) for c in checks_out], all5)
+
+
+# ---------- "Looks like": most similar past tournament teams ----------
+# Compared on standardized scores within each season (z-scores among D1 teams), which keep
+# elite-vs-good gaps that percentiles squeeze together at the top and line up different eras.
+SIM = {"adj_net": 4, "adj_off": 2, "adj_def": 2, "adj_sos": 1, "tempo": 1, "efg_pct": 1, "tov_pct": 1, "oreb_pct": 1,
+       "ft_rate": .5, "opp_efg_pct": 1, "opp_tov_pct": 1, "dreb_pct": .5, "fg3_rate": 1}
+FLIP = {"adj_def", "tov_pct", "opp_efg_pct"}   # lower is better: flip so higher z = better everywhere
+for k in SIM:
+    z = g.groupby("season")[k].transform(lambda x: (x - x.mean()) / x.std())
+    g[k + "_z"] = -z if k in FLIP else z
+hist = g[g.made_ncaa == True]
+cur = cur.join(g[[k + "_z" for k in SIM]])
+hp = hist[[k + "_z" for k in SIM]].to_numpy(float)
+w = np.array(list(SIM.values()))
+hist_meta = hist[["season", "name", "finish", "bracket_wins"]].copy()
+hist_meta["seed"] = hist["seed"] if "seed" in hist else np.nan
+
+
+def matches(row, k=3):
+    v = row[[m + "_z" for m in SIM]].to_numpy(float)
+    d = np.sqrt((((hp - v) ** 2) * w).sum(axis=1) / w.sum())   # weighted RMS distance, in standard deviations
+    idx = np.argsort(d)[:k]
+    return [{"team": hist_meta.iloc[i]["name"], "season": int(hist_meta.iloc[i].season),
+             "finish": hist_meta.iloc[i].finish, "wins": int(hist_meta.iloc[i].bracket_wins),
+             "seed": None if pd.isna(hist_meta.iloc[i].seed) else int(hist_meta.iloc[i].seed),
+             "sim": round(max(0.0, 100 - 40 * float(d[i])), 1)} for i in idx]
+
+
+cur_matches = {int(r.team_id): matches(r) for _, r in cur.iterrows()}
+for t in teams:
+    t["like"] = cur_matches[t["id"]][0]
+out["teams"] = teams
+(SITE / "data" / "contenders.json").write_text(json.dumps(out, separators=(",", ":")))
+
+# ---------- per-team profile files ----------
+PROFILE_GROUPS = [
+    ("Overall", [("adj_net", "Adjusted net efficiency", "+"), ("adj_off", "Adjusted offense", ""), ("adj_def", "Adjusted defense", ""),
+                 ("adj_sos", "Strength of schedule", "+"), ("last10_form", "Last-10-game form", "+"), ("win_pct", "Win %", "%")]),
+    ("Shooting", [("efg_pct", "Effective FG%", "%"), ("fg3_pct", "3-point %", "%"), ("fg3_rate", "3-point attempt rate", "%"),
+                  ("ft_pct", "Free throw %", "%"), ("ft_rate", "Free throw rate", "%"), ("ast_rate", "Assist rate", "%")]),
+    ("Possessions", [("tov_pct", "Turnover rate", "%"), ("opp_tov_pct", "Forced turnover rate", "%"), ("oreb_pct", "Offensive rebound %", "%"),
+                     ("dreb_pct", "Defensive rebound %", "%")]),
+    ("Defense", [("opp_efg_pct", "Opponent eFG%", "%"), ("opp_fg3_pct", "Opponent 3-point %", "%"), ("opp_ft_rate", "Opponent FT rate", "%")]),
+    ("Style", [("tempo", "Tempo (possessions/game)", ""), ("top5_min_share", "Top-5 minutes share", "%"),
+               ("top_scorer_pts_share", "Top scorer's share of points", "%")]),
+]
+season = stamp["current_season"]
+ranks = cur.set_index("team_id")["rank"]
+adj_net = cur.set_index("team_id").adj_net
+
+tg = pd.read_parquet(D / "team_games" / f"team_games_{season}.parquet")
+tg = tg[(tg.game_type != "other_postseason") | True].sort_values("game_date")
+opp_name = (pd.read_parquet(D / "team_games", columns=["team_id", "team_location"])
+            .drop_duplicates("team_id").set_index("team_id").team_location)
+
+pg = pd.read_parquet(D / "player_games" / f"player_games_{season}.parquet")
+num_cols = ["minutes", "points", "field_goals_made", "field_goals_attempted", "three_point_field_goals_made",
+            "three_point_field_goals_attempted", "free_throws_made", "free_throws_attempted", "rebounds", "assists",
+            "steals", "blocks", "turnovers"]
+for c in num_cols:
+    pg[c] = pd.to_numeric(pg[c], errors="coerce").fillna(0)
+pg = pg[(pg.game_type == "regular_season") & (pg.did_not_play != True) & (pg.minutes > 0)]
+pl = pg.groupby(["team_id", "athlete_id"]).agg(
+    player=("player", "last"), pos=("pos", "last"), gp=("game_id", "nunique"),
+    **{c: (c, "sum") for c in num_cols}).reset_index()
+team_min = pg.groupby("team_id").minutes.sum() / 5          # minutes the team played
+pl["pct_min"] = 100 * pl.minutes / pl.team_id.map(team_min)
+pl["mpg"] = pl.minutes / pl.gp
+pl["ppg"], pl["rpg"], pl["apg"] = pl.points / pl.gp, pl.rebounds / pl.gp, pl.assists / pl.gp
+pl["spg"], pl["bpg"] = pl.steals / pl.gp, pl.blocks / pl.gp
+pl["ts_pct"] = 100 * pl.points / (2 * (pl.field_goals_attempted + 0.44 * pl.free_throws_attempted)).replace(0, np.nan)
+pl["fg3_pct"] = 100 * pl.three_point_field_goals_made / pl.three_point_field_goals_attempted.replace(0, np.nan)
+pl["d1"] = pl.team_id.isin(cur.team_id)
+QUALIFY = 35.0   # % of team minutes needed for a player percentile
+pl["qualified"] = pl.d1 & (pl.pct_min >= QUALIFY)
+q = pl[pl.qualified]
+PSTATS = ["ppg", "rpg", "apg", "spg", "bpg", "ts_pct", "fg3_pct"]
+for c in PSTATS:
+    base = q if c != "fg3_pct" else q[q.three_point_field_goals_attempted >= q.gp]   # 1+ three per game
+    pl[c + "_p"] = np.nan
+    pl.loc[base.index, c + "_p"] = base[c].rank(pct=True).mul(100)
+pl.loc[~pl.qualified, [c + "_p" for c in PSTATS]] = np.nan
+
+(SITE / "data" / "teams").mkdir(exist_ok=True)
+for _, r in cur.iterrows():
+    tid = int(r.team_id)
+    groups = [{"name": gname, "stats": [{"key": k, "label": lab, "fmt": f,
+                                          "v": None if pd.isna(r.get(k)) else round(float(r[k]) * (100 if f == "%" and k not in ("win_pct",) and abs(r[k]) <= 1.5 else 1), 1),
+                                          "p": r1(r.get(k + "_pctl"))} for k, lab, f in stats]} for gname, stats in PROFILE_GROUPS]
+    for gr in groups:
+        for st in gr["stats"]:
+            if st["key"] == "win_pct" and st["v"] is not None:
+                st["v"] = round(float(r.win_pct) * 100, 1)
+    games = []
+    for _, gm in tg[tg.team_id == tid].iterrows():
+        oid = int(gm.opponent_id) if not pd.isna(gm.opponent_id) else None
+        d1opp = oid in adj_net.index
+        margin = 100 * (gm.pts / gm.poss - gm.opp_pts / gm.opp_poss) if gm.poss and gm.opp_poss else None
+        games.append({"date": str(gm.game_date)[:10], "opp": opp_name.get(oid, gm.opponent),
+                      "opp_rank": int(ranks[oid]) if d1opp else None,
+                      "site": "N" if gm.neutral_site == True else ("H" if gm.home_away == "home" else "A"),
+                      "pts": int(gm.pts), "opp_pts": int(gm.opp_pts), "win": bool(gm.win),
+                      "adj": round(margin + float(adj_net[oid]), 1) if (margin is not None and d1opp) else None,
+                      "type": gm.game_type})
+    roster = []
+    for _, pr in pl[pl.team_id == tid].sort_values("minutes", ascending=False).iterrows():
+        roster.append({"name": pr.player, "pos": None if pd.isna(pr.pos) else pr.pos, "gp": int(pr.gp),
+                       "pct_min": round(pr.pct_min, 1), "mpg": round(pr.mpg, 1), "q": bool(pr.qualified),
+                       **{c: (None if pd.isna(pr[c]) else round(float(pr[c]), 1)) for c in PSTATS},
+                       **{c + "_p": (None if pd.isna(pr[c + "_p"]) else round(float(pr[c + "_p"]))) for c in PSTATS}})
+    prof = {"id": tid, "team": r["name"], "rank": int(r["rank"]), "w": int(r.wins), "l": int(r.losses),
+            "checks": [c["id"] for c in CHECKS if r["chk_" + c["id"]]], "groups": groups,
+            "games": games, "roster": roster, "qualify": QUALIFY, "like": cur_matches[tid],
+            "updated": stamp["latest_game_date"], "season": season}
+    (SITE / "data" / "teams" / f"{tid}.json").write_text(json.dumps(prof, separators=(",", ":")))
+print("profiles written:", len(cur), "| qualified players:", int(pl.qualified.sum()))

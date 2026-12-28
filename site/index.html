@@ -234,6 +234,11 @@
   .dots { display: flex; gap: 4px; }
   .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--mm-orange); }
   .dots i.on { background: var(--mm-orange); }
+  .team-link { font: inherit; font-weight: 700; color: #0f172a; background: none; border: 0; padding: 4px 0; min-height: 32px; cursor: pointer; text-align: left; }
+  .team-link:hover { color: var(--mm-blue); text-decoration: underline; }
+  .like { display: grid; line-height: 1.25; } .like b { font-weight: 600; font-size: .84rem; color: #0f172a; }
+  .like-fin { font-size: .74rem; color: #64748b; } .like-fin.deep { color: #b4530f; font-weight: 600; }
+  .data-table tbody tr { cursor: pointer; }
   .empty-state { text-align: center; padding: 40px; color: #64748b; font-size: .95rem; }
   .scale-key { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: #64748b; margin-left: auto; }
   .scale-key span { display: block; width: 110px; height: 9px; border-radius: 99px; background: linear-gradient(90deg, var(--pct-lo), var(--pct-mid), var(--pct-hi)); }
@@ -243,7 +248,7 @@
   <section class="card" id="table-card" style="position:relative">
     <div class="ov-header" style="flex-wrap:wrap">
       <div class="ov-icon" style="background:#e8f2fc;color:var(--mm-blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-      <div><div class="ov-title">Team rankings</div><div class="ov-sub">Opponent-adjusted ratings with each team's percentile among D1 this season. Click a column to sort; hover a cell for details.</div></div>
+      <div><div class="ov-title">Team rankings</div><div class="ov-sub">Opponent-adjusted ratings with each team's percentile among D1 this season. Click a team for its full profile, a column to sort, or hover a cell for details.</div></div>
       <div class="scale-key" aria-hidden="true">Poor<span></span>Great</div>
     </div>
     <div class="table-wrap">
@@ -258,14 +263,183 @@
           <th data-k="sos_p" tabindex="0" title="Average adjusted net rating of opponents">Schedule</th>
           <th data-k="form_p" tabindex="0" title="Opponent-adjusted margin per 100 possessions, last 10 games">Last 10</th>
           <th data-k="nchk" tabindex="0">Checks</th>
+          <th data-k="like_sim" tabindex="0" title="The most statistically similar tournament team from 2022-2026, compared on quality and style">Looks like</th>
         </tr></thead>
-        <tbody id="rows"><tr><td colspan="9" class="empty-state">Loading teams…</td></tr></tbody>
+        <tbody id="rows"><tr><td colspan="10" class="empty-state">Loading teams…</td></tr></tbody>
       </table>
     </div>
     <p class="card-note">Ratings use every D1 game this season (ESPN data via the SportsDataverse project) and refresh every morning. Red means better than most of D1, blue worse, gray average; defense is flipped so red always means good. Early in the season, "Last 10" is close to the full season and ratings still move.</p>
     <div class="tip" id="tip"></div>
   </section>
 </main>
+
+<style>
+  .profile { border: 0; padding: 0; background: transparent; width: min(1000px, 100% - 24px); max-width: 1000px; max-height: calc(100dvh - 24px); margin: 12px auto; overflow: auto; border-radius: 14px; }
+  .profile::backdrop { background: rgba(3,10,22,.72); }
+  .profile-page { background: white; border-radius: 14px; overflow: hidden; }
+  .profile-hero { background: linear-gradient(135deg, var(--mm-navy-dk) 0%, var(--mm-navy) 60%, #12407a 100%); color: white; padding: 28px 32px; position: relative; }
+  .profile-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: 1.3rem; cursor: pointer; }
+  .profile-close:hover { border-color: var(--mm-orange); color: var(--mm-orange); }
+  .profile-uni { font-family: var(--mm-font-serif); font-size: 1.8rem; font-weight: 700; letter-spacing: -.4px; line-height: 1.15; padding-right: 48px; }
+  .profile-prog-name { font-size: .95rem; color: rgba(255,255,255,.75); margin-top: 6px; }
+  .profile-hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .profile-badge { padding: 4px 13px; border-radius: 99px; font-size: .75rem; font-weight: 600; border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.9); white-space: nowrap; }
+  .profile-badge.accent { background: rgba(244,123,32,.28); border-color: var(--mm-orange); }
+  .profile-badge.off { opacity: .5; text-decoration: line-through; }
+  .profile-body { padding: 26px 32px 32px; }
+  .profile-section-title { font-size: .78rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 12px; }
+  .profile-divider { border: 0; border-top: 1px solid #e2e8f0; margin: 26px 0; }
+  .p-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 32px; }
+  .p-group h4 { font-size: .88rem; color: #0f172a; margin: 0 0 8px; }
+  .pbar { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 54px; align-items: center; gap: 10px; padding: 4px 0; font-size: .84rem; color: #334155; }
+  .pbar-track { position: relative; height: 8px; background: #edf0f4; border-radius: 99px; }
+  .pbar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+  .pbar-dot { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; display: grid; place-items: center; font-size: .68rem; font-weight: 700; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .pbar-val { text-align: right; font-weight: 600; color: #0f172a; }
+  .like-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .like-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; background: #f8fafc; }
+  .like-card .nm { font-weight: 700; color: #0f172a; font-size: 1rem; }
+  .like-card .fn { font-size: .84rem; color: #475569; margin-top: 2px; }
+  .like-card .fn.deep { color: #b4530f; font-weight: 600; }
+  .like-meter { height: 6px; background: #e2e8f0; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+  .like-meter i { display: block; height: 100%; background: var(--mm-blue); border-radius: 99px; }
+  .like-card small { display: block; font-size: .74rem; color: #64748b; margin-top: 5px; }
+  .trend { position: relative; }
+  .trend svg { display: block; width: 100%; height: 220px; }
+  .trend text { font-size: 11px; fill: #64748b; font-family: var(--mm-font-sans); }
+  .trend-key { display: flex; gap: 16px; flex-wrap: wrap; font-size: .78rem; color: #64748b; margin-top: 6px; }
+  .trend-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .trend-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .p-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .p-table th { text-align: left; padding: 8px 10px; background: #f8fafc; color: #475569; font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  .p-table td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; color: #1e293b; }
+  .p-table td.r, .p-table th.r { text-align: right; }
+  .p-table .W { color: #15803d; font-weight: 700; } .p-table .L { color: #b91c1c; font-weight: 700; }
+  .p-table .muted { color: #94a3b8; }
+  .p-table .pc { display: inline-block; min-width: 44px; padding: 2px 6px; border-radius: 6px; text-align: center; font-weight: 600; }
+  .p-note { font-size: .78rem; color: #64748b; margin-top: 8px; }
+  .p-loading { padding: 60px; text-align: center; color: #64748b; background: #fff; border-radius: 14px; }
+  .ptip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; border-radius: 8px; padding: 6px 9px; font-size: .78rem; line-height: 1.4; display: none; white-space: nowrap; z-index: 3; }
+  @media (max-width: 640px) { .profile-hero, .profile-body { padding-left: 18px; padding-right: 18px; } .profile-uni { font-size: 1.45rem; } }
+</style>
+<dialog class="profile" id="profile" aria-labelledby="p-name">
+  <div id="p-content"><div class="p-loading">Loading team…</div></div>
+</dialog>
+
+<script>
+{
+  const dlg = document.getElementById('profile'), box = document.getElementById('p-content');
+  const CHECK_LABELS = {elite: 'Elite overall', balanced: 'Balanced', tested: 'Battle-tested', form: 'In form', trapezoid: 'In the trapezoid'};
+  const cache = {};
+  const fmtVal = (s) => s.v == null ? '–' : (s.fmt === '+' ? (s.v > 0 ? '+' : '') + s.v.toFixed(1) : s.fmt === '%' ? s.v.toFixed(1) + '%' : s.v.toFixed(1));
+
+  function bars(groups) {
+    const {shade, esc} = window.MM;
+    return groups.map((g) => `<div class="p-group"><h4>${esc(g.name)}</h4>${g.stats.map((s) => {
+      if (s.p == null) return '';
+      const c = shade(s.p);
+      return `<div class="pbar"><span>${esc(s.label)}</span>
+        <span class="pbar-track"><span class="pbar-fill" style="width:${s.p}%;background:${c.bg}"></span><span class="pbar-dot num" style="left:${s.p}%;background:${c.bg};color:${c.fg}">${Math.round(s.p)}</span></span>
+        <span class="pbar-val num">${fmtVal(s)}</span></div>`;
+    }).join('')}</div>`).join('');
+  }
+
+  function trend(el, games) {
+    const g = games.filter((x) => x.adj != null);
+    if (g.length < 2) { el.innerHTML = '<p class="p-note">Not enough games against D1 opponents yet.</p>'; return; }
+    const W = el.clientWidth || 600, H = 220, M = {t: 14, r: 12, b: 26, l: 36};
+    const ys = g.map((x) => x.adj), lo = Math.min(0, ...ys) - 5, hi = Math.max(...ys) + 5;
+    const x = (i) => M.l + (i + 0.5) * (W - M.l - M.r) / g.length;
+    const y = (v) => M.t + (hi - v) / (hi - lo) * (H - M.t - M.b);
+    const roll = g.map((_, i) => { const w = g.slice(Math.max(0, i - 4), i + 1); return w.reduce((a, b) => a + b.adj, 0) / w.length; });
+    const step = Math.ceil((hi - lo) / 5 / 10) * 10 || 10;
+    let ticks = ''; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? '#94a3b8' : '#eef1f5'}"/><text x="${M.l - 6}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${v}</text>`;
+    const every = Math.ceil(g.length / (W < 500 ? 4 : 8));
+    const dates = g.map((d, i) => i % every ? '' : `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${new Date(d.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'})}</text>`).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Opponent-adjusted margin in each of ${g.length} games, with a 5-game rolling average">
+      ${ticks}${dates}
+      <polyline points="${roll.map((v, i) => `${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="#2F8FE0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${g.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.adj)}" r="5" fill="${d.win ? '#F47B20' : '#fff'}" stroke="${d.win ? '#fff' : '#94a3b8'}" stroke-width="${d.win ? 1.5 : 2}" data-i="${i}"/>`).join('')}
+    </svg><div class="ptip"></div>`;
+    const tip = el.querySelector('.ptip');
+    el.querySelector('svg').addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect(), mx = (e.clientX - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(g.length - 1, Math.round((mx - M.l) / ((W - M.l - M.r) / g.length) - 0.5)));
+      const d = g[i];
+      tip.textContent = `${d.win ? 'W' : 'L'} ${d.pts}-${d.opp_pts} ${d.site === 'A' ? 'at' : d.site === 'N' ? 'vs' : 'vs'} ${d.opp}${d.opp_rank ? ' (#' + d.opp_rank + ')' : ''} · adj. ${d.adj > 0 ? '+' : ''}${d.adj}`;
+      tip.style.display = 'block';
+      tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, x(i) * r.width / W - tip.offsetWidth / 2)) + 'px';
+      tip.style.top = Math.max(0, y(d.adj) * r.height / H - 38) + 'px';
+    });
+    el.querySelector('svg').addEventListener('pointerleave', () => (tip.style.display = 'none'));
+  }
+
+  function draw(p) {
+    const {esc, ord, shade, yy, deep} = window.MM;
+    const pc = (v, pctl, suf = '') => v == null ? '<span class="muted">–</span>' : pctl == null ? `${v.toFixed(1)}${suf}` : (() => { const c = shade(pctl); return `<span class="pc num" style="background:${c.bg};color:${c.fg}" title="${ord(pctl)} percentile">${v.toFixed(1)}${suf}</span>`; })();
+    const site = (s) => s === 'H' ? 'Home' : s === 'A' ? 'Away' : 'Neutral';
+    box.innerHTML = `<div class="profile-page">
+      <div class="profile-hero">
+        <button class="profile-close" type="button" aria-label="Close profile">×</button>
+        <div class="profile-uni" id="p-name">${esc(p.team)}</div>
+        <div class="profile-prog-name num">#${p.rank} in adjusted net efficiency · ${p.w}-${p.l} · ${p.season - 1}-${String(p.season).slice(2)} season</div>
+        <div class="profile-hero-badges">${Object.entries(CHECK_LABELS).map(([k, lab]) => `<span class="profile-badge ${p.checks.includes(k) ? 'accent' : 'off'}">${p.checks.includes(k) ? '✓ ' : ''}${lab}</span>`).join('')}</div>
+      </div>
+      <div class="profile-body">
+        <div class="profile-section-title">Looks like</div>
+        <div class="like-grid">${p.like.map((l, i) => `<div class="like-card">
+          <div class="nm">${i === 0 ? 'Closest: ' : ''}${esc(l.team)} ${yy(l.season)}</div>
+          <div class="fn ${deep(l) ? 'deep' : ''}">${l.seed ? l.seed + ' seed · ' : ''}${esc(l.finish)}</div>
+          <div class="like-meter"><i style="width:${l.sim}%"></i></div><small class="num">Match score ${l.sim} / 100</small></div>`).join('')}</div>
+        <p class="p-note">The 2022–2026 tournament teams whose pre-tournament numbers were closest to ${esc(p.team)}'s, weighing overall quality most, then offense, defense, schedule and style. A similar profile is not a prediction: it shows how teams built like this have fared.</p>
+        <hr class="profile-divider">
+        <div class="profile-section-title">Percentile profile</div>
+        <div class="p-grid">${bars(p.groups)}</div>
+        <p class="p-note">Each bar is the team's percentile among all D1 teams this season (100 = best). Stats where lower is better, like turnover rate and defense, are flipped so a longer red bar is always good. Tempo shows pace, not quality.</p>
+        <hr class="profile-divider">
+        <div class="profile-section-title">Game-by-game form</div>
+        <div class="trend" id="p-trend"></div>
+        <div class="trend-key"><span><i style="background:#F47B20"></i>Win</span><span><i style="border:2px solid #94a3b8;background:#fff"></i>Loss</span><span><i style="background:#2F8FE0;border-radius:2px;height:3px;width:16px"></i>5-game average</span><span>Each dot: margin per 100 possessions plus the opponent's rating</span></div>
+        <hr class="profile-divider">
+        <div class="profile-section-title">Schedule</div>
+        <div class="table-wrap"><table class="p-table"><thead><tr><th>Date</th><th>Opponent</th><th>Site</th><th>Result</th><th class="r">Adj. margin</th></tr></thead><tbody>
+          ${p.games.map((g) => `<tr><td class="num">${new Date(g.date + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'})}</td>
+            <td>${esc(g.opp)} ${g.opp_rank ? `<span class="muted num">#${g.opp_rank}</span>` : '<span class="muted">non-D1</span>'}</td><td>${site(g.site)}</td>
+            <td class="num"><span class="${g.win ? 'W' : 'L'}">${g.win ? 'W' : 'L'}</span> ${g.pts}-${g.opp_pts}</td>
+            <td class="r num">${g.adj == null ? '<span class="muted">–</span>' : (g.adj > 0 ? '+' : '') + g.adj.toFixed(1)}</td></tr>`).join('')}
+        </tbody></table></div>
+        <hr class="profile-divider">
+        <div class="profile-section-title">Roster</div>
+        <div class="table-wrap"><table class="p-table"><thead><tr><th>Player</th><th>Pos</th><th class="r">GP</th><th class="r">MPG</th><th class="r">% Min</th><th class="r">PPG</th><th class="r">RPG</th><th class="r">APG</th><th class="r">TS%</th><th class="r">3P%</th></tr></thead><tbody>
+          ${p.roster.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td class="muted">${esc(r.pos || '')}</td><td class="r num">${r.gp}</td><td class="r num">${r.mpg.toFixed(1)}</td>
+            <td class="r num ${r.q ? '' : 'muted'}">${r.pct_min.toFixed(0)}%</td>
+            <td class="r num">${pc(r.ppg, r.ppg_p)}</td><td class="r num">${pc(r.rpg, r.rpg_p)}</td><td class="r num">${pc(r.apg, r.apg_p)}</td>
+            <td class="r num">${pc(r.ts_pct, r.ts_pct_p, '%')}</td><td class="r num">${pc(r.fg3_pct, r.fg3_pct_p, '%')}</td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="p-note">Shading shows each player's percentile among D1 players who have played at least ${p.qualify}% of their team's minutes; players below that show their stats without shading. 3P% is shaded only for players taking at least one three per game.</p>
+      </div></div>`;
+    box.querySelector('.profile-close').addEventListener('click', closeTeam);
+    requestAnimationFrame(() => trend(box.querySelector('#p-trend'), p.games));
+  }
+
+  window.openTeam = (id, push = true) => {
+    box.innerHTML = '<div class="p-loading">Loading team…</div>';
+    if (!dlg.open) dlg.showModal();
+    if (push && location.hash !== '#team-' + id) history.pushState(null, '', '#team-' + id);
+    const go = (p) => { draw(p); dlg.scrollTop = 0; };
+    if (cache[id]) return go(cache[id]);
+    fetch(`data/teams/${id}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); })
+      .then((p) => { cache[id] = p; go(p); })
+      .catch(() => { box.innerHTML = '<div class="p-loading">This team\'s profile could not be loaded. <button class="profile-close" type="button" style="position:static;color:#0f172a;border-color:#cbd5e1;margin-left:8px">×</button></div>'; box.querySelector('button').addEventListener('click', closeTeam); });
+  };
+  function closeTeam() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', () => { if (location.hash.startsWith('#team-')) history.pushState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeTeam(); });
+  const fromHash = () => { const m = location.hash.match(/^#team-(\d+)$/); if (m) window.openTeam(+m[1], false); else closeTeam(); };
+  window.addEventListener('popstate', fromHash);
+  if (/^#team-\d+$/.test(location.hash)) setTimeout(fromHash, 0);
+}
+</script>
 
 <script>
 {
@@ -289,10 +463,18 @@
     return `<td class="p"><span class="pct num" style="background:${s.bg};color:${s.fg}" data-tip="${k}"><b>${vs}</b><small>${ord(p)}</small></span></td>`;
   }
 
+  const yy = (y) => "'" + String(y).slice(2);
+  const deep = (l) => l && l.wins >= 4;
+  function likeCell(l) {
+    if (!l) return '–';
+    return `<span class="like" data-tip="like"><b>${esc(l.team)} ${yy(l.season)}</b><span class="like-fin ${deep(l) ? 'deep' : ''}">${l.seed ? l.seed + ' seed · ' : ''}${esc(l.finish)}</span></span>`;
+  }
+  window.MM = {esc, ord, shade, yy, deep};
+
   function render() {
     if (!D) return;
     const q = $('#q').value.trim().toLowerCase();
-    let rows = D.teams.map((t) => ({...t, nchk: t.checks.length}));
+    let rows = D.teams.map((t) => ({...t, nchk: t.checks.length, like_sim: t.like ? t.like.wins : -1}));
     if (q) rows = rows.filter((t) => t.team.toLowerCase().includes(q));
     else if (filter === 'top50') rows = rows.filter((t) => t.rank <= 50);
     else if (filter === 'c4') rows = rows.filter((t) => t.nchk >= 4);
@@ -304,11 +486,12 @@
     $('#count').innerHTML = `Showing <strong>${rows.length}</strong> of ${D.teams.length} teams`;
     $('#rows').innerHTML = rows.length ? rows.map((t) => `<tr data-team="${esc(t.team)}">
       <td class="rk num">${t.rank}</td>
-      <td class="team">${esc(t.team)}</td>
+      <td class="team"><button class="team-link" type="button" data-open="${t.id}">${esc(t.team)}</button></td>
       <td class="rec num">${t.w}-${t.l}</td>
       ${COLS.map(([k, , sg]) => cell(t, k, sg)).join('')}
       <td><span class="dots" data-tip="checks" aria-label="${t.nchk} of 5 checks">${D.checks.map((c) => `<i class="${t.checks.includes(c.id) ? 'on' : ''}"></i>`).join('')}</span></td>
-    </tr>`).join('') : '<tr><td colspan="9" class="empty-state">No teams match.</td></tr>';
+      <td>${likeCell(t.like)}</td>
+    </tr>`).join('') : '<tr><td colspan="10" class="empty-state">No teams match.</td></tr>';
   }
 
   function sortBy(k) {
@@ -330,13 +513,20 @@
     render();
   }));
   $('#q').addEventListener('input', render);
+  $('#rows').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open]') || e.target.closest('tr')?.querySelector('[data-open]');
+    if (b && window.openTeam) window.openTeam(+b.dataset.open);
+  });
 
   const tip = $('#tip'), card = $('#table-card');
   card.addEventListener('pointerover', (e) => {
     const el = e.target.closest('[data-tip]'); if (!el || !D) { tip.style.display = 'none'; return; }
     const t = D.teams.find((x) => x.team === el.closest('tr').dataset.team); if (!t) return;
     const k = el.dataset.tip;
-    if (k === 'checks') {
+    if (k === 'like') {
+      const l = t.like;
+      tip.innerHTML = `<b>${esc(t.team)} looks most like ${esc(l.team)} (${l.season})</b><br>${l.seed ? l.seed + ' seed, ' : ''}${esc(l.finish).toLowerCase()}<br>Match score ${l.sim} of 100. Click the team for its top 3 matches.`;
+    } else if (k === 'checks') {
       tip.innerHTML = `<b>${esc(t.team)}</b><br>` + D.checks.map((c) => `${t.checks.includes(c.id) ? '●' : '○'} ${esc(c.label)}`).join('<br>');
     } else {
       const label = COLS.find((c) => c[0] === k)[1];
@@ -372,7 +562,7 @@
     render();
   }).catch(() => {
     $('#meta').textContent = 'The data file could not be loaded.';
-    $('#rows').innerHTML = '<tr><td colspan="9" class="empty-state">The data file could not be loaded.</td></tr>';
+    $('#rows').innerHTML = '<tr><td colspan="10" class="empty-state">The data file could not be loaded.</td></tr>';
   });
 }
 </script>
