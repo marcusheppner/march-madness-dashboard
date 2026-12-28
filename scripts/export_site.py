@@ -239,3 +239,52 @@ for _, r in cur.iterrows():
             "updated": stamp["latest_game_date"], "season": season}
     (SITE / "data" / "teams" / f"{tid}.json").write_text(json.dumps(prof, separators=(",", ":")))
 print("profiles written:", len(cur), "| qualified players:", int(pl.qualified.sum()))
+
+
+# ---------- scatterplots tab: site/data/scatter.json ----------
+# Shot quality (opponent-adjusted eFG%) and shot volume (shot attempts per 100 possessions,
+# which equals 100 + offensive rebounds minus turnovers per 100 possessions, almost exactly).
+tg_all = pd.read_parquet(D / "team_games")
+d1_all = g[["season", "team_id"]]
+rg = d1_regular_games(tg_all, d1_all)
+def_efg = (rg.groupby(["season", "team_id"])[["opp_fgm", "opp_fg3m", "opp_fga"]].sum()
+           .pipe(lambda x: (x.opp_fgm + 0.5 * x.opp_fg3m) / x.opp_fga).rename("def_efg").reset_index())
+lg_efg = rg.groupby("season")[["fgm", "fg3m", "fga"]].sum().pipe(lambda x: (x.fgm + 0.5 * x.fg3m) / x.fga)
+rg = rg.merge(def_efg.rename(columns={"team_id": "opponent_id", "def_efg": "opp_def_efg"}), on=["season", "opponent_id"])
+sq = rg.groupby(["season", "team_id"]).agg(fgm=("fgm", "sum"), fg3m=("fg3m", "sum"), fga=("fga", "sum"), fta=("fta", "sum"),
+                                         poss=("poss", "sum"), opp_def=("opp_def_efg", "mean")).reset_index()
+sq["adj_efg"] = 100 * ((sq.fgm + 0.5 * sq.fg3m) / sq.fga - (sq.opp_def - sq.season.map(lg_efg)))
+sq["shots100"] = 100 * (sq.fga + 0.44 * sq.fta) / sq.poss
+for c in ("adj_efg", "shots100"):
+    sq[c + "_p"] = sq.groupby("season")[c].rank(pct=True).mul(100)
+g2 = g.merge(sq[["season", "team_id", "adj_efg", "shots100", "adj_efg_p", "shots100_p"]], on=["season", "team_id"], how="left")
+h2 = g2[g2.made_ncaa == True]
+c2 = g2[g2.season == stamp["current_season"]].merge(cur[["team_id", "rank", "conf"]], on="team_id")
+
+f1 = lambda v: None if pd.isna(v) else round(float(v), 1)
+HIST_KEYS = ["adj_net", "adj_off", "adj_def", "adj_sos", "last10_form", "adj_efg", "shots100"]
+hist_rows = [{"team": r["name"], "season": int(r.season), "seed": None if pd.isna(r.seed) else int(r.seed),
+              "finish": r.finish, "wins": int(r.bracket_wins),
+              **{k: f1(r[k]) for k in HIST_KEYS}, **{k + "_p": f1(r[k + "_pctl"] if k + "_pctl" in r else r[k + "_p"]) for k in HIST_KEYS}}
+             for _, r in h2.iterrows()]
+cur_rows = [{"id": int(r.team_id), "team": r["name"], "conf": None if pd.isna(r.conf) else r.conf, "rank": int(r["rank"]),
+             "w": int(r.wins), "l": int(r.losses), "tempo": f1(r.tempo), "adj_net": f1(r.adj_net),
+             "adj_efg": f1(r.adj_efg), "shots100": f1(r.shots100), "adj_efg_p": f1(r.adj_efg_p), "shots100_p": f1(r.shots100_p),
+             "trap": bool(r.trapezoid)} for _, r in c2.iterrows()]
+s_cur = g[g.season == stamp["current_season"]]
+zone = {"bottom": f1(s_cur.adj_net.quantile(0.9)), "top": f1(s_cur.adj_net.max() + 2),
+        "bl": f1(s_cur.tempo.quantile(0.25)), "br": f1(s_cur.tempo.quantile(0.75)),
+        "tl": f1(s_cur.tempo.quantile(0.05)), "tr": f1(s_cur.tempo.quantile(0.95))}
+e8 = h2.bracket_wins >= 3
+# split the tournament field at its own medians (most tournament teams are above the D1 median)
+med_q, med_v = float(h2.adj_efg_p.median()), float(h2.shots100_p.median())
+hiq, hiv = h2.adj_efg_p >= med_q, h2.shots100_p >= med_v
+quad = {name: {"teams": int(m.sum()), "elite8_pct": round(100 * float(e8[m].mean()), 1) if m.sum() else None}
+        for name, m in {"both": hiq & hiv, "quality": hiq & ~hiv, "volume": ~hiq & hiv, "neither": ~hiq & ~hiv}.items()}
+trap_hist = {"champions": int(champs.trapezoid.sum()), "final_four": int(f4.trapezoid.sum()),
+             "field_pct": round(100 * float(hist.trapezoid.mean()))}
+(SITE / "data" / "scatter.json").write_text(json.dumps(
+    {"updated": stamp["latest_game_date"], "season": stamp["current_season"], "hist": hist_rows, "cur": cur_rows,
+     "zone": zone, "quadrants": quad, "quad_split": {"quality_p": round(med_q, 1), "volume_p": round(med_v, 1)},
+     "trap_hist": trap_hist}, separators=(",", ":")))
+print("scatter.json:", len(hist_rows), "tournament teams,", len(cur_rows), "current teams | quadrants", quad, "| trapezoid", trap_hist)

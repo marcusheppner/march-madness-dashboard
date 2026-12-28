@@ -45,9 +45,11 @@
   .nav-shell { position: sticky; top: 0; z-index: 100; }
   .tabs { background: linear-gradient(180deg, #061630 0%, var(--mm-navy) 100%); padding: 0 28px; display: flex; gap: 2px; overflow-x: auto; }
   .tab-btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 18px; font: inherit; font-size: .9rem; font-weight: 500; color: rgba(255,255,255,.75); border: none; background: none; border-bottom: 2px solid transparent; white-space: nowrap; border-radius: 6px 6px 0 0; letter-spacing: .01em; }
+  .tab-btn { cursor: pointer; } .tab-btn:hover:not(.active) { color: #fff; background: rgba(255,255,255,.04); }
   .tab-btn.active { color: #fff; border-bottom-color: var(--mm-blue); font-weight: 650; background: rgba(255,255,255,.06); }
 
   .filter-bar { background: var(--page); border-bottom: 1px solid rgba(47,143,224,.14); padding: 7px 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+  .filter-bar[hidden] { display: none; }
   .filter-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .filter-label { font-size: .72rem; font-weight: 700; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
   .toggle-btn { font: inherit; padding: 4px 11px; min-height: 32px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: transparent; font-size: .8rem; cursor: pointer; color: rgba(255,255,255,.8); transition: all .15s; white-space: nowrap; }
@@ -79,12 +81,16 @@
 
 <div class="nav-shell">
   <nav class="tabs" aria-label="Sections">
-    <button class="tab-btn active" type="button" aria-current="page">
+    <button class="tab-btn active" type="button" data-tab="contenders" aria-current="page">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
       Contender Watch
     </button>
+    <button class="tab-btn" type="button" data-tab="scatterplots">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.6"/><circle cx="12" cy="10" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="16" cy="14" r="1.6"/></svg>
+      Team scatterplots
+    </button>
   </nav>
-  <div class="filter-bar">
+  <div class="filter-bar" id="filter-bar">
     <div class="filter-group" role="group" aria-label="Which teams to show">
       <span class="filter-label">Show</span>
       <button class="toggle-btn active" type="button" data-f="top50" aria-pressed="true">Top 50</button>
@@ -212,7 +218,7 @@
   .chip { padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600; background: #e8f2fc; color: #155a9c; white-space: nowrap; }
   .chip.orange { background: #fdeedd; color: #9a4509; }
 </style>
-<main class="tab-panel active" id="contender-watch">
+<main class="tab-panel active" id="contender-watch" data-panel="contenders">
   <div class="stat-row">
     <div class="stat-card"><div class="val accent num" id="s-all5">–</div><div class="lbl">Pass all 5 checks</div><div class="sub" id="s-all5-names">&nbsp;</div></div>
     <div class="stat-card"><div class="val num" id="s-4plus">–</div><div class="lbl">Pass 4 or more</div><div class="sub">of every D1 team</div></div>
@@ -316,6 +322,234 @@
     <div class="tip" id="tip"></div>
   </section>
 </main>
+
+<style>
+  .sc-wrap { position: relative; }
+  .sc-wrap svg { display: block; width: 100%; }
+  .sc-wrap text { font-family: var(--mm-font-sans); font-size: 11px; fill: #64748b; }
+  .sc-wrap text.lbl { fill: #0f172a; font-weight: 600; paint-order: stroke; stroke: var(--ice); stroke-width: 3.5px; stroke-linejoin: round; }
+  .sc-wrap text.quad { font-size: 11.5px; font-weight: 700; fill: #475569; paint-order: stroke; stroke: var(--ice); stroke-width: 4px; stroke-linejoin: round; }
+  .sc-wrap text.axis-title { font-size: 12px; fill: #334155; font-weight: 600; }
+  .sc-wrap circle.pt, .sc-wrap path.pt { cursor: pointer; }
+  .sc-tools { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 4px 0 12px; }
+  .sc-tools label { font-size: .78rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: .4px; }
+  .sc-select { font: inherit; font-size: 16px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--ice-line); background: #fff; color: #0f172a; }
+  .seg2 { display: inline-flex; border: 1px solid var(--ice-line); border-radius: 99px; overflow: hidden; background: #fff; }
+  .seg2 button { font: inherit; font-size: .82rem; padding: 6px 14px; min-height: 36px; border: 0; background: transparent; color: #334155; cursor: pointer; }
+  .seg2 button.active { background: var(--mm-blue); color: #fff; font-weight: 600; }
+  .sc-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .78rem; color: #475569; }
+  .sc-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .sc-key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .sc-tip { position: absolute; pointer-events: none; display: none; z-index: 4; background: #0f172a; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: .78rem; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,.3); max-width: 260px; }
+  .sc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+  .sc-fact { background: var(--ice-2); border: 1px solid var(--ice-line); border-radius: 10px; padding: 10px 12px; }
+  .sc-fact b { display: block; font-size: 1.25rem; color: #0f172a; }
+  .sc-fact span { font-size: .78rem; color: #475569; }
+</style>
+<section class="tab-panel" id="scatterplots" data-panel="scatterplots" hidden>
+  <section class="card" id="sc-wins-card">
+    <div class="ov-header">
+      <div class="ov-icon" style="background:#fdeedd;color:var(--mm-orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Pre-tournament rating vs. how far teams went, 2022–2026</div><div class="ov-sub">Each dot is one of the 340 tournament teams. Left to right is its percentile among D1 that season; bottom to top is how many bracket games it won. Dots far from the trend are the stories: strong teams that went out early, and runs nobody's numbers predicted.</div></div>
+    </div>
+    <div class="sc-tools">
+      <label for="sc-metric">Metric</label>
+      <select class="sc-select" id="sc-metric">
+        <option value="adj_net">Adjusted net efficiency</option>
+        <option value="adj_off">Adjusted offense</option>
+        <option value="adj_def">Adjusted defense</option>
+        <option value="adj_sos">Strength of schedule</option>
+        <option value="last10_form">Last-10-game form</option>
+        <option value="adj_efg">Adjusted eFG% (shot quality)</option>
+        <option value="shots100">Shots per 100 possessions (shot volume)</option>
+      </select>
+      <div class="sc-key"><span><i style="background:#2F8FE0"></i>Tournament team</span><span><i style="background:#F47B20"></i>Champion</span></div>
+    </div>
+    <div class="sc-wrap" id="sc-wins"></div>
+    <p class="card-note" id="sc-wins-note"></p>
+  </section>
+
+  <section class="card" id="sc-shots-card">
+    <div class="ov-header">
+      <div class="ov-icon" style="background:#e8f2fc;color:var(--mm-blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Shot quality vs. shot volume</div><div class="ov-sub">Up is how well a team converts its shots (eFG%, adjusted for the defenses it faced). Right is how many shots it gets per 100 possessions: offensive rebounds add chances and turnovers throw them away. The top-right teams make the most of their chances and get the most of them.</div></div>
+    </div>
+    <div class="sc-tools">
+      <div class="seg2" role="group" aria-label="Which teams to plot">
+        <button type="button" class="active" data-view="cur" aria-pressed="true">This season</button>
+        <button type="button" data-view="hist" aria-pressed="false">2022–26 tournament teams</button>
+      </div>
+      <div class="sc-key" id="sc-shots-key"></div>
+    </div>
+    <div class="sc-wrap" id="sc-shots"></div>
+    <div class="sc-facts" id="sc-shots-facts"></div>
+    <p class="card-note" id="sc-shots-note"></p>
+  </section>
+
+  <section class="card" id="sc-trap-card">
+    <div class="ov-header">
+      <div class="ov-icon" style="background:#fde2e7;color:#D22D49"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10l4 14H3L7 5z"/></svg></div>
+      <div style="flex:1 1 320px"><div class="ov-title">Trapezoid of excellence: tempo vs. adjusted net efficiency, this season</div><div class="ov-sub">Every D1 team this season. The shaded zone is where contenders tend to sit: top 10% in adjusted net efficiency, with a tempo band that widens as efficiency rises, from the middle half of D1 at the bottom to the middle 90% at the top. An approximation of Ryan Hammer's idea, not his exact formula.</div></div>
+    </div>
+    <div class="sc-key" style="margin-bottom:10px"><span><i style="background:#2F8FE0"></i>Inside the zone</span><span><i style="background:#cbd5e1"></i>Outside</span></div>
+    <div class="sc-wrap" id="sc-trap"></div>
+    <p class="card-note" id="sc-trap-note"></p>
+  </section>
+</section>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (q) => document.querySelector(q);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ord = (n) => { const v = Math.round(n), t = ['th','st','nd','rd'], m = v % 100; return v + (t[(m - 20) % 10] || t[m] || t[0]); };
+  const yy = (y) => "'" + String(y).slice(2);
+  const sgn = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
+  let S = null, view = 'cur';
+  const ROUND = ['Out in first game', 'Round of 32', 'Sweet 16', 'Elite 8', 'Final Four', 'Title game', 'Champion'];
+  const METRIC = {adj_net: ['Adjusted net efficiency', sgn], adj_off: ['Adjusted offense', (v) => v.toFixed(1)], adj_def: ['Adjusted defense', (v) => v.toFixed(1)],
+    adj_sos: ['Strength of schedule', sgn], last10_form: ['Last-10-game form', sgn], adj_efg: ['Adjusted eFG%', (v) => v.toFixed(1) + '%'], shots100: ['Shots per 100 possessions', (v) => v.toFixed(1)]};
+
+  // Generic scatter: pts [{x, y, color, tri, r, label, tip, id}], with optional zone polygon, reference lines and quadrant text.
+  function plot(el, o) {
+    const W = Math.max(320, el.clientWidth), H = W < 560 ? 360 : 440, M = {t: 14, r: 18, b: 46, l: o.ylabW || (o.ylab ? 62 : 52)};
+    const sx = (v) => M.l + (v - o.xd[0]) / (o.xd[1] - o.xd[0]) * (W - M.l - M.r);
+    const sy = (v) => M.t + (o.yd[1] - v) / (o.yd[1] - o.yd[0]) * (H - M.t - M.b);
+    let h = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.aria)}">`;
+    const yt = o.yticks || ticks(o.yd, 6).map((v) => ({v, label: o.yfmt ? o.yfmt(v) : v}));
+    yt.forEach((t) => { h += `<line x1="${M.l}" x2="${W - M.r}" y1="${sy(t.v)}" y2="${sy(t.v)}" stroke="#dbe4ef"/><text x="${M.l - 8}" y="${sy(t.v) + 4}" text-anchor="end">${esc(t.label)}</text>`; });
+    ticks(o.xd, W < 560 ? 5 : 9).forEach((v) => { h += `<text x="${sx(v)}" y="${H - M.b + 16}" text-anchor="middle">${esc(o.xfmt ? o.xfmt(v) : v)}</text>`; });
+    h += `<line x1="${M.l}" x2="${W - M.r}" y1="${H - M.b}" y2="${H - M.b}" stroke="#94a3b8"/>`;
+    h += `<text class="axis-title" x="${(M.l + W - M.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(W < 560 && o.xlabShort ? o.xlabShort : o.xlab)}</text>`;
+    if (o.ylab) h += `<text class="axis-title" transform="translate(14 ${(M.t + H - M.b) / 2}) rotate(-90)" text-anchor="middle">${esc(W < 560 && o.ylabShort ? o.ylabShort : o.ylab)}</text>`;
+    if (o.poly) h += `<path d="M${o.poly.map(([a, b]) => `${sx(a)},${sy(b)}`).join('L')}Z" fill="#2F8FE0" fill-opacity=".1" stroke="#2F8FE0" stroke-dasharray="5 4"/>`;
+    (o.refX || []).forEach((r) => { h += `<line x1="${sx(r.v)}" x2="${sx(r.v)}" y1="${M.t}" y2="${H - M.b}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>` + (r.label ? `<text x="${sx(r.v) - 5}" y="${M.t + 12}" text-anchor="end">${esc(r.label)}</text>` : ''); });
+    (o.refY || []).forEach((r) => { h += `<line x1="${M.l}" x2="${W - M.r}" y1="${sy(r.v)}" y2="${sy(r.v)}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>`; });
+    let qh = ''; (o.quads || []).forEach((q) => { const x = q.right ? W - M.r - 6 : M.l + 6, y = q.top ? M.t + 16 : H - M.b - 8;
+      qh += `<text class="quad" x="${x}" y="${y}" text-anchor="${q.right ? 'end' : 'start'}">${esc(W < 560 && q.short ? q.short : q.text)}</text>`; });
+    const P = o.pts.map((p, i) => ({...p, i, cx: sx(p.x), cy: sy(p.y)}));
+    [...P].sort((a, b) => (a.front ? 1 : 0) - (b.front ? 1 : 0)).forEach((p) => {
+      h += p.tri ? `<path class="pt" data-i="${p.i}" d="M${p.cx},${p.cy - 6.5}L${p.cx + 6},${p.cy + 4.5}L${p.cx - 6},${p.cy + 4.5}Z" fill="${p.color}" stroke="#fff" stroke-width="1.2"/>`
+        : `<circle class="pt" data-i="${p.i}" cx="${p.cx}" cy="${p.cy}" r="${p.r || 4.2}" fill="${p.color}" fill-opacity="${p.op ?? .85}" stroke="#fff" stroke-width="1"/>`;
+    });
+    h += qh;   // corner labels sit above the dots
+    // labels: keep those that don't collide
+    const boxes = (o.quads || []).map((q) => { const w = (W < 560 && q.short ? q.short : q.text).length * 6.8 + 12; return {x: q.right ? W - M.r - w : M.l, y: q.top ? M.t : H - M.b - 22, w, h: 22}; });
+    P.filter((p) => p.label).sort((a, b) => (b.lp || 0) - (a.lp || 0)).forEach((p) => {
+      const w = p.label.length * 6.3 + 4;
+      for (const [dx, dy, anc] of [[7, 4, 'start'], [-7, 4, 'end'], [0, -9, 'middle'], [0, 16, 'middle']]) {
+        const bx = anc === 'start' ? p.cx + dx : anc === 'end' ? p.cx + dx - w : p.cx - w / 2, by = p.cy + dy - 11;
+        const b = {x: bx, y: by, w, h: 13};
+        if (b.x < M.l || b.x + w > W - M.r || b.y < M.t || b.y + 13 > H - M.b) continue;
+        if (boxes.some((q) => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h)) continue;
+        boxes.push(b); h += `<text class="lbl" x="${p.cx + dx}" y="${p.cy + dy}" text-anchor="${anc}">${esc(p.label)}</text>`; break;
+      }
+    });
+    h += '</svg><div class="sc-tip"></div>';
+    el.innerHTML = h;
+    const svg = el.querySelector('svg'), tip = el.querySelector('.sc-tip');
+    const near = (e) => { const r = svg.getBoundingClientRect(), k = W / r.width, mx = (e.clientX - r.left) * k, my = (e.clientY - r.top) * k;
+      let best = null, bd = 196; P.forEach((p) => { const d = (p.cx - mx) ** 2 + (p.cy - my) ** 2; if (d < bd) { bd = d; best = p; } }); return [best, r, k]; };
+    svg.addEventListener('pointermove', (e) => { const [p, r, k] = near(e); if (!p) { tip.style.display = 'none'; return; }
+      tip.innerHTML = p.tip; tip.style.display = 'block';
+      tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, p.cx / k + 12)) + 'px'; tip.style.top = Math.max(0, p.cy / k - tip.offsetHeight - 8) + 'px'; });
+    svg.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+    svg.addEventListener('click', (e) => { const [p] = near(e); if (p && p.id && window.openTeam) window.openTeam(p.id); });
+  }
+  function ticks([a, b], n) {
+    const raw = (b - a) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+    const out = []; for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(6)); return out;
+  }
+  const jit = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h >>> 0) % 1000) / 1000 - 0.5; };
+
+  function drawWins() {
+    const m = $('#sc-metric').value, [lab, fmt] = METRIC[m];
+    const rows = S.hist.filter((r) => r[m + '_p'] != null);
+    const pts = rows.map((r) => {
+      const champ = r.wins === 6, odd = (r.wins >= 4 && r[m + '_p'] < 85) || (r.wins === 0 && r[m + '_p'] >= 97);
+      return {x: r[m + '_p'], y: r.wins + (champ ? 0 : jit(r.team + r.season) * 0.55), color: champ ? '#F47B20' : '#2F8FE0', tri: champ, front: champ,
+        op: champ ? 1 : .7, label: (champ || odd) ? `${r.team} ${yy(r.season)}` : null, lp: champ ? 2 : 1,
+        tip: `<b>${esc(r.team)} (${r.season})</b><br>${r.seed ? r.seed + ' seed · ' : ''}${esc(r.finish)}<br>${esc(lab)}: ${fmt(r[m])} · ${ord(r[m + '_p'])} percentile`};
+    });
+    plot($('#sc-wins'), {pts, xd: [0, 100], yd: [-0.5, 6.5], ylabW: 116, yticks: ROUND.map((t, i) => ({v: i, label: t})), xlab: `${lab}: percentile among D1 teams that season`, xlabShort: `${lab} (percentile)`,
+      refX: [{v: 90, label: 'Top 10% →'}], aria: `Scatterplot of ${lab} percentile against tournament wins for ${pts.length} teams, 2022 to 2026`});
+    const ch = rows.filter((r) => r.wins === 6).map((r) => r[m + '_p']), f4 = rows.filter((r) => r.wins >= 4).map((r) => r[m + '_p']);
+    const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+    $('#sc-wins-note').textContent = `${lab}: champions ranged from the ${ord(Math.min(...ch))} to the ${ord(Math.max(...ch))} percentile; the median Final Four team was at the ${ord(med(f4))}. Labeled teams are champions and the biggest surprises in each direction.`;
+  }
+
+  function drawShots() {
+    const cur = view === 'cur', rows = cur ? S.cur : S.hist;
+    const key = $('#sc-shots-key');
+    key.innerHTML = cur ? '<span><i style="background:#2F8FE0"></i>Top 25 in adjusted net</span><span><i style="background:#cbd5e1"></i>Rest of D1</span>'
+      : '<span><i style="background:#F47B20"></i>Reached the Elite 8</span><span><i style="background:#94a3b8"></i>Out earlier</span>';
+    const pts = rows.filter((r) => r.adj_efg_p != null).map((r) => {
+      const hi = cur ? r.rank <= 25 : r.wins >= 3;
+      return {x: r.shots100_p, y: r.adj_efg_p, color: hi ? (cur ? '#2F8FE0' : '#F47B20') : (cur ? '#cbd5e1' : '#94a3b8'), front: hi, op: hi ? .95 : .6, r: hi ? 5 : 3.6,
+        id: cur ? r.id : null, label: (cur ? r.rank <= 12 : r.wins >= 5) ? (cur ? r.team : `${r.team} ${yy(r.season)}`) : null, lp: cur ? 30 - r.rank : r.wins,
+        tip: `<b>${esc(r.team)}${cur ? '' : ' (' + r.season + ')'}</b><br>${cur ? '#' + r.rank + ' · ' + r.w + '-' + r.l : (r.seed ? r.seed + ' seed · ' : '') + esc(r.finish)}<br>Adj. eFG% ${r.adj_efg.toFixed(1)}% · ${ord(r.adj_efg_p)} pct<br>Shots per 100 poss. ${r.shots100.toFixed(1)} · ${ord(r.shots100_p)} pct${cur ? '<br>Click for the team profile' : ''}`};
+    });
+    const sp = S.quad_split, qx = cur ? 50 : sp.volume_p, qy = cur ? 50 : sp.quality_p;
+    plot($('#sc-shots'), {pts, xd: [0, 100], yd: [0, 100], xlab: 'Shot volume: shots per 100 possessions, percentile among D1', xlabShort: 'Shot volume (percentile)', ylab: 'Shot quality: adjusted eFG% percentile', ylabShort: 'Shot quality (percentile)',
+      refX: [{v: qx}], refY: [{v: qy}], quads: [{top: true, right: true, text: 'Efficient + extra chances', short: 'Both'}, {top: true, right: false, text: 'Efficient, few extra chances', short: 'Quality'},
+        {top: false, right: true, text: 'Extra chances, inefficient', short: 'Volume'}, {top: false, right: false, text: 'Neither', short: 'Neither'}],
+      aria: `Scatterplot of shot quality against shot volume for ${pts.length} teams`});
+    const q = S.quadrants;
+    $('#sc-shots-facts').innerHTML = [['both', 'Top half of the field in both'], ['quality', 'Shot quality only'], ['volume', 'Shot volume only'], ['neither', 'Neither']]
+      .map(([k, t]) => `<div class="sc-fact"><b class="num">${q[k].elite8_pct}%</b><span>${t}: reached the Elite 8 (${q[k].teams} teams)</span></div>`).join('');
+    $('#sc-shots-note').textContent = cur
+      ? 'Lines mark the D1 average on each axis. The boxes above show how 2022–2026 tournament teams in each corner fared, splitting the tournament field at its own middle; switch to the tournament view to see them.'
+      : 'Lines split the 340 tournament teams at their own middle on each axis, so each corner holds a similar number of teams. Shot volume adds almost exactly offensive rebounds minus turnovers per 100 possessions.';
+  }
+
+  function drawTrap() {
+    const z = S.zone, rows = S.cur;
+    const xs = rows.map((r) => r.tempo), ys = rows.map((r) => r.adj_net);
+    const xd = [Math.floor(Math.min(...xs)) - 1, Math.ceil(Math.max(...xs)) + 1], yd = [Math.floor(Math.min(...ys) / 10) * 10, Math.ceil(Math.max(...ys) / 10) * 10 + 5];
+    const top = Math.min(z.top, yd[1]), f = (top - z.bottom) / (z.top - z.bottom);
+    const poly = [[z.bl, z.bottom], [z.br, z.bottom], [z.br + (z.tr - z.br) * f, top], [z.bl + (z.tl - z.bl) * f, top]];
+    const inZ = rows.filter((r) => r.trap).length;
+    const pts = rows.map((r) => ({x: r.tempo, y: r.adj_net, color: r.trap ? '#2F8FE0' : '#cbd5e1', front: r.trap, op: r.trap ? .95 : .7, r: r.trap ? 5 : 3.4, id: r.id,
+      label: r.adj_net >= z.bottom ? r.team : null, lp: r.adj_net,
+      tip: `<b>${esc(r.team)}</b><br>#${r.rank} · ${r.w}-${r.l} · ${r.trap ? 'inside' : 'outside'} the zone<br>Tempo ${r.tempo.toFixed(1)} · Adj. net ${sgn(r.adj_net)}<br>Click for the team profile`}));
+    plot($('#sc-trap'), {pts, xd, yd, xlab: 'Tempo: possessions per game', xlabShort: 'Tempo', ylab: 'Adjusted net efficiency', ylabShort: 'Adj. net', yfmt: (v) => (v > 0 ? '+' : '') + v, poly,
+      aria: `Scatterplot of tempo against adjusted net efficiency for ${rows.length} D1 teams; ${inZ} inside the contender zone`});
+    const th = S.trap_hist;
+    $('#sc-trap-note').textContent = `${inZ} teams sit inside the zone right now. In 2022–2026 the zone held all ${th.champions} champions and ${th.final_four} of the 20 Final Four teams, but only ${th.field_pct}% of all tournament teams. Teams have played about a dozen games, so expect movement.`;
+  }
+
+  const drawAll = () => { if (!S || $('#scatterplots').hidden) return; drawWins(); drawShots(); drawTrap(); };
+  $('#sc-metric').addEventListener('change', drawWins);
+  document.querySelectorAll('.seg2 button').forEach((b) => b.addEventListener('click', () => {
+    view = b.dataset.view;
+    document.querySelectorAll('.seg2 button').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+    drawShots();
+  }));
+  let lastW = 0; const ro = new ResizeObserver(() => { const w = $('#scatterplots').clientWidth; if (w && Math.abs(w - lastW) > 4) { lastW = w; drawAll(); } });
+  ro.observe($('#scatterplots'));
+
+  // ---------- tabs ----------
+  function show(tab, push) {
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; p.classList.toggle('active', p.dataset.panel === tab); });
+    document.querySelectorAll('.tab-btn').forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+    $('#filter-bar').hidden = tab !== 'contenders';
+    if (push) history.replaceState(null, '', tab === 'scatterplots' ? '#scatterplots' : location.pathname + location.search);
+    if (tab === 'scatterplots') {
+      if (S) requestAnimationFrame(drawAll);
+      else fetch('data/scatter.json').then((r) => r.json()).then((d) => { S = d; requestAnimationFrame(drawAll); })
+        .catch(() => { ['#sc-wins', '#sc-shots', '#sc-trap'].forEach((q) => ($(q).innerHTML = '<p class="empty-state">The chart data could not be loaded.</p>')); });
+    }
+  }
+  document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab, true)));
+  document.addEventListener('click', (e) => {   // in-page links to Contender Watch sections switch back to that tab
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t && t.closest('[data-panel="contenders"]') && $('#contender-watch').hidden) show('contenders', false);
+  });
+  if (location.hash === '#scatterplots') show('scatterplots', false);
+  window.addEventListener('hashchange', () => { if (location.hash === '#scatterplots') show('scatterplots', false); });
+}
+</script>
 
 <style>
   .about { max-width: 1400px; margin: 0 auto; padding: 8px 32px 48px; }
