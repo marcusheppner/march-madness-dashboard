@@ -3,7 +3,7 @@
 site/data/players/index.json            search list: id, name, position, seasons and teams
 site/data/players/meta.json             stat definitions, D1 shooting averages, pooled distributions for career percentiles
 site/data/players/s<season>/<k>.json    that season's players whose id % SHARDS == k (stats, percentiles, shot types)
-site/data/players/shots/s<season>/<k>.json  heatmap cells and zone splits (seasons with full shot locations only)
+site/data/players/shots/s<season>/<k>.json  zone splits (seasons with full shot locations only)
 
 Season stats cover every game a player played for a D1 team that season, postseason included.
 Percentiles rank a player among qualified players that season (35%+ of team minutes, the same rule as team rosters);
@@ -202,7 +202,7 @@ for f in sorted((D / "player_shots").glob("player_shot_cells_*.parquet")):
         for aid, p in part.groupby("athlete_id"):
             cells = p.groupby(["bx", "by"])[["att", "made"]].sum().reset_index()
             zz = p[p.zone != "other"].groupby("zone")[["att", "made"]].sum()
-            out[str(aid)] = {"cells": cells[["bx", "by", "att", "made"]].astype(int).values.tolist(),
+            out[str(aid)] = {"cells": [],      # heatmap removed from the page for now; zone splits only
                              "zones": {q: [int(zz.att[q]), int(zz.made[q])] for q in zz.index}}
         write(OUT / "shots" / f"s{s}" / f"{k}.json", out)
 
@@ -225,4 +225,4 @@ write(OUT / "meta.json", {
 })
 n_files = sum(1 for _ in OUT.rglob("*.json"))
 print(f"players: {len(idx):,} players, {len(ps):,} player-seasons ({int(ps.qualified.sum()):,} qualified), "
-      f"heatmaps for {shot_seasons}, {n_files} files")
+      f"zone splits for {shot_seasons}, {n_files} files")

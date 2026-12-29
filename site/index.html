@@ -1066,6 +1066,7 @@
   @media (max-width: 820px) { .pl-shots { grid-template-columns: 1fr; } }
   .pl-court-wrap { position: relative; }
   .pl-court svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pl-court-title { font-size: .86rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
   .pl-seg { display: inline-flex; border: 1px solid var(--ice-line); border-radius: 99px; overflow: hidden; background: #fff; margin-bottom: 10px; }
   .pl-seg button { font: inherit; font-size: .82rem; padding: 6px 14px; min-height: 36px; border: 0; background: transparent; color: #334155; cursor: pointer; }
   .pl-seg button.active { background: var(--mm-blue); color: #fff; font-weight: 600; }
@@ -1117,7 +1118,7 @@
       <div class="mu-section">Shot profile</div>
       <div class="pl-shots">
         <div>
-          <div class="pl-seg" role="group" aria-label="Shot chart view"><button type="button" class="active" data-v="heat" aria-pressed="true">Shot heatmap</button><button type="button" data-v="zones" aria-pressed="false">FG% by zone</button></div>
+          <div class="pl-court-title">FG% by zone</div>
           <div class="pl-court-wrap"><div class="pl-court" id="pl-court"></div><div class="pl-tip" id="pl-ctip" hidden></div></div>
           <div class="pl-legend" id="pl-legend"></div>
         </div>
@@ -1141,7 +1142,7 @@
     return {bg: `rgb(${c})`, fg: (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 < 0.58 ? '#fff' : '#1e293b'}; };
   const SN = (s) => `${s - 1}-${String(s).slice(2)}`;              // 2026 -> "2025-26"
   const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
-  let IDX = null, META = null, TEAMS = {}, cur = null, view = 'heat';
+  let IDX = null, META = null, TEAMS = {}, cur = null, view = 'zones';
   const cache = {};
   const getJSON = (u) => cache[u] || (cache[u] = fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }));
 
@@ -1273,7 +1274,7 @@
     $('#pl-types').innerHTML = `<thead><tr><th>Shot type</th><th>Share</th><th>FG%</th><th>vs. D1</th></tr></thead><tbody>${rowsH}</tbody>`;
     const early = seasons.some((s) => s <= 2021);
     $('#pl-snote').textContent = 'Shot types come from ESPN play-by-play. "vs. D1" compares his FG% with every D1 shot of that type' + (seasons.length > 1 ? ' in the same seasons' : ' that season') +
-      '; under 20 attempts the comparison is shown in grey.' + (early ? ' Before 2021-22 the play-by-play misses about 1 in 10 shots, so these counts run a little below his box-score totals.' : '');
+      '; under 20 attempts the comparison is shown in grey. The court groups shots by distance instead, so its rim numbers can differ slightly from this table.' + (early ? ' Before 2021-22 the play-by-play misses about 1 in 10 shots, so these counts run a little below his box-score totals.' : '');
   }
 
   // half court, 50 ft wide x 35 ft deep (basket 4.75 ft from the baseline at the bottom); 10 px per foot
@@ -1295,33 +1296,12 @@
   }
   function drawCourt(shots, seasons) {
     const el = $('#pl-court'), tip = $('#pl-ctip'), legend = $('#pl-legend'); tip.hidden = true;
-    const segBtns = document.querySelectorAll('.pl-seg button');
     if (!shots.used.length) {
-      segBtns.forEach((b) => (b.disabled = true));
-      el.innerHTML = `<div class="pl-empty">ESPN logged shot locations for nearly every shot only from 2025-26 on${seasons.some((s) => META.shot_seasons.includes(s)) ? ', and none were found for him' : ''}. Before that, about 1 in 6 shots had a location, too few for a fair chart. The shot-type table covers every season.</div>`;
+      el.innerHTML = `<div class="pl-empty">ESPN logged shot locations for nearly every shot only from 2025-26 on, so the zone chart starts there${seasons.some((s) => META.shot_seasons.includes(s)) ? ', and none were found for him' : ''}. Before that, about 1 in 6 shots had a location, too few to judge. The shot-type table covers every season.</div>`;
       legend.innerHTML = ''; return;
     }
-    segBtns.forEach((b) => (b.disabled = false));
-    const tot = shots.cells.reduce((s, c) => s + c[2], 0);
-    const seasonsNote = shots.used.length < seasons.length ? ` Chart covers ${shots.used.map(SN).join(' and ')} only (shot locations start in 2025-26).` : '';
-    if (view === 'heat') {
-      const maxA = Math.max(...shots.cells.map((c) => c[2]));
-      const cells = shots.cells.filter((c) => c[1] * 2 < 35 - 4.75 + 0.01).map(([x, y, a, m]) => {
-        const t = Math.sqrt(a / maxA), px = x * 2 * K, py = BY - (y * 2 + 2) * K;
-        return {px, py, a, m, t};
-      });
-      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Heatmap of ${tot} shots">
-        <defs><filter id="pl-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
-          <clipPath id="pl-clip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>
-        <rect width="${W}" height="${H}" fill="#F8FAFD"/>
-        <g clip-path="url(#pl-clip)"><g filter="url(#pl-blur)">${cells.map((c) => `<rect x="${c.px - 4}" y="${c.py - 4}" width="28" height="28" fill="#D22D49" opacity="${Math.min(1, 1.15 * c.t ** 1.15).toFixed(3)}"/>`).join('')}</g></g>
-        ${lines()}
-        <g>${cells.map((c, i) => `<rect class="hc" data-i="${i}" x="${c.px}" y="${c.py}" width="20" height="20" fill="transparent"/>`).join('')}</g></svg>`;
-      legend.innerHTML = `<span>Fewer shots</span><i style="background:linear-gradient(90deg,rgba(210,45,73,.1),#D22D49)"></i><span>More shots</span><span style="margin-left:8px">${tot.toLocaleString()} shots with a location.${seasonsNote}</span>`;
-      el.querySelectorAll('.hc').forEach((n) => { const c = cells[+n.dataset.i];
-        const show = () => tipAt(n, `<b>${c.a} shot${c.a > 1 ? 's' : ''}</b>, ${c.m} made (${(100 * c.m / c.a).toFixed(0)}%)<br>From this 2 ft × 2 ft spot`);
-        n.addEventListener('mouseenter', show); n.addEventListener('click', show); n.addEventListener('mouseleave', () => (tip.hidden = true)); });
-    } else {
+    const seasonsNote = shots.used.length < seasons.length ? ` Zones cover ${shots.used.map(SN).join(' and ')} only (shot locations start in 2025-26).` : '';
+    {
       const {arc, cx, cy} = zonePaths(), za = META.zone_avg, z = shots.zones;
       const d1 = (k) => { let a = 0, m = 0; shots.used.forEach((s) => { if (za[s] && za[s][k]) { a += za[s][k][0]; m += za[s][k][1]; } }); return a ? 100 * m / a : null; };
       const info = {}; Object.keys(ZLAB).forEach((k) => { const [a, m] = z[k] || [0, 0]; info[k] = {a, m, fg: a ? 100 * m / a : null, d1: d1(k)}; });
@@ -1420,7 +1400,7 @@
           <li>Shot locations: ESPN play-by-play from the same project, charted to the nearest foot. Shot totals match the box scores in more than 98% of games.</li>
           <li>Ratings were checked against Barttorvik's for 2022 and 2023: they correlate at 0.99, with 23 of the same top 25 teams.</li>
           <li>The 2017–2021 seasons were checked against Barttorvik's Selection Sunday ratings the same way and agree as closely as 2022 and 2023 do. Two 2017 First Four games missing from ESPN's data were added by hand.</li>
-          <li>Players tab: every D1 player since 2016-17 from ESPN box scores; shot types from play-by-play, and shot heatmaps from 2025-26 on, the first season ESPN logged a location for nearly every shot.</li>
+          <li>Players tab: every D1 player since 2016-17 from ESPN box scores; shot types from play-by-play, and FG% by zone from 2025-26 on, the first season ESPN logged a location for nearly every shot.</li>
           <li>Updated automatically every morning; the date at the top shows the latest games included.</li>
         </ul>
       </div>
