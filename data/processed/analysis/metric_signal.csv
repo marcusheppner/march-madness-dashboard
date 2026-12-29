@@ -10,7 +10,7 @@ efg_pct,Effective FG%,0.147,0.605,0.641,0.713,91.25,75.5,0.046
 opp_efg_pct,Opponent eFG% (defense),0.214,0.631,0.639,0.668,88.95,72.4,0.01
 opp_fg3_pct,Opponent 3-point %,0.127,0.588,0.605,0.666,86.44999999999999,69.0,0.041
 fg3_pct,3-point %,0.082,0.567,0.594,0.714,85.15,68.6,-0.004
-best_player_ts,Best player's true shooting %,0.112,0.592,0.592,0.621,79.4,66.1,0.052
+best_player_ts,Best player's true shooting %,0.115,0.593,0.593,0.621,79.4,66.3,0.054
 tov_pct,Turnover rate,0.164,0.588,0.581,0.616,83.6,67.9,-0.026
 ast_rate,Assist rate,0.185,0.581,0.572,0.554,68.0,60.6,0.008
 ft_pct,Free throw %,0.107,0.574,0.57,0.594,69.05,60.8,0.021
