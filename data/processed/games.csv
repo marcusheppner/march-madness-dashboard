@@ -59102,6 +59102,57 @@ game_id,season,game_date,neutral_site,conference_competition,home_id,home_displa
 401830655,2026,2025-11-03,False,False,2837,East Texas A&M Lions,119,3166,Arlington Baptist Patriots,60,regular_season,,,The Field House
 401817194,2026,2025-11-03,True,False,179,St. Bonaventure Bonnies,69,71,Bradley Braves,63,regular_season,,Field of 68 Opening Day Marathon,Rock Hill Sports & Event Center
 401823449,2026,2025-11-03,True,False,2737,Winthrop Eagles,81,2511,Queens University Royals,74,regular_season,,Field of 68 Opening Day Marathon,Rock Hill Sports & Event Center
+401929195,2027,2026-12-30,False,False,204,Oregon State Beavers,109,2848,Western Oregon Wolves,50,regular_season,,,Gill Coliseum
+401927749,2027,2026-12-30,False,True,235,Memphis Tigers,89,151,East Carolina Pirates,73,regular_season,,,FedExForum
+401929414,2027,2026-12-30,False,False,155,North Dakota Fighting Hawks,129,2399,Minnesota Morris Cougars,68,regular_season,,,Betty Engelstad Sioux Center
+401911577,2027,2026-12-30,False,True,2630,UT Martin Skyhawks,84,2413,Morehead State Eagles,67,regular_season,,,Kathleen and Tom Elam Center
+401911563,2027,2026-12-30,False,True,2565,SIU Edwardsville Cougars,74,2815,Lindenwood Lions,62,regular_season,,Holiday Hoops Classic,First Community Arena
+401921017,2027,2026-12-30,False,False,140,Kansas City Roos,88,2876,Lincoln (MO) Blue Tigers,73,regular_season,,,Swinney Center
+401927751,2027,2026-12-30,False,True,202,Tulsa Golden Hurricane,87,58,South Florida Bulls,88,regular_season,,,Reynolds Center
+401927340,2027,2026-12-30,False,True,179,St. Bonaventure Bonnies,78,2670,VCU Rams,64,regular_season,,,Reilly Center
+401927335,2027,2026-12-30,False,True,2350,Loyola Chicago Ramblers,93,45,George Washington Revolutionaries,98,regular_season,,,Gentile Arena
+401925644,2027,2026-12-30,False,False,2010,Alabama A&M Bulldogs,75,2730,William Carey Crusaders,78,regular_season,,,Event Center
+401922245,2027,2026-12-30,False,False,2031,Little Rock Trojans,90,56,Stetson Hatters,88,regular_season,,,Jack Stephens Center
+401920899,2027,2026-12-30,False,False,275,Wisconsin Badgers,69,36,Colorado State Rams,61,regular_season,,,Kohl Center
+401920579,2027,2026-12-30,False,True,46,Georgetown Hoyas,85,2752,Xavier Musketeers,83,regular_season,,,Capital One Arena
+401918099,2027,2026-12-30,False,True,259,Virginia Tech Hokies,80,97,Louisville Cardinals,84,regular_season,,,Cassell Coliseum
+401918098,2027,2026-12-30,False,True,59,Georgia Tech Yellow Jackets,60,150,Duke Blue Devils,80,regular_season,,,McCamish Pavilion
+401927748,2027,2026-12-30,False,True,5,UAB Blazers,80,2655,Tulane Green Wave,81,regular_season,,,Bartow Arena
+401926160,2027,2026-12-30,False,False,2535,Samford Bulldogs,108,2157,Covenant Fighting Scots,79,regular_season,,,Pete Hanna Center
+401929422,2027,2026-12-30,False,False,50,Florida A&M Rattlers,74,7639,Thomas Night Hawks,84,regular_season,,,Al Lawson Center
+401927339,2027,2026-12-30,False,True,2230,Fordham Rams,91,139,Saint Louis Billikens,82,regular_season,,,Rose Hill Gym
+401927338,2027,2026-12-30,False,True,2244,George Mason Patriots,87,257,Richmond Spiders,74,regular_season,,,EagleBank Arena
+401927337,2027,2026-12-30,False,True,2603,Saint Joseph's Hawks,75,227,Rhode Island Rams,62,regular_season,,,Michael J. Hagan '85 Arena
+401927336,2027,2026-12-30,False,True,2168,Dayton Flyers,81,2325,La Salle Explorers,66,regular_season,,,UD Arena
+401927334,2027,2026-12-30,False,True,2184,Duquesne Dukes,57,2166,Davidson Wildcats,85,regular_season,,,UPMC Cooper Fieldhouse
+401925667,2027,2026-12-30,False,False,2011,Alabama State Hornets,72,2625,Talladega Tornadoes,70,regular_season,,,Dunn-Oliver Acadome
+401920780,2027,2026-12-30,False,True,2083,Bucknell Bison,45,2142,Colgate Raiders,68,regular_season,,,Sojka Pavilion
+401919219,2027,2026-12-30,False,True,2870,Purdue Fort Wayne Mastodons,59,2523,Robert Morris Colonials,65,regular_season,,,Memorial Coliseum (IN)
+401919218,2027,2026-12-30,False,True,325,Cleveland State Vikings,66,2750,Wright State Raiders,100,regular_season,,,Wolstein Center
+401919217,2027,2026-12-30,False,True,94,Northern Kentucky Norse,78,85,IU Indianapolis Jaguars,79,regular_season,,,Truist Arena
+401919215,2027,2026-12-30,False,True,2174,Detroit Mercy Titans,80,270,Milwaukee Panthers,86,regular_season,,,Calihan Hall
+401919214,2027,2026-12-30,False,True,2473,Oakland Golden Grizzlies,72,2739,Green Bay Phoenix,57,regular_season,,,OU Credit Union O'rena
+401911834,2027,2026-12-30,False,True,2430,UNC Greensboro Spartans,77,2643,The Citadel Bulldogs,69,regular_season,,,Bodford Arena
+401920581,2027,2026-12-30,False,True,2507,Providence Friars,79,2599,St. John's Red Storm,58,regular_season,,,Amica Mutual Pavilion
+401921892,2027,2026-12-30,False,True,2509,Purdue Boilermakers,81,30,USC Trojans,76,regular_season,,,Mackey Arena
+401919216,2027,2026-12-30,False,True,2754,Youngstown State Penguins,74,2459,Northern Illinois Huskies,77,regular_season,,Holiday Hoops Classic,Zidian Family Arena at Beeghly Center
+401911838,2027,2026-12-30,False,True,2747,Wofford Terriers,79,2635,Tennessee Tech Golden Eagles,81,regular_season,,,Jerry Richardson Indoor Stadium
+401911836,2027,2026-12-30,False,True,2678,VMI Keydets,78,231,Furman Paladins,83,regular_season,,,Cameron Hall
+401911835,2027,2026-12-30,False,True,2382,Mercer Bears,80,2193,East Tennessee State Buccaneers,82,regular_season,,,Hawkins Arena
+401911067,2027,2026-12-30,False,True,113,Massachusetts Minutemen,70,2006,Akron Zips,81,regular_season,,,Mullins Center
+401924926,2027,2026-12-30,False,True,2329,Lehigh Mountain Hawks,68,44,American University Eagles,78,regular_season,,,Stabler Arena
+401921891,2027,2026-12-30,False,True,194,Ohio State Buckeyes,94,2483,Oregon Ducks,76,regular_season,,,Schottenstein Center
+401921248,2027,2026-12-30,False,True,2426,Navy Midshipmen,69,322,Lafayette Leopards,67,regular_season,,,Alumni Hall (Navy)
+401920580,2027,2026-12-30,False,True,305,DePaul Blue Demons,73,2550,Seton Hall Pirates,64,regular_season,,,Wintrust Arena
+401918096,2027,2026-12-30,False,True,153,North Carolina Tar Heels,79,25,California Golden Bears,62,regular_season,,,Dean E. Smith Center
+401926066,2027,2026-12-30,False,False,158,Nebraska Cornhuskers,93,2441,New Haven Chargers,53,regular_season,,,Pinnacle Bank Arena
+401929052,2027,2026-12-30,False,False,2710,Western Illinois Leathernecks,104,510,Culver Stockton Wildcats,76,regular_season,,,Western Hall
+401927750,2027,2026-12-30,False,True,242,Rice Owls,60,218,Temple Owls,59,regular_season,,,Tudor Fieldhouse
+401921291,2027,2026-12-30,False,True,107,Holy Cross Crusaders,56,349,Army Black Knights,75,regular_season,,,Hart Center Arena
+401921271,2027,2026-12-30,False,True,2352,Loyola Maryland Greyhounds,70,104,Boston University Terriers,77,regular_season,,,Reitz Arena
+401918097,2027,2026-12-30,False,True,87,Notre Dame Fighting Irish,60,24,Stanford Cardinal,49,regular_season,,,Purcell Pavilion
+401911837,2027,2026-12-30,False,True,2717,Western Carolina Catamounts,73,236,Chattanooga Mocs,72,regular_season,,,Ramsey Center
+401925736,2027,2026-12-30,False,False,130,Michigan Wolverines,86,2649,Toledo Rockets,61,regular_season,,,Crisler Center
 401926140,2027,2026-12-29,False,False,26,UCLA Bruins,85,21,San Diego State Aztecs,84,regular_season,,,Pauley Pavilion
 401921070,2027,2026-12-29,False,False,2539,San Francisco Dons,77,43,Yale Bulldogs,61,regular_season,,,The Sobrato Center
 401917594,2027,2026-12-29,False,True,2351,Loyola Marymount Lions,80,2492,Pepperdine Waves,77,regular_season,,,Gersten Pavilion
