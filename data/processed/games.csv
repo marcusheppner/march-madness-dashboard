@@ -59102,6 +59102,53 @@ game_id,season,game_date,neutral_site,conference_competition,home_id,home_displa
 401830655,2026,2025-11-03,False,False,2837,East Texas A&M Lions,119,3166,Arlington Baptist Patriots,60,regular_season,,,The Field House
 401817194,2026,2025-11-03,True,False,179,St. Bonaventure Bonnies,69,71,Bradley Braves,63,regular_season,,Field of 68 Opening Day Marathon,Rock Hill Sports & Event Center
 401823449,2026,2025-11-03,True,False,2737,Winthrop Eagles,81,2511,Queens University Royals,74,regular_season,,Field of 68 Opening Day Marathon,Rock Hill Sports & Event Center
+401917389,2027,2026-12-31,False,True,2856,California Baptist Lancers,57,2540,UC Santa Barbara Gauchos,64,regular_season,,,Dale E. and Sarah Ann Fowler Events Center
+401913427,2027,2026-12-31,False,True,70,Idaho Vandals,94,3101,Utah Tech Trailblazers,76,regular_season,,,ICCU Arena
+401911711,2027,2026-12-31,False,True,88,Southern Indiana Screaming Eagles,67,2634,Tennessee State Tigers,80,regular_season,,,Liberty Arena (IN)
+401927753,2027,2026-12-31,False,True,2724,Wichita State Shockers,80,249,North Texas Mean Green,78,regular_season,,,Charles Koch Arena
+401924727,2027,2026-12-31,False,False,2250,Gonzaga Bulldogs,112,172,Cornell Big Red,66,regular_season,,,McCarthey Athletic Center
+401920583,2027,2026-12-31,False,True,2086,Butler Bulldogs,60,41,UConn Huskies,72,regular_season,,,Hinkle Fieldhouse
+401927752,2027,2026-12-31,False,True,2226,Florida Atlantic Owls,82,2429,Charlotte 49ers,77,regular_season,,,Abessinio Court at Eleanor R. Baldwin Arena
+401917388,2027,2026-12-31,False,True,299,Long Beach State Beach,51,300,UC Irvine Anteaters,59,regular_season,,,LBS Financial Credit Union Pyramid
+401913428,2027,2026-12-31,False,True,149,Montana Grizzlies,80,2458,Northern Colorado Bears,71,regular_season,,,Dahlberg Arena
+401905605,2027,2026-12-31,False,True,338,Kennesaw State Owls,61,98,Western Kentucky Hilltoppers,65,regular_season,,,VyStar Arena
+401929147,2027,2026-12-31,False,False,21,San Diego State Aztecs,99,109670,Life Pacific Warriors,67,regular_season,,,Viejas Arena
+401922259,2027,2026-12-31,False,False,2697,West Florida Argonauts,69,2198,Eastern Kentucky Colonels,70,regular_season,,,UWF Field House
+401920582,2027,2026-12-31,False,True,156,Creighton Bluejays,91,269,Marquette Golden Eagles,81,regular_season,,,CHI Health Center Omaha
+401917387,2027,2026-12-31,False,True,2239,Cal State Fullerton Titans,92,28,UC San Diego Tritons,101,regular_season,,,Titan Gym
+401917386,2027,2026-12-31,False,True,27,UC Riverside Highlanders,70,13,Cal Poly Mustangs,73,regular_season,,,SRC Arena
+401913426,2027,2026-12-31,False,True,331,Eastern Washington Eagles,93,253,Southern Utah Thunderbirds,84,regular_season,,,Reese Court
+401905604,2027,2026-12-31,False,True,55,Jacksonville State Gamecocks,62,2393,Middle Tennessee Blue Raiders,61,regular_season,,,Pete Mathews Coliseum
+401911547,2027,2026-12-31,False,True,2197,Eastern Illinois Panthers,64,2546,Southeast Missouri State Redhawks,88,regular_season,,,Groniger Arena
+401917975,2027,2026-12-31,False,False,2000,Abilene Christian Wildcats,69,2454,North Florida Ospreys,76,regular_season,,,Moody Coliseum (Abilene)
+401917391,2027,2026-12-31,False,True,16,Sacramento State Hornets,66,2463,Cal State Northridge Matadors,81,regular_season,,,Hornet Pavilion
+401917390,2027,2026-12-31,False,True,3084,Utah Valley Wolverines,77,2934,Cal State Bakersfield Roadrunners,64,regular_season,,,UCCU Center
+401913430,2027,2026-12-31,False,True,2692,Weber State Wildcats,67,2464,Northern Arizona Lumberjacks,81,regular_season,,,Dee Events Center
+401913429,2027,2026-12-31,False,True,147,Montana State Bobcats,79,2502,Portland State Vikings,74,regular_season,,,Worthington Arena
+401911962,2027,2026-12-31,False,True,276,Marshall Thundering Herd,70,6,South Alabama Jaguars,73,regular_season,,,Cam Henderson Center
+401905603,2027,2026-12-31,False,True,166,New Mexico State Aggies,71,2229,Florida International Panthers,82,regular_season,,,Pan American Center
+401905211,2027,2026-12-31,False,True,232,Charleston Cougars,102,111,Northeastern Huskies,79,regular_season,,,TD Arena
+401905606,2027,2026-12-31,False,True,2534,Sam Houston Bearkats,70,2623,Missouri State Bears,76,regular_season,,,Bernard G. Johnson Coliseum
+401920885,2027,2026-12-31,False,False,250,UT Arlington Mavericks,65,294,Jacksonville Dolphins,76,regular_season,,,College Park Center
+401917911,2027,2026-12-31,False,False,288,Lipscomb Bisons,83,2698,West Georgia Wolves,74,regular_season,,,Allen Arena
+401911959,2027,2026-12-31,False,True,290,Georgia Southern Eagles,77,309,Louisiana Ragin' Cajuns,74,regular_season,,,Jack and Ruth Ann Hill Convocation Center
+401911958,2027,2026-12-31,False,True,324,Coastal Carolina Chanticleers,68,2348,Louisiana Tech Bulldogs,86,regular_season,,,The HTC Center
+401929398,2027,2026-12-31,False,False,2437,Omaha Mavericks,93,123350,Park University Gilbert Buccaneers,73,regular_season,,,Baxter Arena
+401929393,2027,2026-12-31,False,False,2449,North Dakota State Bison,83,507,Concordia (NE) Clippers,65,regular_season,,,Scheels Center
+401921113,2027,2026-12-31,False,False,91,Bellarmine Knights,63,2453,North Alabama Lions,73,regular_season,,,Knights Hall
+401917960,2027,2026-12-31,False,False,2511,Queens University Royals,86,2046,Austin Peay Governors,70,regular_season,,,Curry Arena
+401917947,2027,2026-12-31,False,False,2110,Central Arkansas Bears,64,526,Florida Gulf Coast Eagles,67,regular_season,,,Farris Center
+401911963,2027,2026-12-31,False,True,295,Old Dominion Monarchs,68,2433,UL Monroe Warhawks,61,regular_season,,,Chartway Arena
+401911961,2027,2026-12-31,False,True,256,James Madison Dukes,96,2032,Arkansas State Red Wolves,93,regular_season,,,Atlantic Union Bank Center
+401905215,2027,2026-12-31,False,True,350,UNC Wilmington Seahawks,85,2097,Campbell Fighting Camels,78,regular_season,,,Trask Coliseum
+401905214,2027,2026-12-31,False,True,2210,Elon Phoenix,65,2448,North Carolina A&T Aggies,74,regular_season,,,Schar Center
+401905213,2027,2026-12-31,False,True,2729,William & Mary Tribe,90,2182,Drexel Dragons,76,regular_season,,,Kaplan Arena
+401932056,2027,2026-12-31,False,False,47,Howard Bison,100,2075,Bowie State Bulldogs,69,regular_season,,,Burr Gymnasium
+401926829,2027,2026-12-31,False,False,2261,Hampton Pirates,88,131784,Regent Regent Royals,73,regular_season,,,Convocation Center (VA)
+401924709,2027,2026-12-31,False,False,171,Columbia Lions,112,108862,Sarah Lawrence Gryphons,52,regular_season,,,Levien Gymnasium
+401911960,2027,2026-12-31,False,True,2247,Georgia State Panthers,82,2572,Southern Miss Golden Eagles,64,regular_season,,,GSU Convocation Center
+401911957,2027,2026-12-31,False,True,2026,App State Mountaineers,75,2653,Troy Trojans,85,regular_season,,,Holmes Convocation Center
+401905212,2027,2026-12-31,False,True,2619,Stony Brook Seawolves,56,2405,Monmouth Hawks,54,regular_season,,,Stony Brook Arena
 401929195,2027,2026-12-30,False,False,204,Oregon State Beavers,109,2848,Western Oregon Wolves,50,regular_season,,,Gill Coliseum
 401927749,2027,2026-12-30,False,True,235,Memphis Tigers,89,151,East Carolina Pirates,73,regular_season,,,FedExForum
 401929414,2027,2026-12-30,False,False,155,North Dakota Fighting Hawks,129,2399,Minnesota Morris Cougars,68,regular_season,,,Betty Engelstad Sioux Center
