@@ -59102,6 +59102,19 @@ game_id,season,game_date,neutral_site,conference_competition,home_id,home_displa
 401830655,2026,2025-11-03,False,False,2837,East Texas A&M Lions,119,3166,Arlington Baptist Patriots,60,regular_season,,,The Field House
 401817194,2026,2025-11-03,True,False,179,St. Bonaventure Bonnies,69,71,Bradley Braves,63,regular_season,,Field of 68 Opening Day Marathon,Rock Hill Sports & Event Center
 401823449,2026,2025-11-03,True,False,2737,Winthrop Eagles,81,2511,Queens University Royals,74,regular_season,,Field of 68 Opening Day Marathon,Rock Hill Sports & Event Center
+401924768,2027,2027-01-01,False,True,2520,Rider Broncs,67,2217,Fairfield Stags,87,regular_season,,,Canastra Hammer Arena
+401924031,2027,2027-01-01,False,True,2344,Longwood Lancers,71,2127,Charleston Southern Buccaneers,75,regular_season,,,Joan Perry Brock Center
+401922527,2027,2027-01-01,False,True,2057,Belmont Bruins,78,82,UIC Flames,66,regular_season,,,Curb Event Center Arena
+401929294,2027,2027-01-01,False,False,328,Utah State Aggies,87,224,Westminster (UT) Griffins,57,regular_season,,,Dee Glen Smith Spectrum
+401924033,2027,2027-01-01,False,True,2515,Radford Highlanders,77,2506,Presbyterian Blue Hose,69,regular_season,,,The Dedmon Center
+401922526,2027,2027-01-01,False,True,93,Murray State Racers,88,2181,Drake Bulldogs,67,regular_season,,,CFSB Center
+401921197,2027,2027-01-01,False,True,2561,Siena Saints,84,314,Iona Gaels,71,regular_season,,,MVP Arena
+401924865,2027,2027-01-01,False,True,2514,Quinnipiac Bobcats,61,2612,Saint Peter's Peacocks,60,regular_season,,,M&T Bank Arena
+401924849,2027,2027-01-01,False,True,2529,Sacred Heart Pioneers,89,315,Niagara Purple Eagles,72,regular_season,,,William H. Pitt Center
+401924783,2027,2027-01-01,False,True,2363,Manhattan Jaspers,68,2771,Merrimack Warriors,72,regular_season,,,Draddy Gymnasium
+401924034,2027,2027-01-01,False,True,2908,South Carolina Upstate Spartans,76,2427,UNC Asheville Bulldogs,68,regular_season,,,G.B. Hodge Center
+401924032,2027,2027-01-01,False,True,2737,Winthrop Eagles,90,2241,Gardner-Webb Runnin' Bulldogs,72,regular_season,,,Winthrop Coliseum
+401920284,2027,2027-01-01,False,True,2368,Marist Red Foxes,82,2099,Canisius Golden Griffins,54,regular_season,,,McCann Arena
 401917389,2027,2026-12-31,False,True,2856,California Baptist Lancers,57,2540,UC Santa Barbara Gauchos,64,regular_season,,,Dale E. and Sarah Ann Fowler Events Center
 401913427,2027,2026-12-31,False,True,70,Idaho Vandals,94,3101,Utah Tech Trailblazers,76,regular_season,,,ICCU Arena
 401911711,2027,2026-12-31,False,True,88,Southern Indiana Screaming Eagles,67,2634,Tennessee State Tigers,80,regular_season,,,Liberty Arena (IN)
